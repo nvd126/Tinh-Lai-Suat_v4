@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e46">
+  <meta name="description" content="Tính lãi tiền gửi theo ngày hiện tại tại Hà Nội.">
+  <title>Tính lãi tiền gửi</title>
+  <link rel="preload" href="fonts/Averta-Vietnamese-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23112e46'/%3E%3Cpath d='M14 42h36M18 33h28M23 24h18' stroke='%23f3ca71' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:"Averta";src:url("fonts/Averta-Vietnamese-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:"Averta";src:url("fonts/Averta-Vietnamese-Semibold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+    @font-face{font-family:"Averta";src:url("fonts/Averta-Vietnamese-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+    @font-face{font-family:"Averta";src:url("fonts/Averta-Vietnamese-Black.woff2") format("woff2");font-style:normal;font-weight:900;font-display:swap}
+    @font-face{font-family:"Lora";src:url("fonts/Lora.ttf") format("truetype");font-style:normal;font-weight:400 700;font-display:swap}
+    :root{font-family:"Averta",Georgia,serif;color:#173148;background:#f3f6f8;font-synthesis:none;line-height:1.45}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    main{max-width:1060px;margin:auto;padding:34px 20px 64px}
+    .eyebrow{margin:0 0 7px;color:#587186;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
+    h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.14;letter-spacing:-.035em;margin:0 0 8px;color:#112e46}
+    .intro{margin:0 0 28px;color:#52697d;line-height:1.5}
+    .campaign-note{margin:-12px 0 24px;padding:15px 18px;border:1px solid #f1d28a;border-radius:12px;background:#fff8e5;color:#526275;font-size:.9rem;line-height:1.55}
+    .campaign-note strong{color:#173148}
+    .layout{display:grid;grid-template-columns:minmax(295px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+    .panel{background:#fff;border:1px solid #dce5eb;border-radius:20px;box-shadow:0 14px 40px rgba(19,50,71,.055)}
+    .form-panel{padding:25px}
+    .result-panel{overflow:hidden}
+    h2{font-size:1.18rem;line-height:1.3;margin:0 0 22px;color:#173148;letter-spacing:-.01em}
+    .title-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:8px}
+    .title-row h1{margin:0}
+    .brand-mark{position:relative;display:inline-block;flex:0 0 auto;color:#c7a400;font:700 clamp(1.65rem,4.4vw,3rem)/1 "Lora",Georgia,serif;font-style:italic;letter-spacing:-.055em;transform:rotate(-4deg);white-space:nowrap;padding:0 8px 8px 0}
+    .brand-mark::after{content:"";position:absolute;left:6%;right:-3%;bottom:0;height:5px;border-radius:50%;background:#f1d500;transform:rotate(-2deg) skewX(-24deg)}
+    .form-panel h2,.strategy-panel h2,.capture-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
+    label{display:block;font-weight:700;font-size:.92rem;margin-bottom:9px}
+    .field{margin-bottom:22px}
+    .money-wrap{position:relative}
+    input,select{width:100%;height:54px;border:1.5px solid #b8c9d5;border-radius:11px;background:#fff;color:#122e44;font:700 1.1rem "Averta",Georgia,serif;outline:none}
+    input{padding:0 65px 0 15px;font-variant-numeric:tabular-nums}
+    select{padding:0 15px;cursor:pointer}
+    input:focus,select:focus{border-color:#207896;box-shadow:0 0 0 3px rgba(32,120,150,.15)}
+    .unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#63788a;font-weight:700}
+    .hint{font-size:.83rem;color:#657a8c;margin:8px 0 0;line-height:1.45}
+    .error{color:#ad3535;min-height:1.3em;margin:8px 0 0;font-size:.86rem}
+    .fixed{border-top:1px solid #e2e9ee;padding-top:18px;margin-top:2px;display:grid;gap:10px}
+    .fixed-row{display:flex;justify-content:space-between;gap:8px;color:#52697d;font-size:.92rem}
+    .fixed-row strong{color:#173148}
+    .result-head{background:#112e46;color:#fff;padding:26px 28px 25px}
+    .result-head .label{color:#c9d9e3;font-size:.9rem;margin:0 0 9px}
+    .total{font-size:clamp(2rem,5vw,3.05rem);font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.1}
+    .total small{font-size:.45em;letter-spacing:0;font-weight:600;color:#d2e0e8}
+    .result-head .sub{margin:11px 0 0;color:#d2e0e8;font-size:.91rem}
+    .result-body{padding:20px 28px 26px}
+    .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+    .meta-item{padding:10px 12px;border-radius:9px;background:#f4f7f9;min-width:0}
+    .meta-item>span{display:block;color:#6b8191;font-size:.72rem;margin-bottom:3px}
+    .meta-item strong{display:block;color:#173148;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .section-title{display:flex;align-items:center;gap:8px;color:#31566c;font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
+    .section-title::before{content:"";width:18px;height:4px;border-radius:99px;background:#f1c75b;flex:0 0 auto}
+    .books{display:grid;gap:9px}
+    .book{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:13px 14px;border:1px solid #dfe8ed;border-radius:11px;background:#fff}
+    .book-name{display:block;color:#173148;font-size:.94rem;font-weight:800;margin-bottom:3px}
+    .book-meta{display:block;color:#6a7f8f;font-size:.76rem;line-height:1.4}
+    .book-interest{text-align:right;white-space:nowrap}
+    .book-interest span{display:block;color:#6a7f8f;font-size:.7rem;margin-bottom:2px}
+    .book-interest strong{display:block;color:#0e6d83;font-size:1.06rem;font-variant-numeric:tabular-nums}
+    .gate-note{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:#f4f7f9;color:#5b7182;font-size:.78rem;line-height:1.45}
+    .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #e9eef2;font-size:.94rem}
+    .row span{color:#4b6377}
+    .row strong{font-size:1.04rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .row.final{border-bottom:0;margin-top:2px}
+    .row.final strong{color:#0e6d83;font-size:1.18rem}
+    .row.emphasis{font-weight:800;color:#173148}
+    .row.emphasis span{color:#173148}
+    .row.gift{background:#fff9d6;margin:10px -13px 0;padding:13px;border:0;border-radius:8px}
+    .row.gift strong{color:#173148}
+    .capture-panel{margin-top:18px;padding:24px 28px 28px}
+    .capture-lead{margin:-10px 0 16px;color:#64798a;font-size:.88rem;line-height:1.5}
+    .capture-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .capture-button,.share-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:10px 16px;font:700 .94rem "Averta",Georgia,serif;text-decoration:none;cursor:pointer}
+    .capture-button{width:100%;border:0;background:#0e6d83;color:#fff}
+    .capture-button.secondary{background:#31566c}
+    .capture-button.tertiary{background:#173148}
+    .capture-button:hover,.share-button:hover{background:#09566a}
+    .capture-button:focus-visible,.share-button:focus-visible{outline:3px solid #f3ca71;outline-offset:3px}
+    .capture-button:disabled{opacity:.55;cursor:not-allowed}
+    .capture-ready{margin-top:18px}
+    .capture-preview{display:block;width:100%;max-height:360px;object-fit:contain;background:#f3f6f8;border:1px solid #dce5eb;border-radius:10px}
+    .share-button{width:100%;margin-top:12px;background:#0e6d83;color:#fff;border:1px solid #0e6d83}
+    .capture-status{min-height:1.4em;margin:12px 0 0;color:#587186;font-size:.86rem}
+    .note{margin:22px 0 0;color:#64798a;line-height:1.5;font-size:.84rem}
+    .note strong{color:#435e72}
+    .strategy-panel{margin-top:18px;padding:24px 28px 28px}
+    .strategy-lead{margin:-10px 0 18px;color:#64798a;font-size:.9rem;line-height:1.5}
+    .strategy-grid{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);gap:12px}
+    .strategy-card{padding:18px;border:1px solid #dce5eb;border-radius:13px;background:#fff}
+    .strategy-card.recommended{border-color:#0e6d83;box-shadow:0 0 0 2px rgba(14,109,131,.1)}
+    .strategy-card h3{margin:0;color:#173148;font-size:1rem;line-height:1.35}
+    .strategy-sub{margin:5px 0 15px;color:#698091;font-size:.82rem;line-height:1.5}
+    .strategy-metric{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e9eef2;color:#52697d;font-size:.84rem}
+    .strategy-metric strong{color:#173148;text-align:right;white-space:nowrap}
+    .strategy-metric.total strong{color:#0e6d83}
+    .strategy-card p:last-child{margin:15px 0 0;color:#5e7383;font-size:.82rem;line-height:1.5}
+    .strategy-term-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .strategy-term-option{padding:13px;border:1px solid #dce5eb;border-radius:11px;background:#f9fbfc}
+    .strategy-term-option.best{border-color:#0e6d83;box-shadow:0 0 0 2px rgba(14,109,131,.1);background:#fff}
+    .strategy-term-option h4{margin:0;color:#173148;font-size:.95rem}
+    .strategy-term-option .strategy-sub{margin:4px 0 10px;font-size:.76rem;line-height:1.5}
+    .strategy-term-metric{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #e4ebef;color:#5e7383;font-size:.78rem}
+    .strategy-term-metric strong{color:#173148;text-align:right;white-space:nowrap}
+    .strategy-term-metric.total strong{color:#0e6d83}
+    .strategy-term-note{margin:9px 0 0!important;font-size:.75rem!important}
+    .strategy-note{margin:18px 0 0;padding:12px 14px;border-radius:9px;background:#f4f7f9;color:#5e7383;font-size:.82rem;line-height:1.5}
+    .strategy-note strong{color:#435e72}
+    .lead-panel{margin-top:18px;padding:24px 28px 28px}
+    .lead-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
+    .lead-intro{margin:-10px 0 18px;color:#64798a;font-size:.9rem;line-height:1.5}
+    .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .lead-field{margin:0}
+    .lead-field label{margin-bottom:7px}
+    .lead-field input{padding:0 14px;font:600 1rem "Averta",Georgia,serif}
+    .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#52697d;font-size:.86rem;font-weight:400;line-height:1.5}
+    .lead-consent input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#0e6d83}
+    .lead-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .lead-button{min-height:46px;padding:10px 16px;border:0;border-radius:10px;background:#0e6d83;color:#fff;font:700 .94rem "Averta",Georgia,serif;cursor:pointer}
+    .lead-button.zalo{background:#31566c}
+    .lead-button:hover{filter:brightness(.93)}
+    .lead-button:focus-visible{outline:3px solid #f3ca71;outline-offset:3px}
+    .lead-privacy{margin:12px 0 0;color:#64798a;font-size:.8rem;line-height:1.5}
+    .lead-status{min-height:1.4em;margin:10px 0 0;color:#587186;font-size:.86rem}
+    [hidden]{display:none!important}
+    @media(max-width:900px){.strategy-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.title-row{align-items:flex-start;gap:12px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.lead-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}}
+    @media(max-width:460px){.lead-grid,.lead-actions{grid-template-columns:1fr}}
+    @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.book{gap:10px;padding:12px}.book-meta{font-size:.72rem}.book-interest strong{font-size:.94rem}.strategy-term-options{grid-template-columns:1fr}}
+    @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}.book{grid-template-columns:1fr}.book-interest{text-align:left}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Bảng tính lãi tiền gửi</p>
+    <div class="title-row"><h1>Tính lãi tiền gửi</h1><span class="brand-mark">Thăng Long</span></div>
+    <p class="intro">Nhập số tiền và chọn kỳ hạn. Ngày gửi tự cập nhật theo giờ Hà Nội.</p>
+    <aside class="campaign-note" aria-label="Thông tin chương trình tham khảo"><strong>Thời gian chương trình tham khảo:</strong> Từ 01/10/2026 đến hết 31/10/2026; có thể kết thúc sớm và áp dụng theo thể lệ chính thức của đơn vị cung cấp.<br><strong>Sản phẩm tham khảo:</strong> Tiền gửi tiết kiệm, tiền gửi có kỳ hạn tại quầy. Vui lòng xác nhận trực tiếp với đơn vị cung cấp trước khi đăng ký.</aside>
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="input-title">
+        <h2 id="input-title">Thông tin khoản gửi</h2>
+        <div class="field">
+          <label for="amount">Số tiền gửi</label>
+          <div class="money-wrap"><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="2.000.000.000" aria-describedby="amount-hint amount-error"><span class="unit">VNĐ</span></div>
+          <p id="amount-hint" class="hint">Ví dụ: 2.000.000.000.</p>
+          <p id="amount-error" class="error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="term">Kỳ hạn gửi</label>
+          <select id="term"><option value="6">6 tháng</option><option value="11">11 tháng</option><option value="12" selected>12 tháng</option><option value="13">13 tháng</option></select>
+        </div>
+        <div class="fixed">
+          <div class="fixed-row"><span>Lãi suất mô phỏng</span><strong>8,80%/năm</strong></div>
+          <div class="fixed-row"><span>Ngày gửi · Hà Nội (UTC+7)</span><strong id="input-start-date">—</strong></div>
+        </div>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="result-head"><p id="result-title" class="label">Tổng lãi ước tính</p><div class="total"><span id="total">—</span> <small>VNĐ</small></div><p class="sub">Ước tính tổng lãi các sổ theo mô hình tính</p></div>
+        <div class="result-body" id="result-body">
+          <div class="meta-grid" aria-label="Thông tin kỳ gửi">
+            <div class="meta-item"><span>Kỳ hạn</span><strong id="term-display">—</strong></div>
+            <div class="meta-item"><span>Ngày gửi → tất toán</span><strong id="date-range">—</strong></div>
+            <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · 8,80%</strong></div>
+          </div>
+          <p class="section-title">Dòng tiền lãi</p>
+          <div class="books" id="books-list" aria-live="polite"></div>
+          <p id="gate-note" class="gate-note"></p>
+          <p class="section-title">Kết quả chính</p>
+          <div class="row emphasis"><span>Lãi suất quy đổi ước tính</span><strong id="effective">—</strong></div>
+          <div class="row gift"><span>Quà tặng ước tính</span><strong id="cash-gift">—</strong></div>
+          <div class="row emphasis"><span>Tổng lãi + quà ước tính</span><strong id="with-gift">—</strong></div>
+          <div class="row final"><span>Lãi + quà quy đổi theo năm (ước tính)</span><strong id="effective-with-gift">—</strong></div>
+        </div>
+      </section>
+    </div>
+    <section id="strategy-panel" class="panel strategy-panel" aria-labelledby="strategy-title" hidden>
+      <h2 id="strategy-title">Phương án tham khảo theo số tiền đang nhập</h2>
+      <p id="strategy-lead" class="strategy-lead"></p>
+      <div class="strategy-grid">
+        <article id="strategy-one-card" class="strategy-card">
+        <h3 id="strategy-one-title">1. Phân bổ theo kỳ hạn khách chọn</h3>
+          <p id="strategy-one-sub" class="strategy-sub"></p>
+          <div class="strategy-metric"><span>Lãi ước tính</span><strong id="strategy-one-interest"></strong></div>
+          <div class="strategy-metric"><span>Quà ước tính</span><strong id="strategy-one-gift"></strong></div>
+          <div class="strategy-metric total"><span>Lãi + quà</span><strong id="strategy-one-benefit"></strong></div>
+          <div class="strategy-metric total"><span>Lãi + quà quy đổi theo năm</span><strong id="strategy-one-percent"></strong></div>
+          <div class="strategy-metric total"><span>Cuối kỳ</span><strong id="strategy-one-final"></strong></div>
+          <p id="strategy-one-note"></p>
+        </article>
+        <article id="strategy-two-card" class="strategy-card">
+        <h3>2. Tham khảo kỳ hạn dài hơn</h3>
+          <p id="strategy-two-sub" class="strategy-sub"></p>
+          <div id="strategy-term-options" class="strategy-term-options"></div>
+          <p id="strategy-two-note"></p>
+        </article>
+      </div>
+      <p id="strategy-note" class="strategy-note"></p>
+    </section>
+    <section class="panel lead-panel" aria-labelledby="lead-title">
+      <h2 id="lead-title">Nhận tư vấn về phương án</h2>
+      <p class="lead-intro">Để lại tên và số điện thoại. Anh/chị chọn gửi yêu cầu qua Email hoặc Zalo.</p>
+      <form id="lead-form">
+        <div class="lead-grid">
+          <div class="field lead-field"><label for="lead-name">Tên</label><input id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="field lead-field"><label for="lead-phone">Số điện thoại liên hệ</label><input id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" pattern="[0-9+(). -]{9,18}" title="Nhập số điện thoại gồm 9–18 ký tự số hoặc dấu +" required></div>
+        </div>
+        <label class="lead-consent"><input id="lead-consent" type="checkbox" required><span>Tôi đồng ý chủ động gửi tên và số điện thoại để được liên hệ tư vấn về phương án tiền gửi. Tôi sẽ kiểm tra nội dung trước khi bấm gửi trong Email hoặc Zalo.</span></label>
+        <div class="lead-actions">
+          <button class="lead-button" type="submit" data-channel="email">Gửi yêu cầu qua Email</button>
+          <button class="lead-button zalo" type="submit" data-channel="zalo">Gửi yêu cầu qua Zalo</button>
+        </div>
+      </form>
+      <p class="lead-privacy">Trang này không lưu thông tin. Nút Email mở thư soạn sẵn đến nvd126@gmail.com; nút Zalo mở cuộc trò chuyện với Thăng Long và sao chép nội dung để anh/chị xem lại rồi tự gửi. Việc gửi chỉ hoàn tất sau khi anh/chị xác nhận trong ứng dụng.</p>
+      <p id="lead-status" class="lead-status" aria-live="polite"></p>
+    </section>
+    <section id="capture-panel" class="panel capture-panel" aria-labelledby="capture-title">
+      <h2 id="capture-title">Chụp và chia sẻ kết quả</h2>
+      <p class="capture-lead">Chọn đúng phần anh muốn gửi cho khách hàng. Ảnh sẽ được tạo theo dữ liệu đang hiển thị.</p>
+      <div class="capture-actions">
+        <button id="capture-button" class="capture-button" type="button" aria-describedby="capture-status">Chụp mục bảng tính</button>
+        <button id="capture-strategy-button" class="capture-button secondary" type="button" aria-describedby="capture-status">Chụp phương án tham khảo</button>
+        <button id="capture-full-button" class="capture-button tertiary" type="button" aria-describedby="capture-status">Chụp toàn bộ trang</button>
+      </div>
+      <p id="capture-status" class="capture-status" aria-live="polite"></p>
+      <button id="share-button" class="share-button" type="button" hidden>Chia sẻ ảnh đã tạo</button>
+      <div id="capture-ready" class="capture-ready" hidden>
+        <img id="capture-preview" class="capture-preview" alt="Ảnh kết quả vừa tạo">
+      </div>
+    </section>
+    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,8% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const byId = id => document.getElementById(id);
+      const amountInput = byId('amount');
+      const termInput = byId('term');
+      const number = value => new Intl.NumberFormat('vi-VN').format(value);
+      const money = value => `${number(value)} đ`;
+      const parseAmount = value => Number(value.replace(/\D/g, ''));
+      function cashGift(amount, months, startDate) {
+        const dateKey = startDate.year * 10000 + startDate.month * 100 + startDate.day;
+        if (dateKey < 20261001 || dateKey > 20261031) return 0;
+        const tiers = months >= 12
+          ? [[500000000, 2000000000, 500000], [2000000000, 5000000000, 2000000], [5000000000, 10000000000, 5000000], [10000000000, 20000000000, 20000000], [20000000000, 50000000000, 40000000], [50000000000, Infinity, 100000000]]
+          : months >= 6
+            ? [[500000000, 2000000000, 1000000], [2000000000, 5000000000, 4000000], [5000000000, 10000000000, 10000000], [10000000000, 20000000000, 30000000], [20000000000, 50000000000, 60000000], [50000000000, Infinity, 150000000]]
+            : [];
+        const tier = tiers.find(([minimum, maximum]) => amount >= minimum && amount < maximum);
+        return tier ? tier[2] : 0;
+      }
+      const captureButton = byId('capture-button');
+      const captureStrategyButton = byId('capture-strategy-button');
+      const captureFullButton = byId('capture-full-button');
+      const captureReady = byId('capture-ready');
+      const captureStatus = byId('capture-status');
+      const shareButton = byId('share-button');
+      const captureButtons = [captureButton, captureStrategyButton, captureFullButton];
+      let captureUrl = null;
+      let captureBlob = null;
+      let captureFile = null;
+      let captureSignature = null;
+      let strategyState = null;
+      function clearCapture() {
+        if (captureUrl) URL.revokeObjectURL(captureUrl);
+        captureUrl = null;
+        captureBlob = null;
+        captureFile = null;
+        captureSignature = null;
+        captureReady.hidden = true;
+        shareButton.hidden = true;
+        byId('capture-preview').removeAttribute('src');
+        captureStatus.textContent = '';
+      }
+      function hanoiToday() {
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+        const value = type => Number(parts.find(part => part.type === type).value);
+        return { year: value('year'), month: value('month'), day: value('day') };
+      }
+      function addMonths(date, months) {
+        const target = new Date(Date.UTC(date.year, date.month - 1 + months, 1));
+        const year = target.getUTCFullYear();
+        const month = target.getUTCMonth() + 1;
+        const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        return { year, month, day: Math.min(date.day, lastDay) };
+      }
+      const formatDate = date => `${date.day}/${date.month}/${date.year}`;
+      const utcDay = date => Date.UTC(date.year, date.month - 1, date.day);
+      function maturityDate(start, months) {
+        return addMonths(start, months);
+      }
+      const strategyTerms = [6, 11, 12, 13];
+      const strategyUnit = 100000000;
+      const strategyMaxUnits = 300;
+      const minimumInterest = 3000000;
+      let currentCalculation = null;
+      function calculateDeposit(principal, months, startDate) {
+        const end = maturityDate(startDate, months);
+        const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
+        const rateForTerm = 0.088 * days / 365;
+        const interests = [];
+        let current = principal;
+        let totalInterest = 0;
+        for (let index = 0; index < 20; index += 1) {
+          const interest = Math.round(current * rateForTerm);
+          interests.push(interest);
+          totalInterest += interest;
+          if (interest < minimumInterest) break;
+          current = interest;
+        }
+        const gift = cashGift(principal, months, startDate);
+        return {
+          amount: principal,
+          months,
+          start: startDate,
+          end,
+          days,
+          interests,
+          interest: totalInterest,
+          gift,
+          benefit: totalInterest + gift,
+          final: principal + totalInterest + gift,
+        };
+      }
+      function evaluateStrategyParts(parts, startDate) {
+        const details = parts.filter(part => part.amount > 0).map(part => calculateDeposit(part.amount, part.months, startDate));
+        return {
+          parts: details,
+          amount: details.reduce((sum, part) => sum + part.amount, 0),
+          interest: details.reduce((sum, part) => sum + part.interest, 0),
+          gift: details.reduce((sum, part) => sum + part.gift, 0),
+          benefit: details.reduce((sum, part) => sum + part.benefit, 0),
+        };
+      }
+      function isBetterStrategy(candidate, current) {
+        if (!current) return true;
+        if (candidate.benefit !== current.benefit) return candidate.benefit > current.benefit;
+        if (candidate.parts.length !== current.parts.length) return candidate.parts.length < current.parts.length;
+        return candidate.parts.reduce((sum, part) => sum + part.months, 0) > current.parts.reduce((sum, part) => sum + part.months, 0);
+      }
+      function addStrategyCandidate(candidates, parts, amount, startDate) {
+        const plan = evaluateStrategyParts(parts, startDate);
+        if (plan.amount === amount) candidates.push(plan);
+      }
+      function splitIntoEqualParts(amount, count, months) {
+        const base = Math.floor(amount / count);
+        const parts = Array.from({ length: count }, () => ({ amount: base, months }));
+        parts[parts.length - 1].amount += amount - base * count;
+        return parts;
+      }
+      function buildBestSplitForTerm(amount, months, startDate) {
+        const candidates = [];
+        addStrategyCandidate(candidates, [{ amount, months }], amount, startDate);
+        const twoBillionParts = [];
+        let remaining = amount;
+        while (remaining > 2000000000) {
+          twoBillionParts.push({ amount: 2000000000, months });
+          remaining -= 2000000000;
+        }
+        if (remaining > 0) twoBillionParts.push({ amount: remaining, months });
+        addStrategyCandidate(candidates, twoBillionParts, amount, startDate);
+        const fiveHundredMillionParts = [];
+        remaining = amount;
+        while (remaining > 500000000) {
+          fiveHundredMillionParts.push({ amount: 500000000, months });
+          remaining -= 500000000;
+        }
+        if (remaining > 0) fiveHundredMillionParts.push({ amount: remaining, months });
+        addStrategyCandidate(candidates, fiveHundredMillionParts, amount, startDate);
+        for (let count = 2; count <= 12 && count <= Math.floor(amount / 100000000); count += 1) {
+          addStrategyCandidate(candidates, splitIntoEqualParts(amount, count, months), amount, startDate);
+        }
+        const wholeUnits = Math.floor(amount / strategyUnit);
+        const remainder = amount - wholeUnits * strategyUnit;
+        if (wholeUnits > 0 && wholeUnits <= strategyMaxUnits) {
+          const best = Array(wholeUnits + 1).fill(null);
+          best[0] = { value: 0, parts: [] };
+          for (let used = 1; used <= wholeUnits; used += 1) {
+            for (let piece = 1; piece <= used; piece += 1) {
+              const previous = best[used - piece];
+              if (!previous) continue;
+              const part = calculateDeposit(piece * strategyUnit, months, startDate);
+              const candidate = { value: previous.value + part.benefit, parts: [...previous.parts, { amount: piece * strategyUnit, months }] };
+              if (!best[used] || candidate.value > best[used].value || (candidate.value === best[used].value && candidate.parts.length < best[used].parts.length)) best[used] = candidate;
+            }
+          }
+          if (best[wholeUnits]) {
+            if (remainder > 0) addStrategyCandidate(candidates, [...best[wholeUnits].parts, { amount: remainder, months }], amount, startDate);
+            else addStrategyCandidate(candidates, best[wholeUnits].parts, amount, startDate);
+          }
+        }
+        return candidates.reduce((best, candidate) => isBetterStrategy(candidate, best) ? candidate : best, null);
+      }
+      function strategyPlanLabel(plan) {
+        function compactAmount(value) {
+          if (value >= 1000000000) {
+            return `${(value / 1000000000).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} tỷ`;
+          }
+          if (value >= 1000000) {
+            return `${(value / 1000000).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} triệu`;
+          }
+          return money(value);
+        }
+        const groups = [];
+        const groupMap = new Map();
+        plan.parts.forEach(part => {
+          const key = `${part.amount}|${part.months}`;
+          const existing = groupMap.get(key);
+          if (existing) {
+            existing.count += 1;
+          } else {
+            const group = { amount: part.amount, months: part.months, count: 1 };
+            groupMap.set(key, group);
+            groups.push(group);
+          }
+        });
+        return groups.map(group => {
+          const count = group.count > 1 ? `${group.count} sổ × ` : '';
+          return `${count}${compactAmount(group.amount)} · ${group.months} tháng`;
+        }).join(' + ');
+      }
+      function strategyMaturityLabel(plan) {
+        return plan.parts.map(part => formatDate(part.end)).filter((date, index, dates) => dates.indexOf(date) === index).join(', ');
+      }
+      function strategyAnnualizedPercent(plan) {
+        const weightedDays = plan.parts.reduce((sum, part) => sum + part.days * part.amount, 0) / plan.amount;
+        return `${(plan.benefit / plan.amount * 365 / weightedDays * 100).toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
+      }
+      function renderStrategyCard(prefix, plan, note) {
+        byId(`${prefix}-sub`).textContent = strategyPlanLabel(plan);
+        byId(`${prefix}-interest`).textContent = money(plan.interest);
+        byId(`${prefix}-gift`).textContent = money(plan.gift);
+        byId(`${prefix}-benefit`).textContent = money(plan.benefit);
+        byId(`${prefix}-percent`).textContent = strategyAnnualizedPercent(plan);
+        byId(`${prefix}-final`).textContent = money(plan.amount + plan.benefit);
+        byId(`${prefix}-note`).textContent = note;
+      }
+      function renderStrategies(amount, startDate, requestedMonths) {
+        const requestedPlan = buildBestSplitForTerm(amount, requestedMonths, startDate);
+        const requestedSingle = evaluateStrategyParts([{ amount, months: requestedMonths }], startDate);
+        const longerPlans = strategyTerms.filter(months => months > requestedMonths).map(months => buildBestSplitForTerm(amount, months, startDate));
+        const bestLonger = longerPlans.reduce((best, candidate) => isBetterStrategy(candidate, best) ? candidate : best, null);
+        strategyState = { amount, startDate, requestedMonths, requestedPlan, requestedSingle, longerPlans, bestLonger };
+        byId('strategy-panel').hidden = false;
+        byId('strategy-lead').textContent = `Khách chọn ${money(amount)} · kỳ hạn ${requestedMonths} tháng · lãi suất 8,8%/năm · ngày gửi ${formatDate(startDate)}.`;
+        renderStrategyCard('strategy-one', requestedPlan, `Đúng kỳ hạn khách chọn; ngày đáo hạn dự kiến ${strategyMaturityLabel(requestedPlan)}.`);
+        byId('strategy-two-sub').textContent = longerPlans.length ? 'Chỉ hiển thị các kỳ hạn dài hơn để khách cân nhắc thêm.' : 'Khách đã chọn kỳ hạn dài nhất hiện có.';
+        byId('strategy-term-options').innerHTML = longerPlans.length ? longerPlans.map(plan => {
+          const termBest = plan === bestLonger;
+          return `<div class="strategy-term-option${termBest ? ' best' : ''}"><h4>${plan.parts[0].months} tháng${termBest ? ' · nên cân nhắc' : ''}</h4><p class="strategy-sub">${strategyPlanLabel(plan)}</p><div class="strategy-term-metric"><span>Lãi ước tính</span><strong>${money(plan.interest)}</strong></div><div class="strategy-term-metric"><span>Quà ước tính</span><strong>${money(plan.gift)}</strong></div><div class="strategy-term-metric total"><span>Lãi + quà ước tính</span><strong>${money(plan.benefit)}</strong></div><div class="strategy-term-metric total"><span>Lãi + quà quy đổi theo năm</span><strong>${strategyAnnualizedPercent(plan)}</strong></div><p class="strategy-term-note">Cuối kỳ ước tính: ${money(plan.amount + plan.benefit)}.</p></div>`;
+        }).join('') : '<p class="strategy-term-note">Không còn kỳ hạn dài hơn trong danh sách hiện tại.</p>';
+        const splitDifference = requestedPlan.benefit - requestedSingle.benefit;
+        byId('strategy-one-note').textContent = splitDifference > 0 ? `Theo mô hình ước tính, cách chia này cao hơn khoảng ${money(splitDifference)} so với gửi một sổ cùng kỳ hạn.` : 'Theo mô hình ước tính, chia sổ không tạo thêm lợi ích đáng kể so với gửi một sổ.';
+        byId('strategy-two-note').textContent = longerPlans.length ? `Kỳ hạn dài hơn tốt nhất hiện tại là ${bestLonger.parts[0].months} tháng, cao hơn phương án khách chọn khoảng ${money(bestLonger.benefit - requestedPlan.benefit)}.` : 'Có thể giữ nguyên kỳ hạn khách chọn vì đây là kỳ hạn dài nhất hiện có.';
+        const oneCard = byId('strategy-one-card');
+        const twoCard = byId('strategy-two-card');
+        oneCard.classList.toggle('recommended', !longerPlans.length);
+        twoCard.classList.toggle('recommended', Boolean(longerPlans.length));
+        byId('strategy-note').innerHTML = `<strong>Cách đọc:</strong> Phương án 1 giữ đúng kỳ hạn khách chọn; các mục bên cạnh cho thấy kết quả mô phỏng nếu cân nhắc kỳ hạn dài hơn. Mức lãi + quà quy đổi theo năm giúp tiện so sánh. Kết quả giả định quà tính riêng cho từng sổ và chỉ mang tính tham khảo; tổ chức cung cấp xác nhận lãi suất, quà tặng, điều kiện và kết quả thực tế.`;
+      }
+      function calculate() {
+        const amount = parseAmount(amountInput.value);
+        const months = Number(termInput.value);
+        const start = hanoiToday();
+        const end = maturityDate(start, months);
+        const days = Math.round((utcDay(end) - utcDay(start)) / 86400000);
+        byId('input-start-date').textContent = formatDate(start);
+        const error = byId('amount-error');
+        if (!Number.isSafeInteger(amount) || amount <= 0) {
+          clearCapture();
+          captureButton.disabled = true;
+          captureStrategyButton.disabled = true;
+          captureFullButton.disabled = true;
+          strategyState = null;
+          error.textContent = amountInput.value.trim() ? 'Vui lòng nhập số tiền hợp lệ.' : 'Vui lòng nhập số tiền gửi.';
+          amountInput.setAttribute('aria-invalid', 'true');
+          byId('result-body').hidden = true;
+          byId('strategy-panel').hidden = true;
+          byId('total').textContent = '—';
+          return;
+        }
+        error.textContent = '';
+        amountInput.removeAttribute('aria-invalid');
+        captureButton.disabled = false;
+        captureStrategyButton.disabled = false;
+        captureFullButton.disabled = false;
+        if (captureSignature && captureSignature !== `${amount}|${months}|${formatDate(start)}`) clearCapture();
+        byId('result-body').hidden = false;
+        const rateForTerm = 0.088 * days / 365;
+        const interests = [];
+        let current = amount;
+        for (let index = 0; index < 20; index += 1) {
+          const interest = Math.round(current * rateForTerm);
+          interests.push(interest);
+          if (interest < minimumInterest) break;
+          current = interest;
+        }
+        const total = interests.reduce((sum, interest) => sum + interest, 0);
+        const effective = total / amount * 365 / days * 100;
+        const effectiveText = `${effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
+        const gift = cashGift(amount, months, start);
+        const totalWithGift = total + gift;
+        const effectiveWithGift = totalWithGift / amount * 365 / days * 100;
+        currentCalculation = { amount, months, start, end, days, interests, total, gift, totalWithGift };
+        byId('total').textContent = number(total);
+        byId('term-display').textContent = termInput.selectedOptions[0].textContent;
+        byId('date-range').textContent = `${formatDate(start)} → ${formatDate(end)}`;
+        byId('days').textContent = `${number(days)} ngày`;
+        byId('books-list').replaceChildren(...interests.map((interest, index) => {
+          const book = document.createElement('div');
+          book.className = 'book';
+          const details = document.createElement('div');
+          const title = document.createElement('span');
+          title.className = 'book-name';
+          title.textContent = `Sổ ${index + 1} · ${index === 0 ? 'Đầu kỳ' : 'Tái gửi lãi'}`;
+          const principal = document.createElement('span');
+          principal.className = 'book-meta';
+          principal.textContent = index === 0 ? `Tiền gửi: ${money(amount)}` : `Mở từ lãi Sổ ${index}: ${money(interests[index - 1])}`;
+          details.append(title, principal);
+          const result = document.createElement('div');
+          result.className = 'book-interest';
+          const label = document.createElement('span');
+          label.textContent = 'Tiền lãi';
+          const value = document.createElement('strong');
+          value.textContent = money(interest);
+          result.append(label, value);
+          book.append(details, result);
+          return book;
+        }));
+        const lastIndex = interests.length - 1;
+        const lastInterest = interests[lastIndex];
+        byId('gate-note').textContent = lastInterest < minimumInterest
+          ? `Dừng sau Sổ ${interests.length}: lãi sổ này chưa đủ 3.000.000 đồng để mở sổ tiếp theo.`
+          : `Đạt ngưỡng 3.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
+        byId('effective').textContent = effectiveText;
+        byId('cash-gift').textContent = money(gift);
+        byId('with-gift').textContent = money(totalWithGift);
+        byId('effective-with-gift').textContent = `${effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
+        renderStrategies(amount, start, months);
+      }
+      function drawStatement() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1800 + Math.max(0, (currentCalculation?.interests.length || 1) - 4) * 68;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.fillStyle = '#f3f6f8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#112e46';
+        ctx.fillRect(42, 42, 996, 230);
+        ctx.fillStyle = '#c9d9e3';
+        ctx.font = '600 26px Averta, Georgia, serif';
+        ctx.fillText('BẢNG TÍNH LÃI TIỀN GỬI', 82, 100);
+        ctx.fillStyle = '#f1d500';
+        ctx.font = '700 italic 32px Lora, Georgia, serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Thăng Long', 998, 100);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 35px Averta, Georgia, serif';
+        ctx.fillText('Tổng lãi ước tính', 82, 160);
+        ctx.font = '700 54px Averta, Georgia, serif';
+        ctx.fillText(`${byId('total').textContent} VNĐ`, 82, 233);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(42, 292, 996, canvas.height - 360);
+        let y = 310;
+        function section(title) {
+          ctx.fillStyle = '#eaf2f5';
+          ctx.fillRect(62, y, 956, 48);
+          ctx.fillStyle = '#31566c';
+          ctx.font = '700 24px Averta, Georgia, serif';
+          ctx.fillText(title, 82, y + 33);
+          y += 48;
+        }
+        function row(label, value, kind = '') {
+          const height = 64;
+          if (kind === 'gift') {
+            ctx.fillStyle = '#fff9d6';
+            ctx.fillRect(62, y, 956, height);
+          }
+          ctx.strokeStyle = '#e2e9ee';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(62, y + height);
+          ctx.lineTo(1018, y + height);
+          ctx.stroke();
+          const fontSize = label.length > 28 ? 25 : 28;
+          ctx.fillStyle = '#405d70';
+          ctx.font = `${kind === 'strong' ? 700 : 400} ${fontSize}px Averta, Georgia, serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, 82, y + height / 2, 520);
+          ctx.fillStyle = kind === 'strong' ? '#0e6d83' : '#173148';
+          ctx.font = `${kind === 'strong' ? 700 : 600} 28px Averta, Georgia, serif`;
+          ctx.textAlign = 'right';
+          ctx.fillText(value, 998, y + height / 2, 385);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          y += height;
+        }
+        section('THÔNG TIN KHOẢN GỬI');
+        row('Kỳ hạn gửi', termInput.selectedOptions[0].textContent);
+        row('Tiền gửi', money(currentCalculation.amount));
+        row('Ngày gửi → tất toán', byId('date-range').textContent);
+        row('Số ngày · lãi suất', `${byId('days').textContent} · 8,80%`);
+        section('DÒNG TIỀN LÃI');
+        currentCalculation.interests.forEach((interest, index) => {
+          row(`Sổ ${index + 1} · Tiền lãi`, money(interest), 'strong');
+        });
+        section('KẾT QUẢ CHÍNH');
+        row('Tổng lãi ước tính', `${byId('total').textContent} đ`, 'strong');
+        row('Lãi suất quy đổi ước tính', byId('effective').textContent, 'strong');
+        row('Quà tặng ước tính', byId('cash-gift').textContent, 'gift');
+        row('Tổng lãi + quà ước tính', byId('with-gift').textContent, 'strong');
+        row('Lãi + quà quy đổi theo năm (ước tính)', byId('effective-with-gift').textContent, 'strong');
+        ctx.fillStyle = '#5e7383';
+        ctx.font = '400 17px Averta, Georgia, serif';
+        y += 34;
+        ctx.fillText('Sổ tiếp theo được tính khi lãi sổ liền trước đạt từ 3.000.000 đồng; mỗi vòng làm tròn đến đồng.', 62, y);
+        ctx.fillText('Quà tặng áp dụng từ 01/10/2026 đến hết 31/10/2026, có thể kết thúc sớm.', 62, y + 30);
+        ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 60);
+        return canvas;
+      }
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2, align = 'left') {
+        const words = String(text).split(/\s+/);
+        const lines = [];
+        let line = '';
+        words.forEach(word => {
+          const candidate = line ? `${line} ${word}` : word;
+          if (line && ctx.measureText(candidate).width > maxWidth) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = candidate;
+          }
+        });
+        if (line) lines.push(line);
+        if (lines.length > maxLines) {
+          lines.length = maxLines;
+          let last = lines[maxLines - 1];
+          while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 1) last = last.slice(0, -1);
+          lines[maxLines - 1] = `${last}…`;
+        }
+        ctx.textAlign = align;
+        lines.forEach((value, index) => ctx.fillText(value, x, y + index * lineHeight));
+        ctx.textAlign = 'left';
+        return Math.max(lines.length, 1);
+      }
+      function drawStrategy() {
+        if (!strategyState) throw new Error('Strategy unavailable');
+        const { amount, requestedMonths, requestedPlan, requestedSingle, longerPlans, bestLonger } = strategyState;
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        // Dùng canvas đệm đủ lớn rồi cắt theo nội dung thực tế để không bao giờ
+        // làm mất phần Phương án 2 hoặc các kỳ hạn dài hơn ở cuối ảnh.
+        canvas.height = 4000;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.fillStyle = '#f3f6f8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#112e46';
+        ctx.fillRect(42, 42, 996, 230);
+        ctx.fillStyle = '#c9d9e3';
+        ctx.font = '600 26px Averta, Georgia, serif';
+        ctx.fillText('PHƯƠNG ÁN THAM KHẢO', 82, 100);
+        ctx.fillStyle = '#f1d500';
+        ctx.font = '700 italic 32px Lora, Georgia, serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Thăng Long', 998, 100);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 35px Averta, Georgia, serif';
+        ctx.fillText('Đầy đủ các phương án để khách lựa chọn', 82, 160);
+        ctx.font = '700 42px Averta, Georgia, serif';
+        ctx.fillText(`${money(amount)} · ${requestedMonths} tháng`, 82, 220);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(42, 292, 996, canvas.height - 334);
+        let y = 320;
+        function section(title) {
+          ctx.fillStyle = '#eaf2f5';
+          ctx.fillRect(62, y, 956, 48);
+          ctx.fillStyle = '#31566c';
+          ctx.font = '700 24px Averta, Georgia, serif';
+          ctx.fillText(title, 82, y + 33);
+          y += 48;
+        }
+        function row(label, value, kind = '') {
+          ctx.strokeStyle = '#e2e9ee';
+          ctx.lineWidth = 1;
+          ctx.fillStyle = '#405d70';
+          ctx.font = '400 26px Averta, Georgia, serif';
+          const labelLines = wrapCanvasText(ctx, label, 82, y + 31, 510, 27, 2);
+          ctx.fillStyle = kind === 'strong' ? '#0e6d83' : '#173148';
+          ctx.font = `${kind === 'strong' ? 700 : 600} 26px Averta, Georgia, serif`;
+          const valueLines = wrapCanvasText(ctx, value, 998, y + 31, 385, 27, 2, 'right');
+          const height = Math.max(labelLines, valueLines) * 27 + 22;
+          ctx.beginPath();
+          ctx.moveTo(62, y + height);
+          ctx.lineTo(1018, y + height);
+          ctx.stroke();
+          y += height;
+        }
+        section('PHƯƠNG ÁN 1 · ĐÚNG KỲ HẠN KHÁCH CHỌN');
+        row('Cách chia sổ', strategyPlanLabel(requestedPlan));
+        row('Lãi ước tính', money(requestedPlan.interest), 'strong');
+        row('Quà ước tính', money(requestedPlan.gift));
+        row('Tổng lãi + quà ước tính', money(requestedPlan.benefit), 'strong');
+        row('Lãi + quà quy đổi theo năm', strategyAnnualizedPercent(requestedPlan), 'strong');
+        row('Cuối kỳ', money(requestedPlan.amount + requestedPlan.benefit), 'strong');
+        row('Ngày đáo hạn dự kiến', strategyMaturityLabel(requestedPlan));
+        const splitDifference = requestedPlan.benefit - requestedSingle.benefit;
+        row('Giải thích', splitDifference > 0 ? `Chia sổ tăng khoảng ${money(splitDifference)} so với gửi một sổ cùng kỳ hạn.` : 'Chia sổ không tạo thêm lợi ích đáng kể với số tiền này.');
+        section('PHƯƠNG ÁN 2 · KỲ HẠN DÀI HƠN');
+        if (!longerPlans.length) {
+          row('Gợi ý', 'Đây là kỳ hạn dài nhất hiện có.');
+        } else {
+          longerPlans.forEach(plan => {
+            row(`${plan.parts[0].months} tháng${plan === bestLonger ? ' · nên cân nhắc' : ''}`, strategyPlanLabel(plan));
+            row('Tổng lãi + quà ước tính', money(plan.benefit), 'strong');
+            row('Lãi + quà quy đổi theo năm', strategyAnnualizedPercent(plan), 'strong');
+            row('Tổng cuối kỳ ước tính', money(plan.amount + plan.benefit));
+          });
+          row('Kết luận', `Kỳ hạn dài hơn tốt nhất hiện tại là ${bestLonger.parts[0].months} tháng.`);
+        }
+        ctx.fillStyle = '#5e7383';
+        ctx.font = '400 17px Averta, Georgia, serif';
+        const contentBottom = Math.min(canvas.height, y + 100);
+        const result = document.createElement('canvas');
+        result.width = canvas.width;
+        result.height = contentBottom;
+        const resultContext = result.getContext('2d');
+        if (!resultContext) throw new Error('Canvas unavailable');
+        resultContext.drawImage(canvas, 0, 0);
+        return result;
+      }
+      function drawFullPage() {
+        const statement = drawStatement();
+        const strategy = drawStrategy();
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = statement.height + strategy.height + 40;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.fillStyle = '#f3f6f8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(statement, 0, 0);
+        ctx.drawImage(strategy, 0, statement.height + 40);
+        return canvas;
+      }
+      async function createCapture(kind) {
+        calculate();
+        const button = kind === 'strategy' ? captureStrategyButton : kind === 'full' ? captureFullButton : captureButton;
+        if (button.disabled) return;
+        captureButtons.forEach(item => { item.disabled = true; });
+        captureStatus.textContent = 'Đang tạo ảnh...';
+        try {
+          if (document.fonts) await document.fonts.ready;
+          const canvas = kind === 'strategy' ? drawStrategy() : kind === 'full' ? drawFullPage() : drawStatement();
+          const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG unavailable')), 'image/png'));
+          clearCapture();
+          const date = hanoiToday();
+          const prefix = kind === 'strategy' ? 'phuong-an-toi-uu' : kind === 'full' ? 'tong-the-bang-tinh' : 'bang-tinh-lai';
+          const name = `${prefix}-${date.year}${String(date.month).padStart(2, '0')}${String(date.day).padStart(2, '0')}-${termInput.value}thang.png`;
+          captureUrl = URL.createObjectURL(blob);
+          captureBlob = blob;
+          captureFile = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+          captureSignature = `${parseAmount(amountInput.value)}|${termInput.value}|${formatDate(date)}`;
+          byId('capture-preview').src = captureUrl;
+          captureReady.hidden = false;
+          shareButton.hidden = false;
+          captureStatus.textContent = 'Ảnh đã sẵn sàng. Nhấn “Chia sẻ ảnh đã tạo” để gửi khách hàng.';
+        } catch {
+          captureStatus.textContent = 'Không tạo được ảnh. Vui lòng thử lại.';
+        } finally {
+          captureButtons.forEach(item => { item.disabled = false; });
+        }
+      }
+      captureButton.addEventListener('click', () => createCapture('standard'));
+      captureStrategyButton.addEventListener('click', () => createCapture('strategy'));
+      captureFullButton.addEventListener('click', () => createCapture('full'));
+      shareButton.addEventListener('click', async () => {
+        if (!captureBlob) return;
+        try {
+          let canShareFile = false;
+          try { canShareFile = Boolean(captureFile && navigator.share && navigator.canShare && navigator.canShare({ files: [captureFile] })); } catch {}
+          if (canShareFile) {
+            await navigator.share({ files: [captureFile], title: 'Bảng tính lãi tiền gửi' });
+          } else if (navigator.clipboard?.write && typeof ClipboardItem === 'function') {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': captureBlob })]);
+            captureStatus.textContent = 'Đã sao chép ảnh. Hãy dán vào ứng dụng nhắn tin để gửi khách hàng.';
+          } else {
+            captureStatus.textContent = 'Trình duyệt này chưa hỗ trợ chia sẻ ảnh. Hãy nhấn giữ ảnh xem trước để lưu.';
+          }
+        } catch (error) {
+          if (error.name !== 'AbortError') captureStatus.textContent = 'Không chia sẻ được ảnh. Hãy thử lại hoặc nhấn giữ ảnh xem trước để lưu.';
+        }
+      });
+      byId('lead-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const name = byId('lead-name').value.trim();
+        const phone = byId('lead-phone').value.trim();
+        if (!name || !phone || !byId('lead-consent').checked) return;
+        const channel = event.submitter?.dataset.channel;
+        const subject = 'Yêu cầu tư vấn phương án tiền gửi';
+        const details = `Khách hàng cần tư vấn về phương án tiền gửi.\nTên: ${name}\nSố điện thoại: ${phone}\nSố tiền đang xem: ${amountInput.value} VNĐ\nKỳ hạn đang chọn: ${termInput.value} tháng`;
+        const status = byId('lead-status');
+        if (channel === 'email') {
+          status.textContent = 'Đang mở ứng dụng Email với nội dung đã điền. Vui lòng kiểm tra rồi bấm Gửi.';
+          window.location.href = `mailto:nvd126@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
+          return;
+        }
+        if (channel === 'zalo') {
+          const zaloTab = window.open('https://zalo.me/84779933388', '_blank');
+          if (zaloTab) zaloTab.opener = null;
+          try {
+            await navigator.clipboard.writeText(details);
+            status.textContent = 'Đã sao chép nội dung yêu cầu và mở Zalo. Hãy dán vào cuộc trò chuyện, kiểm tra rồi bấm Gửi.';
+          } catch {
+            status.textContent = 'Đã mở Zalo. Hãy sao chép tên, số điện thoại và thông tin khoản gửi rồi gửi trong cuộc trò chuyện.';
+          }
+        }
+      });
+      amountInput.addEventListener('input', () => {
+        const digits = amountInput.value.replace(/\D/g, '').slice(0, 15);
+        amountInput.value = digits ? number(Number(digits)) : '';
+        calculate();
+      });
+      termInput.addEventListener('change', calculate);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) calculate(); });
+      window.addEventListener('focus', calculate);
+      window.setInterval(calculate, 60000);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
