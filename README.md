@@ -16,7 +16,7 @@ Quà tặng theo bảng: kỳ hạn 6 và 11 tháng nhận lần lượt 1 tri�
 
 Trang hiển thị thương hiệu **Chi nhánh Thăng Long**, số tư vấn `0779933388` và hệ thống tiêu đề được phân cấp bằng màu xanh đậm cùng điểm nhấn vàng, ưu tiên dễ đọc trên máy tính và điện thoại.
 
-Form liên hệ chỉ yêu cầu số điện thoại và xác nhận đồng ý. Nút gửi mở Email soạn sẵn chỉ gồm số điện thoại, gửi tới `nvd126@gmail.com`; khách cần xem lại và bấm gửi trong ứng dụng. Đây là website tĩnh nên trang không tự lưu hay tự chuyển lead. Nếu muốn thu thập tự động, cần kết nối một dịch vụ hoặc máy chủ nhận form và công bố cách xử lý dữ liệu phù hợp trước khi chạy quảng cáo.
+Form lead yêu cầu số điện thoại; số tiền và kỳ hạn được tự lấy từ bảng tính hiện tại. Form được cấu hình gửi qua EmailJS tới `nvd126@gmail.com`. Template ID, Service ID và Public Key đã được điền vào `leadEmailConfig` trong `index.html`; template EmailJS cần gửi cố định tới `nvd126@gmail.com` với các biến `phone`, `amount`, `term`, `branch`. Không gửi mật khẩu Gmail hoặc private key vào mã trang; chỉ dùng Public Key, Service ID và Template ID. EmailJS là bên thứ ba; theo chính sách của họ, máy chủ ở Hoa Kỳ và dịch vụ xử lý nhật ký yêu cầu. Trang đã nêu điều này và dẫn chính sách dữ liệu trước nút đồng ý. Cần gửi thử từ website và xác nhận email đến hộp thư (kể cả thư mục Spam) trước khi quảng cáo.
 
 Các phương án chia sổ được trình bày theo nhóm dễ đọc: các sổ có cùng số tiền và kỳ hạn sẽ được gom lại, ví dụ `3 sổ × 2 tỷ · 6 tháng + 600 triệu · 6 tháng`, nhưng số liệu tính toán gốc vẫn giữ nguyên.
 
