@@ -113,26 +113,29 @@
     .strategy-term-note{margin:9px 0 0!important;font-size:.75rem!important}
     .strategy-note{margin:18px 0 0;padding:12px 14px;border-radius:9px;background:#f4f7f9;color:#5e7383;font-size:.82rem;line-height:1.5}
     .strategy-note strong{color:#435e72}
-    .lead-panel{margin-top:18px;padding:24px 28px 28px}
+    .lead-panel{margin-top:18px;padding:24px 28px 28px;border:2px solid #f1c75b;background:linear-gradient(135deg,#fff9e7 0%,#fff 68%);box-shadow:0 16px 42px rgba(19,50,71,.09)}
     .lead-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
-    .lead-intro{margin:-10px 0 18px;color:#64798a;font-size:.9rem;line-height:1.5}
-    .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .lead-intro{margin:-10px 0 16px;color:#52697d;font-size:.94rem;line-height:1.5}
+    .lead-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 17px;border-radius:12px;background:#112e46;color:#e7eff4}
+    .lead-contact span{font-size:.9rem}
+    .lead-contact a{color:#fff;font-size:1.15rem;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+    .lead-contact a:hover{text-decoration:underline}
+    .lead-grid{display:grid;grid-template-columns:1fr;gap:0}
     .lead-field{margin:0}
     .lead-field label{margin-bottom:7px}
     .lead-field input{padding:0 14px;font:600 1rem "Averta",Georgia,serif}
     .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#52697d;font-size:.86rem;font-weight:400;line-height:1.5}
     .lead-consent input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#0e6d83}
-    .lead-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .lead-button{min-height:46px;padding:10px 16px;border:0;border-radius:10px;background:#0e6d83;color:#fff;font:700 .94rem "Averta",Georgia,serif;cursor:pointer}
-    .lead-button.zalo{background:#31566c}
+    .lead-actions{display:grid;grid-template-columns:1fr;gap:10px}
+    .lead-button{width:100%;min-height:50px;padding:11px 18px;border:0;border-radius:10px;background:#0e6d83;color:#fff;font:700 1rem "Averta",Georgia,serif;cursor:pointer;box-shadow:0 5px 14px rgba(14,109,131,.18)}
     .lead-button:hover{filter:brightness(.93)}
     .lead-button:focus-visible{outline:3px solid #f3ca71;outline-offset:3px}
     .lead-privacy{margin:12px 0 0;color:#64798a;font-size:.8rem;line-height:1.5}
     .lead-status{min-height:1.4em;margin:10px 0 0;color:#587186;font-size:.86rem}
     [hidden]{display:none!important}
     @media(max-width:900px){.strategy-grid{grid-template-columns:1fr}}
-    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.title-row{align-items:flex-start;gap:12px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.lead-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}}
-    @media(max-width:460px){.lead-grid,.lead-actions{grid-template-columns:1fr}}
+    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.lead-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}}
+    @media(max-width:460px){.lead-contact{align-items:flex-start;flex-direction:column;gap:5px}}
     @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.book{gap:10px;padding:12px}.book-meta{font-size:.72rem}.book-interest strong{font-size:.94rem}.strategy-term-options{grid-template-columns:1fr}}
     @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}.book{grid-template-columns:1fr}.book-interest{text-align:left}}
   </style>
@@ -140,7 +143,7 @@
 <body>
   <main>
     <p class="eyebrow">Bảng tính lãi tiền gửi</p>
-    <div class="title-row"><h1>Tính lãi tiền gửi</h1><span class="brand-mark">Thăng Long</span></div>
+    <div class="title-row"><h1>Tính lãi tiền gửi</h1><span class="brand-mark">Chi nhánh Thăng Long</span></div>
     <p class="intro">Nhập số tiền và chọn kỳ hạn. Ngày gửi tự cập nhật theo giờ Hà Nội.</p>
     <aside class="campaign-note" aria-label="Thông tin chương trình tham khảo"><strong>Thời gian chương trình tham khảo:</strong> Từ 01/10/2026 đến hết 31/10/2026; có thể kết thúc sớm và áp dụng theo thể lệ chính thức của đơn vị cung cấp.<br><strong>Sản phẩm tham khảo:</strong> Tiền gửi tiết kiệm, tiền gửi có kỳ hạn tại quầy. Vui lòng xác nhận trực tiếp với đơn vị cung cấp trước khi đăng ký.</aside>
     <div class="layout">
@@ -204,20 +207,17 @@
       <p id="strategy-note" class="strategy-note"></p>
     </section>
     <section class="panel lead-panel" aria-labelledby="lead-title">
-      <h2 id="lead-title">Nhận tư vấn về phương án</h2>
-      <p class="lead-intro">Để lại tên và số điện thoại. Anh/chị chọn gửi yêu cầu qua Email hoặc Zalo.</p>
+      <h2 id="lead-title">Để lại số điện thoại nhận tư vấn</h2>
+      <p class="lead-intro">Chi nhánh Thăng Long sẽ liên hệ để giải đáp về phương án tiền gửi.</p>
+      <div class="lead-contact"><span>Điện thoại tư vấn trực tiếp</span><a href="tel:+84779933388">0779933388</a></div>
       <form id="lead-form">
         <div class="lead-grid">
-          <div class="field lead-field"><label for="lead-name">Tên</label><input id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
           <div class="field lead-field"><label for="lead-phone">Số điện thoại liên hệ</label><input id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" pattern="[0-9+(). -]{9,18}" title="Nhập số điện thoại gồm 9–18 ký tự số hoặc dấu +" required></div>
         </div>
-        <label class="lead-consent"><input id="lead-consent" type="checkbox" required><span>Tôi đồng ý chủ động gửi tên và số điện thoại để được liên hệ tư vấn về phương án tiền gửi. Tôi sẽ kiểm tra nội dung trước khi bấm gửi trong Email hoặc Zalo.</span></label>
-        <div class="lead-actions">
-          <button class="lead-button" type="submit" data-channel="email">Gửi yêu cầu qua Email</button>
-          <button class="lead-button zalo" type="submit" data-channel="zalo">Gửi yêu cầu qua Zalo</button>
-        </div>
+        <label class="lead-consent"><input id="lead-consent" type="checkbox" required><span>Tôi đồng ý gửi số điện thoại tới email nvd126@gmail.com để Chi nhánh Thăng Long liên hệ tư vấn. Thiết bị sẽ mở thư soạn sẵn; tôi sẽ kiểm tra và tự bấm Gửi.</span></label>
+        <div class="lead-actions"><button class="lead-button" type="submit">Gửi số điện thoại nhận tư vấn</button></div>
       </form>
-      <p class="lead-privacy">Trang này không lưu thông tin. Nút Email mở thư soạn sẵn đến nvd126@gmail.com; nút Zalo mở cuộc trò chuyện với Thăng Long và sao chép nội dung để anh/chị xem lại rồi tự gửi. Việc gửi chỉ hoàn tất sau khi anh/chị xác nhận trong ứng dụng.</p>
+      <p class="lead-privacy">Trang không lưu thông tin. Khi bấm nút, Email sẽ mở thư gửi tới nvd126@gmail.com; thông tin chỉ được chuyển đi khi anh/chị xác nhận gửi trong ứng dụng.</p>
       <p id="lead-status" class="lead-status" aria-live="polite"></p>
     </section>
     <section id="capture-panel" class="panel capture-panel" aria-labelledby="capture-title">
@@ -561,7 +561,7 @@
         ctx.fillStyle = '#f1d500';
         ctx.font = '700 italic 32px Lora, Georgia, serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Thăng Long', 998, 100);
+        ctx.fillText('Chi nhánh Thăng Long', 998, 100);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#fff';
         ctx.font = '700 35px Averta, Georgia, serif';
@@ -673,7 +673,7 @@
         ctx.fillStyle = '#f1d500';
         ctx.font = '700 italic 32px Lora, Georgia, serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Thăng Long', 998, 100);
+        ctx.fillText('Chi nhánh Thăng Long', 998, 100);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#fff';
         ctx.font = '700 35px Averta, Georgia, serif';
@@ -802,32 +802,17 @@
           if (error.name !== 'AbortError') captureStatus.textContent = 'Không chia sẻ được ảnh. Hãy thử lại hoặc nhấn giữ ảnh xem trước để lưu.';
         }
       });
-      byId('lead-form').addEventListener('submit', async event => {
+      byId('lead-form').addEventListener('submit', event => {
         event.preventDefault();
         const form = event.currentTarget;
         if (!form.reportValidity()) return;
-        const name = byId('lead-name').value.trim();
         const phone = byId('lead-phone').value.trim();
-        if (!name || !phone || !byId('lead-consent').checked) return;
-        const channel = event.submitter?.dataset.channel;
-        const subject = 'Yêu cầu tư vấn phương án tiền gửi';
-        const details = `Khách hàng cần tư vấn về phương án tiền gửi.\nTên: ${name}\nSố điện thoại: ${phone}\nSố tiền đang xem: ${amountInput.value} VNĐ\nKỳ hạn đang chọn: ${termInput.value} tháng`;
+        if (!phone || !byId('lead-consent').checked) return;
+        const subject = 'Khách hàng để lại số điện thoại tư vấn';
+        const details = `Khách hàng đồng ý nhận tư vấn từ Chi nhánh Thăng Long.\nSố điện thoại liên hệ: ${phone}`;
         const status = byId('lead-status');
-        if (channel === 'email') {
-          status.textContent = 'Đang mở ứng dụng Email với nội dung đã điền. Vui lòng kiểm tra rồi bấm Gửi.';
-          window.location.href = `mailto:nvd126@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
-          return;
-        }
-        if (channel === 'zalo') {
-          const zaloTab = window.open('https://zalo.me/84779933388', '_blank');
-          if (zaloTab) zaloTab.opener = null;
-          try {
-            await navigator.clipboard.writeText(details);
-            status.textContent = 'Đã sao chép nội dung yêu cầu và mở Zalo. Hãy dán vào cuộc trò chuyện, kiểm tra rồi bấm Gửi.';
-          } catch {
-            status.textContent = 'Đã mở Zalo. Hãy sao chép tên, số điện thoại và thông tin khoản gửi rồi gửi trong cuộc trò chuyện.';
-          }
-        }
+        status.textContent = 'Đang mở ứng dụng Email với số điện thoại đã điền. Vui lòng kiểm tra rồi bấm Gửi.';
+        window.location.href = `mailto:nvd126@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
       });
       amountInput.addEventListener('input', () => {
         const digits = amountInput.value.replace(/\D/g, '').slice(0, 15);

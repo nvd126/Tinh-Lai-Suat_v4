@@ -14,9 +14,9 @@ Sổ tiếp theo được đưa vào phép tính khi lãi của sổ liền trư
 
 Quà tặng theo bảng: kỳ hạn 6 và 11 tháng nhận lần lượt 1 triệu, 4 triệu, 10 triệu, 30 triệu, 60 triệu và 150 triệu theo các mốc từ 500 triệu đến dưới 2 tỷ, từ 2 tỷ đến dưới 5 tỷ, từ 5 tỷ đến dưới 10 tỷ, từ 10 tỷ đến dưới 20 tỷ, từ 20 tỷ đến dưới 50 tỷ và từ 50 tỷ trở lên. Kỳ hạn 12 và 13 tháng nhận lần lượt 500 nghìn, 2 triệu, 5 triệu, 20 triệu, 40 triệu và 100 triệu theo cùng các mốc tiền gửi. Dưới 500 triệu không có quà tặng.
 
-Trang có thương hiệu **Thăng Long** ở phần đầu trang và hệ thống tiêu đề được phân cấp bằng màu xanh đậm cùng điểm nhấn vàng, ưu tiên dễ đọc trên máy tính và điện thoại.
+Trang hiển thị thương hiệu **Chi nhánh Thăng Long**, số tư vấn `0779933388` và hệ thống tiêu đề được phân cấp bằng màu xanh đậm cùng điểm nhấn vàng, ưu tiên dễ đọc trên máy tính và điện thoại.
 
-Form liên hệ yêu cầu tên, số điện thoại và sự đồng ý gửi thông tin để được tư vấn. Khách chọn Email để mở thư đã điền sẵn gửi tới `nvd126@gmail.com`, hoặc chọn Zalo để mở `+84 779 933 388` và sao chép nội dung yêu cầu. Vì đây là website tĩnh, trang không tự lưu hay tự gửi lead; khách phải xem lại và bấm gửi trong ứng dụng Email/Zalo. Nếu muốn thu thập tự động, cần kết nối một dịch vụ hoặc máy chủ nhận form và công bố chính sách xử lý dữ liệu phù hợp trước khi chạy quảng cáo.
+Form liên hệ chỉ yêu cầu số điện thoại và xác nhận đồng ý. Nút gửi mở Email soạn sẵn chỉ gồm số điện thoại, gửi tới `nvd126@gmail.com`; khách cần xem lại và bấm gửi trong ứng dụng. Đây là website tĩnh nên trang không tự lưu hay tự chuyển lead. Nếu muốn thu thập tự động, cần kết nối một dịch vụ hoặc máy chủ nhận form và công bố cách xử lý dữ liệu phù hợp trước khi chạy quảng cáo.
 
 Các phương án chia sổ được trình bày theo nhóm dễ đọc: các sổ có cùng số tiền và kỳ hạn sẽ được gom lại, ví dụ `3 sổ × 2 tỷ · 6 tháng + 600 triệu · 6 tháng`, nhưng số liệu tính toán gốc vẫn giữ nguyên.
 
