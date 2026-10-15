@@ -17,13 +17,13 @@
     :root{font-family:"Averta",Georgia,serif;color:#173148;background:#f3f6f8;font-synthesis:none;line-height:1.45}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh}
-    main{max-width:1060px;margin:auto;padding:34px 20px 64px}
+    main{max-width:1320px;margin:auto;padding:34px 24px 64px}
     .eyebrow{margin:0 0 7px;color:#587186;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
     h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.14;letter-spacing:-.035em;margin:0 0 8px;color:#112e46}
     .intro{margin:0 0 28px;color:#52697d;line-height:1.5}
     .campaign-note{margin:-12px 0 24px;padding:15px 18px;border:1px solid #f1d28a;border-radius:12px;background:#fff8e5;color:#526275;font-size:.9rem;line-height:1.55}
     .campaign-note strong{color:#173148}
-    .layout{display:grid;grid-template-columns:minmax(295px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
     .panel{background:#fff;border:1px solid #dce5eb;border-radius:20px;box-shadow:0 14px 40px rgba(19,50,71,.055)}
     .form-panel{padding:25px}
     .result-panel{overflow:hidden}
@@ -33,6 +33,8 @@
     .brand-mark{position:relative;display:inline-block;flex:0 0 auto;color:#c7a400;font:700 clamp(1.65rem,4.4vw,3rem)/1 "Lora",Georgia,serif;font-style:italic;letter-spacing:-.055em;transform:rotate(-4deg);white-space:nowrap;padding:0 8px 8px 0}
     .brand-mark::after{content:"";position:absolute;left:6%;right:-3%;bottom:0;height:5px;border-radius:50%;background:#f1d500;transform:rotate(-2deg) skewX(-24deg)}
     .form-panel h2,.strategy-panel h2,.capture-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
+    .form-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+    .form-panel h2,.form-panel .fixed{grid-column:1/-1}
     label{display:block;font-weight:700;font-size:.92rem;margin-bottom:9px}
     .field{margin-bottom:22px}
     .money-wrap{position:relative}
@@ -59,16 +61,17 @@
     .section-title{display:flex;align-items:center;gap:8px;color:#31566c;font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
     .section-title::before{content:"";width:18px;height:4px;border-radius:99px;background:#f1c75b;flex:0 0 auto}
     .ledger-intro{margin:-3px 0 12px;color:#64798a;font-size:.82rem;line-height:1.5}
-    .ledger-wrap{overflow-x:auto;border:1px solid #dce5eb;border-radius:11px;background:#fff;scrollbar-color:#b8c9d5 #f3f6f8}
-    .ledger-table{width:100%;min-width:860px;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
-    .ledger-table th{padding:11px 12px;background:#eaf2f5;color:#31566c;text-align:left;font-size:.73rem;white-space:nowrap}
+    .ledger-wrap{overflow:hidden;border:1px solid #dce5eb;border-radius:11px;background:#fff}
+    .ledger-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+    .ledger-table th:nth-child(1){width:13%}.ledger-table th:nth-child(2){width:17%}.ledger-table th:nth-child(3){width:9%}.ledger-table th:nth-child(4){width:11%}.ledger-table th:nth-child(5){width:30%}.ledger-table th:nth-child(6){width:20%}
+    .ledger-table th{padding:11px 10px;background:#eaf2f5;color:#31566c;text-align:left;font-size:.73rem;white-space:normal;overflow-wrap:anywhere}
     .ledger-table td{padding:11px 12px;border-top:1px solid #e5ebef;vertical-align:middle;color:#40586b}
     .ledger-table tbody tr:nth-child(even){background:#f9fbfc}
-    .ledger-table td.money,.ledger-table th.money{text-align:right;white-space:nowrap}
-    .ledger-table td.rate,.ledger-table th.rate{text-align:center;white-space:nowrap}
-    .ledger-table .ledger-book{display:block;color:#173148;font-weight:800;white-space:nowrap}
-    .ledger-table .ledger-source{display:block;margin-top:3px;color:#718596;font-size:.7rem;white-space:nowrap}
-    .ledger-table .ledger-formula{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:nowrap;color:#52697d}
+    .ledger-table td.money,.ledger-table th.money{text-align:right;white-space:normal;overflow-wrap:anywhere}
+    .ledger-table td.rate,.ledger-table th.rate{text-align:center;white-space:normal}
+    .ledger-table .ledger-book{display:block;color:#173148;font-weight:800}
+    .ledger-table .ledger-source{display:block;margin-top:3px;color:#718596;font-size:.7rem}
+    .ledger-table .ledger-formula{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:normal;overflow-wrap:anywhere;color:#52697d}
     .ledger-table td.interest{background:#fff9d6;color:#173148;font-weight:800}
     .ledger-table tfoot td{background:#f3f7f8;color:#173148;font-weight:800;border-top:2px solid #d7e1e7}
     .formula-note{margin:10px 0 0;padding:11px 13px;border-left:3px solid #f1c75b;border-radius:0 8px 8px 0;background:#fff9e7;color:#526579;font-size:.8rem;line-height:1.55}
@@ -127,31 +130,9 @@
     .strategy-term-note{margin:9px 0 0!important;font-size:.75rem!important}
     .strategy-note{margin:18px 0 0;padding:12px 14px;border-radius:9px;background:#f4f7f9;color:#5e7383;font-size:.82rem;line-height:1.5}
     .strategy-note strong{color:#435e72}
-    .lead-panel{margin-top:18px;padding:24px 28px 28px;border:2px solid #f1c75b;background:linear-gradient(135deg,#fff9e7 0%,#fff 68%);box-shadow:0 16px 42px rgba(19,50,71,.09)}
-    .lead-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
-    .lead-intro{margin:-10px 0 16px;color:#52697d;font-size:.94rem;line-height:1.5}
-    .lead-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 17px;border-radius:12px;background:#112e46;color:#e7eff4}
-    .lead-contact span{font-size:.9rem}
-    .lead-contact a{color:#fff;font-size:1.15rem;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-    .lead-contact a:hover{text-decoration:underline}
-    .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-    .lead-field{margin:0}
-    .lead-field.phone{grid-column:1/-1}
-    .lead-field label{margin-bottom:7px}
-    .lead-field input{padding:0 14px;font:600 1rem "Averta",Georgia,serif}
-    .lead-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0;color:#52697d;font-size:.86rem;font-weight:400;line-height:1.5}
-    .lead-consent input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#0e6d83}
-    .lead-actions{display:grid;grid-template-columns:1fr;gap:10px}
-    .lead-button{width:100%;min-height:50px;padding:11px 18px;border:0;border-radius:10px;background:#0e6d83;color:#fff;font:700 1rem "Averta",Georgia,serif;cursor:pointer;box-shadow:0 5px 14px rgba(14,109,131,.18)}
-    .lead-button:hover{filter:brightness(.93)}
-    .lead-button:disabled{opacity:.62;cursor:not-allowed;box-shadow:none}
-    .lead-button:focus-visible{outline:3px solid #f3ca71;outline-offset:3px}
-    .lead-privacy{margin:12px 0 0;color:#64798a;font-size:.8rem;line-height:1.5}
-    .lead-status{min-height:1.4em;margin:10px 0 0;color:#587186;font-size:.86rem}
     [hidden]{display:none!important}
     @media(max-width:900px){.strategy-grid{grid-template-columns:1fr}}
-    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.lead-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}}
-    @media(max-width:460px){.lead-contact{align-items:flex-start;flex-direction:column;gap:5px}.lead-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.form-panel{grid-template-columns:1fr}.form-panel h2,.form-panel .fixed{grid-column:1}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}.ledger-table thead{display:none}.ledger-table,.ledger-table tbody,.ledger-table tfoot{display:block;width:100%}.ledger-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 12px;border-top:1px solid #e5ebef}.ledger-table tbody tr:nth-child(even){background:#f9fbfc}.ledger-table tbody td{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border:0;text-align:right;overflow-wrap:anywhere}.ledger-table tbody td::before{content:attr(data-label);flex:0 0 auto;color:#718596;font-size:.72rem;font-weight:600;text-align:left}.ledger-table tbody td:first-child,.ledger-table tbody td:nth-child(5){grid-column:1/-1}.ledger-table tbody td:first-child{display:block;text-align:left}.ledger-table tbody td:first-child::before{display:none}.ledger-table tbody td:nth-child(5){display:block;text-align:left}.ledger-table tbody td:nth-child(5)::before{display:block;margin-bottom:4px}.ledger-table tbody td.money{white-space:normal}.ledger-table tfoot tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px}.ledger-table tfoot td{border:0;padding:0}.ledger-table tfoot td:first-child{grid-column:1}.ledger-table tfoot td:last-child{text-align:right}}
     @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.strategy-term-options{grid-template-columns:1fr}}
     @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}}
   </style>
@@ -189,7 +170,7 @@
             <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · 8,80%</strong></div>
           </div>
           <p class="section-title">Chi tiết từng sổ và công thức</p>
-          <p class="ledger-intro">Bảng dưới đây tách rõ vốn dùng để tính, kỳ hạn, lãi suất và phép tính ra tiền lãi. Vuốt ngang bảng nếu xem trên màn hình nhỏ.</p>
+          <p class="ledger-intro">Bảng dưới đây tách rõ vốn dùng để tính, kỳ hạn, lãi suất và phép tính ra tiền lãi; bố cục tự thích ứng với màn hình nhỏ.</p>
           <div class="ledger-wrap" role="region" aria-label="Bảng chi tiết cách tính lãi từng sổ" tabindex="0">
             <table class="ledger-table">
               <thead><tr><th>Sổ / nguồn vốn</th><th class="money">Vốn tính lãi</th><th class="money">Số ngày</th><th class="rate">Lãi suất năm</th><th>Công thức tính</th><th class="money">Tiền lãi ước tính</th></tr></thead>
@@ -230,22 +211,6 @@
       </div>
       <p id="strategy-note" class="strategy-note"></p>
     </section>
-    <section class="panel lead-panel" aria-labelledby="lead-title">
-      <h2 id="lead-title">Để lại số điện thoại nhận tư vấn</h2>
-      <p class="lead-intro">Để lại thông tin, Chi nhánh Thăng Long sẽ liên hệ tư vấn. Số tiền và kỳ hạn được lấy từ bảng tính phía trên.</p>
-      <div class="lead-contact"><span>Điện thoại tư vấn trực tiếp</span><a href="tel:+84779933388">0779933388</a></div>
-      <form id="lead-form">
-        <div class="lead-grid">
-          <div class="field lead-field phone"><label for="lead-phone">Số điện thoại liên hệ</label><input id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" pattern="[0-9+(). -]{9,18}" title="Nhập số điện thoại gồm 9–18 ký tự số hoặc dấu +" required></div>
-          <div class="field lead-field"><label for="lead-amount">Số tiền gửi</label><input id="lead-amount" name="amount" type="text" readonly aria-readonly="true"></div>
-          <div class="field lead-field"><label for="lead-term">Kỳ hạn gửi</label><input id="lead-term" name="term" type="text" readonly aria-readonly="true"></div>
-        </div>
-        <label class="lead-consent"><input id="lead-consent" type="checkbox" required><span>Tôi đồng ý gửi số điện thoại, số tiền và kỳ hạn qua EmailJS — dịch vụ bên thứ ba có máy chủ tại Hoa Kỳ theo chính sách của họ — để chuyển yêu cầu tới Chi nhánh Thăng Long qua email nvd126@gmail.com. <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Xem chính sách dữ liệu</a>.</span></label>
-        <div class="lead-actions"><button id="lead-submit" class="lead-button" type="submit">Gửi yêu cầu tư vấn</button></div>
-      </form>
-      <p class="lead-privacy">Trang không tự lưu lead. EmailJS xử lý yêu cầu để gửi thư và có thể lưu nhật ký hoạt động theo chính sách của dịch vụ. Trang chỉ báo gửi thành công khi EmailJS xác nhận đã nhận yêu cầu.</p>
-      <p id="lead-status" class="lead-status" aria-live="polite"></p>
-    </section>
     <section id="capture-panel" class="panel capture-panel" aria-labelledby="capture-title">
       <h2 id="capture-title">Chụp và chia sẻ kết quả</h2>
       <p class="capture-lead">Chọn đúng phần anh muốn gửi cho khách hàng. Ảnh sẽ được tạo theo dữ liệu đang hiển thị.</p>
@@ -262,26 +227,12 @@
     </section>
     <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,8% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script>
     (() => {
       'use strict';
       const byId = id => document.getElementById(id);
       const amountInput = byId('amount');
       const termInput = byId('term');
-      const leadEmailConfig = {
-        publicKey: 'Ilj1p-14_fS4eiLX3',
-        serviceId: 'service_6e5eejr',
-        templateId: 'template_kuwxuph',
-      };
-      const leadSubmitButton = byId('lead-submit');
-      const leadEmailReady = () => Boolean(window.emailjs && leadEmailConfig.publicKey && leadEmailConfig.serviceId && leadEmailConfig.templateId);
-      if (leadEmailReady()) {
-        window.emailjs.init({ publicKey: leadEmailConfig.publicKey, blockHeadless: true, limitRate: { id: 'thang-long-lead-form', throttle: 10000 } });
-      } else {
-        leadSubmitButton.disabled = true;
-        byId('lead-status').textContent = 'Form đang chờ cấu hình EmailJS; vui lòng liên hệ 0779933388 trong lúc này.';
-      }
       const number = value => new Intl.NumberFormat('vi-VN').format(value);
       const money = value => `${number(value)} đ`;
       const parseAmount = value => Number(value.replace(/\D/g, ''));
@@ -514,8 +465,6 @@
         byId('input-start-date').textContent = formatDate(start);
         const error = byId('amount-error');
         if (!Number.isSafeInteger(amount) || amount <= 0) {
-          byId('lead-amount').value = '';
-          byId('lead-term').value = termInput.selectedOptions[0].textContent;
           clearCapture();
           captureButton.disabled = true;
           captureStrategyButton.disabled = true;
@@ -529,8 +478,6 @@
           return;
         }
         error.textContent = '';
-        byId('lead-amount').value = `${number(amount)} đ`;
-        byId('lead-term').value = termInput.selectedOptions[0].textContent;
         amountInput.removeAttribute('aria-invalid');
         captureButton.disabled = false;
         captureStrategyButton.disabled = false;
@@ -561,6 +508,7 @@
           const principal = index === 0 ? amount : interests[index - 1];
           const row = document.createElement('tr');
           const bookCell = document.createElement('td');
+          bookCell.dataset.label = 'Sổ / nguồn vốn';
           const bookName = document.createElement('span');
           bookName.className = 'ledger-book';
           bookName.textContent = `Sổ ${index + 1}`;
@@ -569,20 +517,25 @@
           source.textContent = index === 0 ? 'Vốn ban đầu' : `Tái gửi lãi Sổ ${index}`;
           bookCell.append(bookName, source);
           const principalCell = document.createElement('td');
+          principalCell.dataset.label = 'Vốn tính lãi';
           principalCell.className = 'money';
           principalCell.textContent = money(principal);
           const daysCell = document.createElement('td');
+          daysCell.dataset.label = 'Số ngày';
           daysCell.className = 'money';
           daysCell.textContent = number(days);
           const rateCell = document.createElement('td');
+          rateCell.dataset.label = 'Lãi suất năm';
           rateCell.className = 'rate';
           rateCell.textContent = '8,80%';
           const formulaCell = document.createElement('td');
+          formulaCell.dataset.label = 'Công thức tính';
           const formula = document.createElement('code');
           formula.className = 'ledger-formula';
           formula.textContent = `${number(principal)} × 8,80% × ${number(days)} / 365`;
           formulaCell.append(formula);
           const interestCell = document.createElement('td');
+          interestCell.dataset.label = 'Tiền lãi ước tính';
           interestCell.className = 'money interest';
           interestCell.textContent = money(interest);
           row.append(bookCell, principalCell, daysCell, rateCell, formulaCell, interestCell);
@@ -858,35 +811,6 @@
           }
         } catch (error) {
           if (error.name !== 'AbortError') captureStatus.textContent = 'Không chia sẻ được ảnh. Hãy thử lại hoặc nhấn giữ ảnh xem trước để lưu.';
-        }
-      });
-      byId('lead-form').addEventListener('submit', async event => {
-        event.preventDefault();
-        const form = event.currentTarget;
-        if (!form.reportValidity()) return;
-        if (!leadEmailReady()) {
-          byId('lead-status').textContent = 'Form chưa được kết nối EmailJS. Vui lòng gọi 0779933388 để được tư vấn.';
-          return;
-        }
-        const phone = byId('lead-phone').value.trim();
-        if (!phone || !byId('lead-consent').checked) return;
-        const status = byId('lead-status');
-        leadSubmitButton.disabled = true;
-        status.textContent = 'Đang gửi yêu cầu tư vấn...';
-        try {
-          await window.emailjs.send(leadEmailConfig.serviceId, leadEmailConfig.templateId, {
-            phone,
-            amount: byId('lead-amount').value,
-            term: byId('lead-term').value,
-            branch: 'Chi nhánh Thăng Long',
-          });
-          status.textContent = 'Đã gửi yêu cầu thành công. Chi nhánh Thăng Long sẽ liên hệ với anh/chị.';
-          byId('lead-phone').value = '';
-          byId('lead-consent').checked = false;
-        } catch {
-          status.textContent = 'Chưa gửi được yêu cầu. Vui lòng thử lại hoặc gọi 0779933388 để được hỗ trợ.';
-        } finally {
-          leadSubmitButton.disabled = false;
         }
       });
       amountInput.addEventListener('input', () => {
