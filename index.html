@@ -58,6 +58,20 @@
     .meta-item strong{display:block;color:#173148;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .section-title{display:flex;align-items:center;gap:8px;color:#31566c;font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
     .section-title::before{content:"";width:18px;height:4px;border-radius:99px;background:#f1c75b;flex:0 0 auto}
+    .ledger-intro{margin:-3px 0 12px;color:#64798a;font-size:.82rem;line-height:1.5}
+    .ledger-wrap{overflow-x:auto;border:1px solid #dce5eb;border-radius:11px;background:#fff;scrollbar-color:#b8c9d5 #f3f6f8}
+    .ledger-table{width:100%;min-width:860px;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+    .ledger-table th{padding:11px 12px;background:#eaf2f5;color:#31566c;text-align:left;font-size:.73rem;white-space:nowrap}
+    .ledger-table td{padding:11px 12px;border-top:1px solid #e5ebef;vertical-align:middle;color:#40586b}
+    .ledger-table tbody tr:nth-child(even){background:#f9fbfc}
+    .ledger-table td.money,.ledger-table th.money{text-align:right;white-space:nowrap}
+    .ledger-table td.rate,.ledger-table th.rate{text-align:center;white-space:nowrap}
+    .ledger-table .ledger-book{display:block;color:#173148;font-weight:800;white-space:nowrap}
+    .ledger-table .ledger-source{display:block;margin-top:3px;color:#718596;font-size:.7rem;white-space:nowrap}
+    .ledger-table .ledger-formula{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:nowrap;color:#52697d}
+    .ledger-table td.interest{background:#fff9d6;color:#173148;font-weight:800}
+    .ledger-table tfoot td{background:#f3f7f8;color:#173148;font-weight:800;border-top:2px solid #d7e1e7}
+    .formula-note{margin:10px 0 0;padding:11px 13px;border-left:3px solid #f1c75b;border-radius:0 8px 8px 0;background:#fff9e7;color:#526579;font-size:.8rem;line-height:1.55}
     .books{display:grid;gap:9px}
     .book{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:13px 14px;border:1px solid #dfe8ed;border-radius:11px;background:#fff}
     .book-name{display:block;color:#173148;font-size:.94rem;font-weight:800;margin-bottom:3px}
@@ -138,8 +152,8 @@
     @media(max-width:900px){.strategy-grid{grid-template-columns:1fr}}
     @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.lead-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}}
     @media(max-width:460px){.lead-contact{align-items:flex-start;flex-direction:column;gap:5px}.lead-grid{grid-template-columns:1fr}}
-    @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.book{gap:10px;padding:12px}.book-meta{font-size:.72rem}.book-interest strong{font-size:.94rem}.strategy-term-options{grid-template-columns:1fr}}
-    @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}.book{grid-template-columns:1fr}.book-interest{text-align:left}}
+    @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.strategy-term-options{grid-template-columns:1fr}}
+    @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}}
   </style>
 </head>
 <body>
@@ -174,8 +188,16 @@
             <div class="meta-item"><span>Ngày gửi → tất toán</span><strong id="date-range">—</strong></div>
             <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · 8,80%</strong></div>
           </div>
-          <p class="section-title">Dòng tiền lãi</p>
-          <div class="books" id="books-list" aria-live="polite"></div>
+          <p class="section-title">Chi tiết từng sổ và công thức</p>
+          <p class="ledger-intro">Bảng dưới đây tách rõ vốn dùng để tính, kỳ hạn, lãi suất và phép tính ra tiền lãi. Vuốt ngang bảng nếu xem trên màn hình nhỏ.</p>
+          <div class="ledger-wrap" role="region" aria-label="Bảng chi tiết cách tính lãi từng sổ" tabindex="0">
+            <table class="ledger-table">
+              <thead><tr><th>Sổ / nguồn vốn</th><th class="money">Vốn tính lãi</th><th class="money">Số ngày</th><th class="rate">Lãi suất năm</th><th>Công thức tính</th><th class="money">Tiền lãi ước tính</th></tr></thead>
+              <tbody id="ledger-body" aria-live="polite"></tbody>
+              <tfoot><tr><td colspan="5">Tổng lãi ước tính</td><td id="ledger-total" class="money interest">—</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="formula-note"><strong>Công thức:</strong> Tiền lãi = vốn tính lãi × 8,80% × số ngày gửi / 365; mỗi sổ được làm tròn đến đồng. Nếu lãi của một sổ đạt từ 3.000.000 đồng, mô hình dùng khoản lãi đó làm vốn cho sổ tiếp theo.</p>
           <p id="gate-note" class="gate-note"></p>
           <p class="section-title">Kết quả chính</p>
           <div class="row emphasis"><span>Lãi suất quy đổi ước tính</span><strong id="effective">—</strong></div>
@@ -535,27 +557,38 @@
         byId('term-display').textContent = termInput.selectedOptions[0].textContent;
         byId('date-range').textContent = `${formatDate(start)} → ${formatDate(end)}`;
         byId('days').textContent = `${number(days)} ngày`;
-        byId('books-list').replaceChildren(...interests.map((interest, index) => {
-          const book = document.createElement('div');
-          book.className = 'book';
-          const details = document.createElement('div');
-          const title = document.createElement('span');
-          title.className = 'book-name';
-          title.textContent = `Sổ ${index + 1} · ${index === 0 ? 'Đầu kỳ' : 'Tái gửi lãi'}`;
-          const principal = document.createElement('span');
-          principal.className = 'book-meta';
-          principal.textContent = index === 0 ? `Tiền gửi: ${money(amount)}` : `Mở từ lãi Sổ ${index}: ${money(interests[index - 1])}`;
-          details.append(title, principal);
-          const result = document.createElement('div');
-          result.className = 'book-interest';
-          const label = document.createElement('span');
-          label.textContent = 'Tiền lãi';
-          const value = document.createElement('strong');
-          value.textContent = money(interest);
-          result.append(label, value);
-          book.append(details, result);
-          return book;
+        byId('ledger-body').replaceChildren(...interests.map((interest, index) => {
+          const principal = index === 0 ? amount : interests[index - 1];
+          const row = document.createElement('tr');
+          const bookCell = document.createElement('td');
+          const bookName = document.createElement('span');
+          bookName.className = 'ledger-book';
+          bookName.textContent = `Sổ ${index + 1}`;
+          const source = document.createElement('span');
+          source.className = 'ledger-source';
+          source.textContent = index === 0 ? 'Vốn ban đầu' : `Tái gửi lãi Sổ ${index}`;
+          bookCell.append(bookName, source);
+          const principalCell = document.createElement('td');
+          principalCell.className = 'money';
+          principalCell.textContent = money(principal);
+          const daysCell = document.createElement('td');
+          daysCell.className = 'money';
+          daysCell.textContent = number(days);
+          const rateCell = document.createElement('td');
+          rateCell.className = 'rate';
+          rateCell.textContent = '8,80%';
+          const formulaCell = document.createElement('td');
+          const formula = document.createElement('code');
+          formula.className = 'ledger-formula';
+          formula.textContent = `${number(principal)} × 8,80% × ${number(days)} / 365`;
+          formulaCell.append(formula);
+          const interestCell = document.createElement('td');
+          interestCell.className = 'money interest';
+          interestCell.textContent = money(interest);
+          row.append(bookCell, principalCell, daysCell, rateCell, formulaCell, interestCell);
+          return row;
         }));
+        byId('ledger-total').textContent = money(total);
         const lastIndex = interests.length - 1;
         const lastInterest = interests[lastIndex];
         byId('gate-note').textContent = lastInterest < minimumInterest
@@ -570,7 +603,7 @@
       function drawStatement() {
         const canvas = document.createElement('canvas');
         canvas.width = 1080;
-        canvas.height = 1800 + Math.max(0, (currentCalculation?.interests.length || 1) - 4) * 68;
+        canvas.height = 1800 + Math.max(0, (currentCalculation?.interests.length || 1) - 4) * 140;
         const ctx = canvas.getContext('2d');
         if (!ctx) throw new Error('Canvas unavailable');
         ctx.fillStyle = '#f3f6f8';
@@ -632,9 +665,11 @@
         row('Tiền gửi', money(currentCalculation.amount));
         row('Ngày gửi → tất toán', byId('date-range').textContent);
         row('Số ngày · lãi suất', `${byId('days').textContent} · 8,80%`);
-        section('DÒNG TIỀN LÃI');
+        section('CHI TIẾT TỪNG SỔ VÀ CÔNG THỨC');
         currentCalculation.interests.forEach((interest, index) => {
-          row(`Sổ ${index + 1} · Tiền lãi`, money(interest), 'strong');
+          const principal = index === 0 ? currentCalculation.amount : currentCalculation.interests[index - 1];
+          row(`Sổ ${index + 1} · Vốn tính lãi`, money(principal));
+          row(`Công thức (${currentCalculation.days} ngày × 8,80% / 365)`, money(interest), 'strong');
         });
         section('KẾT QUẢ CHÍNH');
         row('Tổng lãi ước tính', `${byId('total').textContent} đ`, 'strong');
@@ -645,9 +680,10 @@
         ctx.fillStyle = '#5e7383';
         ctx.font = '400 17px Averta, Georgia, serif';
         y += 34;
-        ctx.fillText('Sổ tiếp theo được tính khi lãi sổ liền trước đạt từ 3.000.000 đồng; mỗi vòng làm tròn đến đồng.', 62, y);
-        ctx.fillText('Quà tặng áp dụng từ 01/10/2026 đến hết 31/10/2026, có thể kết thúc sớm.', 62, y + 30);
-        ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 60);
+        ctx.fillText('Công thức mỗi sổ: vốn tính lãi × 8,80% × số ngày / 365; làm tròn đến đồng.', 62, y);
+        ctx.fillText('Sổ tiếp theo dùng lãi sổ liền trước làm vốn khi khoản lãi đạt từ 3.000.000 đồng.', 62, y + 30);
+        ctx.fillText('Quà tặng áp dụng từ 01/10/2026 đến hết 31/10/2026, có thể kết thúc sớm.', 62, y + 60);
+        ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 90);
         return canvas;
       }
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2, align = 'left') {
