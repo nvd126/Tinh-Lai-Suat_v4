@@ -33,7 +33,7 @@
     .brand-mark{position:relative;display:inline-block;flex:0 0 auto;color:#c7a400;font:700 clamp(1.65rem,4.4vw,3rem)/1 "Lora",Georgia,serif;font-style:italic;letter-spacing:-.055em;transform:rotate(-4deg);white-space:nowrap;padding:0 8px 8px 0}
     .brand-mark::after{content:"";position:absolute;left:6%;right:-3%;bottom:0;height:5px;border-radius:50%;background:#f1d500;transform:rotate(-2deg) skewX(-24deg)}
     .form-panel h2,.strategy-panel h2,.capture-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
-    .form-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+    .form-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;align-items:start}
     .form-panel h2,.form-panel .fixed{grid-column:1/-1}
     label{display:block;font-weight:700;font-size:.92rem;margin-bottom:9px}
     .field{margin-bottom:22px}
@@ -156,6 +156,11 @@
           <label for="term">Kỳ hạn gửi</label>
           <select id="term"><option value="6">6 tháng</option><option value="11">11 tháng</option><option value="12" selected>12 tháng</option><option value="13">13 tháng</option></select>
         </div>
+        <div class="field">
+          <label for="extra-amount">Số tiền chi thêm</label>
+          <div class="money-wrap"><input id="extra-amount" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="extra-amount-hint"><span class="unit">VNĐ</span></div>
+          <p id="extra-amount-hint" class="hint">Cộng cùng tiền thưởng vào vốn tính lãi của Sổ 2.</p>
+        </div>
         <div class="fixed">
           <div class="fixed-row"><span>Lãi suất mô phỏng</span><strong>8,80%/năm</strong></div>
           <div class="fixed-row"><span>Ngày gửi · Hà Nội (UTC+7)</span><strong id="input-start-date">—</strong></div>
@@ -178,7 +183,7 @@
               <tfoot><tr><td colspan="5">Tổng lãi ước tính</td><td id="ledger-total" class="money interest">—</td></tr></tfoot>
             </table>
           </div>
-          <p class="formula-note"><strong>Công thức:</strong> Tiền lãi = vốn tính lãi × 8,80% × số ngày gửi / 365; mỗi sổ được làm tròn đến đồng. Nếu lãi của một sổ đạt từ 3.000.000 đồng, mô hình dùng khoản lãi đó làm vốn cho sổ tiếp theo.</p>
+          <p class="formula-note"><strong>Công thức:</strong> Tiền lãi = vốn tính lãi × 8,80% × số ngày gửi / 365; mỗi sổ được làm tròn đến đồng. Khi đủ điều kiện mở Sổ 2, vốn Sổ 2 gồm lãi Sổ 1 + số tiền chi thêm + tiền thưởng. Từ Sổ 3, vốn là lãi của sổ liền trước.</p>
           <p id="gate-note" class="gate-note"></p>
           <p class="section-title">Kết quả chính</p>
           <div class="row emphasis"><span>Lãi suất quy đổi ước tính</span><strong id="effective">—</strong></div>
@@ -233,6 +238,7 @@
       const byId = id => document.getElementById(id);
       const amountInput = byId('amount');
       const termInput = byId('term');
+      const extraAmountInput = byId('extra-amount');
       const number = value => new Intl.NumberFormat('vi-VN').format(value);
       const money = value => `${number(value)} đ`;
       const parseAmount = value => Number(value.replace(/\D/g, ''));
@@ -458,19 +464,21 @@
       }
       function calculate() {
         const amount = parseAmount(amountInput.value);
+        const extraAmount = parseAmount(extraAmountInput.value);
+        const availableAmount = amount + extraAmount;
         const months = Number(termInput.value);
         const start = hanoiToday();
         const end = maturityDate(start, months);
         const days = Math.round((utcDay(end) - utcDay(start)) / 86400000);
         byId('input-start-date').textContent = formatDate(start);
         const error = byId('amount-error');
-        if (!Number.isSafeInteger(amount) || amount <= 0) {
+        if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(extraAmount) || extraAmount < 0 || !Number.isSafeInteger(availableAmount)) {
           clearCapture();
           captureButton.disabled = true;
           captureStrategyButton.disabled = true;
           captureFullButton.disabled = true;
           strategyState = null;
-          error.textContent = amountInput.value.trim() ? 'Vui lòng nhập số tiền hợp lệ.' : 'Vui lòng nhập số tiền gửi.';
+          error.textContent = amountInput.value.trim() ? 'Vui lòng kiểm tra số tiền gửi và số tiền chi thêm.' : 'Vui lòng nhập số tiền gửi.';
           amountInput.setAttribute('aria-invalid', 'true');
           byId('result-body').hidden = true;
           byId('strategy-panel').hidden = true;
@@ -482,30 +490,30 @@
         captureButton.disabled = false;
         captureStrategyButton.disabled = false;
         captureFullButton.disabled = false;
-        if (captureSignature && captureSignature !== `${amount}|${months}|${formatDate(start)}`) clearCapture();
+        if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}`) clearCapture();
         byId('result-body').hidden = false;
         const rateForTerm = 0.088 * days / 365;
+        const gift = cashGift(amount, months, start);
         const interests = [];
         let current = amount;
         for (let index = 0; index < 20; index += 1) {
           const interest = Math.round(current * rateForTerm);
           interests.push(interest);
           if (interest < minimumInterest) break;
-          current = interest;
+          current = interest + (index === 0 ? extraAmount + gift : 0);
         }
         const total = interests.reduce((sum, interest) => sum + interest, 0);
-        const effective = total / amount * 365 / days * 100;
+        const effective = total / availableAmount * 365 / days * 100;
         const effectiveText = `${effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
-        const gift = cashGift(amount, months, start);
         const totalWithGift = total + gift;
-        const effectiveWithGift = totalWithGift / amount * 365 / days * 100;
-        currentCalculation = { amount, months, start, end, days, interests, total, gift, totalWithGift };
+        const effectiveWithGift = totalWithGift / availableAmount * 365 / days * 100;
+        currentCalculation = { amount, extraAmount, availableAmount, months, start, end, days, interests, total, gift, totalWithGift };
         byId('total').textContent = number(total);
         byId('term-display').textContent = termInput.selectedOptions[0].textContent;
         byId('date-range').textContent = `${formatDate(start)} → ${formatDate(end)}`;
         byId('days').textContent = `${number(days)} ngày`;
         byId('ledger-body').replaceChildren(...interests.map((interest, index) => {
-          const principal = index === 0 ? amount : interests[index - 1];
+          const principal = index === 0 ? amount : interests[index - 1] + (index === 1 ? extraAmount + gift : 0);
           const row = document.createElement('tr');
           const bookCell = document.createElement('td');
           bookCell.dataset.label = 'Sổ / nguồn vốn';
@@ -514,7 +522,9 @@
           bookName.textContent = `Sổ ${index + 1}`;
           const source = document.createElement('span');
           source.className = 'ledger-source';
-          source.textContent = index === 0 ? 'Vốn ban đầu' : `Tái gửi lãi Sổ ${index}`;
+          source.textContent = index === 0 ? 'Vốn ban đầu' : index === 1
+            ? `Tái gửi lãi Sổ 1${extraAmount ? ' + chi thêm' : ''}${gift ? ' + thưởng' : ''}`
+            : `Tái gửi lãi Sổ ${index}`;
           bookCell.append(bookName, source);
           const principalCell = document.createElement('td');
           principalCell.dataset.label = 'Vốn tính lãi';
@@ -532,7 +542,10 @@
           formulaCell.dataset.label = 'Công thức tính';
           const formula = document.createElement('code');
           formula.className = 'ledger-formula';
-          formula.textContent = `${number(principal)} × 8,80% × ${number(days)} / 365`;
+          const formulaPrincipal = index === 1
+            ? `(${[interests[0], ...(extraAmount ? [extraAmount] : []), ...(gift ? [gift] : [])].map(number).join(' + ')})`
+            : number(principal);
+          formula.textContent = `${formulaPrincipal} × 8,80% × ${number(days)} / 365`;
           formulaCell.append(formula);
           const interestCell = document.createElement('td');
           interestCell.dataset.label = 'Tiền lãi ước tính';
@@ -551,7 +564,7 @@
         byId('cash-gift').textContent = money(gift);
         byId('with-gift').textContent = money(totalWithGift);
         byId('effective-with-gift').textContent = `${effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
-        renderStrategies(amount, start, months);
+        renderStrategies(availableAmount, start, months);
       }
       function drawStatement() {
         const canvas = document.createElement('canvas');
@@ -616,11 +629,13 @@
         section('THÔNG TIN KHOẢN GỬI');
         row('Kỳ hạn gửi', termInput.selectedOptions[0].textContent);
         row('Tiền gửi', money(currentCalculation.amount));
+        row('Số tiền chi thêm', money(currentCalculation.extraAmount));
+        row('Tiền thưởng (đưa vào vốn Sổ 2)', money(currentCalculation.gift));
         row('Ngày gửi → tất toán', byId('date-range').textContent);
         row('Số ngày · lãi suất', `${byId('days').textContent} · 8,80%`);
         section('CHI TIẾT TỪNG SỔ VÀ CÔNG THỨC');
         currentCalculation.interests.forEach((interest, index) => {
-          const principal = index === 0 ? currentCalculation.amount : currentCalculation.interests[index - 1];
+          const principal = index === 0 ? currentCalculation.amount : currentCalculation.interests[index - 1] + (index === 1 ? currentCalculation.extraAmount + currentCalculation.gift : 0);
           row(`Sổ ${index + 1} · Vốn tính lãi`, money(principal));
           row(`Công thức (${currentCalculation.days} ngày × 8,80% / 365)`, money(interest), 'strong');
         });
@@ -634,7 +649,7 @@
         ctx.font = '400 17px Averta, Georgia, serif';
         y += 34;
         ctx.fillText('Công thức mỗi sổ: vốn tính lãi × 8,80% × số ngày / 365; làm tròn đến đồng.', 62, y);
-        ctx.fillText('Sổ tiếp theo dùng lãi sổ liền trước làm vốn khi khoản lãi đạt từ 3.000.000 đồng.', 62, y + 30);
+        ctx.fillText('Vốn Sổ 2 = lãi Sổ 1 + số tiền chi thêm + thưởng; từ Sổ 3 dùng lãi sổ liền trước.', 62, y + 30);
         ctx.fillText('Quà tặng áp dụng từ 01/10/2026 đến hết 31/10/2026, có thể kết thúc sớm.', 62, y + 60);
         ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 90);
         return canvas;
@@ -782,7 +797,7 @@
           captureUrl = URL.createObjectURL(blob);
           captureBlob = blob;
           captureFile = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
-          captureSignature = `${parseAmount(amountInput.value)}|${termInput.value}|${formatDate(date)}`;
+          captureSignature = `${parseAmount(amountInput.value)}|${parseAmount(extraAmountInput.value)}|${termInput.value}|${formatDate(date)}`;
           byId('capture-preview').src = captureUrl;
           captureReady.hidden = false;
           shareButton.hidden = false;
@@ -816,6 +831,11 @@
       amountInput.addEventListener('input', () => {
         const digits = amountInput.value.replace(/\D/g, '').slice(0, 15);
         amountInput.value = digits ? number(Number(digits)) : '';
+        calculate();
+      });
+      extraAmountInput.addEventListener('input', () => {
+        const digits = extraAmountInput.value.replace(/\D/g, '').slice(0, 15);
+        extraAmountInput.value = digits ? number(Number(digits)) : '';
         calculate();
       });
       termInput.addEventListener('change', calculate);
