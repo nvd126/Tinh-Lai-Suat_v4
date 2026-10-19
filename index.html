@@ -230,7 +230,7 @@
         <img id="capture-preview" class="capture-preview" alt="Ảnh kết quả vừa tạo">
       </div>
     </section>
-    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,7% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
+    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,7% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
   </main>
   <script>
     (() => {
@@ -296,7 +296,7 @@
       const strategyTerms = [6, 11, 12, 13];
       const strategyUnit = 100000000;
       const strategyMaxUnits = 300;
-      const minimumInterest = 3000000;
+      const minimumInterest = 1000000;
       let currentCalculation = null;
       function calculateDeposit(principal, months, startDate) {
         const end = maturityDate(startDate, months);
@@ -558,8 +558,8 @@
         const lastIndex = interests.length - 1;
         const lastInterest = interests[lastIndex];
         byId('gate-note').textContent = lastInterest < minimumInterest
-          ? `Dừng sau Sổ ${interests.length}: lãi sổ này chưa đủ 3.000.000 đồng để mở sổ tiếp theo.`
-          : `Đạt ngưỡng 3.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
+          ? `Dừng sau Sổ ${interests.length}: lãi sổ này dưới 1.000.000 đồng nên chưa đủ mở sổ tiếp theo.`
+          : `Lãi sổ đạt từ 1.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
         byId('effective').textContent = effectiveText;
         byId('cash-gift').textContent = money(gift);
         byId('with-gift').textContent = money(totalWithGift);
