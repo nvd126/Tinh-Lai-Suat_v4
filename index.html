@@ -162,7 +162,7 @@
           <p id="extra-amount-hint" class="hint">Cộng cùng tiền thưởng vào vốn tính lãi của Sổ 2.</p>
         </div>
         <div class="fixed">
-          <div class="fixed-row"><span>Lãi suất mô phỏng</span><strong>8,70%/năm</strong></div>
+          <div class="fixed-row"><span>Lãi suất mô phỏng</span><strong>8,60%/năm</strong></div>
           <div class="fixed-row"><span>Ngày gửi · Hà Nội (UTC+7)</span><strong id="input-start-date">—</strong></div>
         </div>
       </section>
@@ -172,7 +172,7 @@
           <div class="meta-grid" aria-label="Thông tin kỳ gửi">
             <div class="meta-item"><span>Kỳ hạn</span><strong id="term-display">—</strong></div>
             <div class="meta-item"><span>Ngày gửi → tất toán</span><strong id="date-range">—</strong></div>
-            <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · 8,70%</strong></div>
+            <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · 8,60%</strong></div>
           </div>
           <p class="section-title">Chi tiết từng sổ và công thức</p>
           <p class="ledger-intro">Bảng dưới đây tách rõ vốn dùng để tính, kỳ hạn, lãi suất và phép tính ra tiền lãi; bố cục tự thích ứng với màn hình nhỏ.</p>
@@ -183,7 +183,7 @@
               <tfoot><tr><td colspan="5">Tổng lãi ước tính</td><td id="ledger-total" class="money interest">—</td></tr></tfoot>
             </table>
           </div>
-          <p class="formula-note"><strong>Công thức:</strong> Tiền lãi = vốn tính lãi × 8,70% × số ngày gửi / 365; mỗi sổ được làm tròn đến đồng. Khi đủ điều kiện mở Sổ 2, vốn Sổ 2 gồm lãi Sổ 1 + số tiền chi thêm + tiền thưởng. Từ Sổ 3, vốn là lãi của sổ liền trước.</p>
+          <p class="formula-note"><strong>Công thức:</strong> Tiền lãi = vốn tính lãi × 8,60% × số ngày gửi / 365; mỗi sổ được làm tròn đến đồng. Khi đủ điều kiện mở Sổ 2, vốn Sổ 2 gồm lãi Sổ 1 + số tiền chi thêm + tiền thưởng. Từ Sổ 3, vốn là lãi của sổ liền trước.</p>
           <p id="gate-note" class="gate-note"></p>
           <p class="section-title">Kết quả chính</p>
           <div class="row emphasis"><span>Lãi suất quy đổi ước tính</span><strong id="effective">—</strong></div>
@@ -229,7 +229,7 @@
         <img id="capture-preview" class="capture-preview" alt="Ảnh kết quả vừa tạo">
       </div>
     </section>
-    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,7% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
+    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi ước tính = số tiền gửi × 8,6% × số ngày / 365. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
   </main>
   <script>
     (() => {
@@ -300,7 +300,7 @@
       function calculateDeposit(principal, months, startDate) {
         const end = maturityDate(startDate, months);
         const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
-        const rateForTerm = 0.087 * days / 365;
+        const rateForTerm = 0.086 * days / 365;
         const interests = [];
         let current = principal;
         let totalInterest = 0;
@@ -444,7 +444,7 @@
         const bestLonger = longerPlans.reduce((best, candidate) => isBetterStrategy(candidate, best) ? candidate : best, null);
         strategyState = { amount, startDate, requestedMonths, requestedPlan, longerPlans, bestLonger };
         byId('strategy-panel').hidden = false;
-        byId('strategy-lead').textContent = `Khách chọn ${money(amount)} · kỳ hạn ${requestedMonths} tháng · lãi suất 8,7%/năm · ngày gửi ${formatDate(startDate)}.`;
+        byId('strategy-lead').textContent = `Khách chọn ${money(amount)} · kỳ hạn ${requestedMonths} tháng · lãi suất 8,6%/năm · ngày gửi ${formatDate(startDate)}.`;
         byId('strategy-one-sub').textContent = strategyPlanLabel(requestedPlan);
         byId('strategy-one-interest').textContent = money(requestedPlan.interest);
         byId('strategy-one-gift').textContent = money(requestedPlan.gift);
@@ -493,7 +493,7 @@
         captureFullButton.disabled = false;
         if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}`) clearCapture();
         byId('result-body').hidden = false;
-        const rateForTerm = 0.087 * days / 365;
+        const rateForTerm = 0.086 * days / 365;
         const gift = cashGift(amount, months, start);
         const interests = [];
         let current = amount;
@@ -538,7 +538,7 @@
           const rateCell = document.createElement('td');
           rateCell.dataset.label = 'Lãi suất năm';
           rateCell.className = 'rate';
-          rateCell.textContent = '8,70%';
+          rateCell.textContent = '8,60%';
           const formulaCell = document.createElement('td');
           formulaCell.dataset.label = 'Công thức tính';
           const formula = document.createElement('code');
@@ -546,7 +546,7 @@
           const formulaPrincipal = index === 1
             ? `(${[interests[0], ...(extraAmount ? [extraAmount] : []), ...(gift ? [gift] : [])].map(number).join(' + ')})`
             : number(principal);
-          formula.textContent = `${formulaPrincipal} × 8,70% × ${number(days)} / 365`;
+          formula.textContent = `${formulaPrincipal} × 8,60% × ${number(days)} / 365`;
           formulaCell.append(formula);
           const interestCell = document.createElement('td');
           interestCell.dataset.label = 'Tiền lãi ước tính';
@@ -633,12 +633,12 @@
         row('Số tiền chi thêm', money(currentCalculation.extraAmount));
         row('Tiền thưởng (đưa vào vốn Sổ 2)', money(currentCalculation.gift));
         row('Ngày gửi → tất toán', byId('date-range').textContent);
-        row('Số ngày · lãi suất', `${byId('days').textContent} · 8,70%`);
+        row('Số ngày · lãi suất', `${byId('days').textContent} · 8,60%`);
         section('CHI TIẾT TỪNG SỔ VÀ CÔNG THỨC');
         currentCalculation.interests.forEach((interest, index) => {
           const principal = index === 0 ? currentCalculation.amount : currentCalculation.interests[index - 1] + (index === 1 ? currentCalculation.extraAmount + currentCalculation.gift : 0);
           row(`Sổ ${index + 1} · Vốn tính lãi`, money(principal));
-          row(`Công thức (${currentCalculation.days} ngày × 8,70% / 365)`, money(interest), 'strong');
+          row(`Công thức (${currentCalculation.days} ngày × 8,60% / 365)`, money(interest), 'strong');
         });
         section('KẾT QUẢ CHÍNH');
         row('Tổng lãi ước tính', `${byId('total').textContent} đ`, 'strong');
@@ -649,7 +649,7 @@
         ctx.fillStyle = '#5e7383';
         ctx.font = '400 17px Averta, Georgia, serif';
         y += 34;
-        ctx.fillText('Công thức mỗi sổ: vốn tính lãi × 8,70% × số ngày / 365; làm tròn đến đồng.', 62, y);
+        ctx.fillText('Công thức mỗi sổ: vốn tính lãi × 8,60% × số ngày / 365; làm tròn đến đồng.', 62, y);
         ctx.fillText('Vốn Sổ 2 = lãi Sổ 1 + số tiền chi thêm + thưởng; từ Sổ 3 dùng lãi sổ liền trước.', 62, y + 30);
         ctx.fillText('Quà tặng áp dụng từ 01/10/2026 đến hết 31/10/2026, có thể kết thúc sớm.', 62, y + 60);
         ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 90);
