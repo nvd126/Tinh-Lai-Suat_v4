@@ -265,7 +265,7 @@
         <img id="capture-preview" class="capture-preview" alt="Ảnh kết quả vừa tạo">
       </div>
     </section>
-    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất được chọn theo danh sách từ 8,0% đến 8,8%/năm. Quà gửi thêm chỉ được cộng khi đánh dấu khách cũ gửi thêm. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
+    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo chỉ được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất được chọn theo danh sách từ 8,0% đến 8,8%/năm. Quà gửi thêm chỉ được cộng khi đánh dấu khách cũ gửi thêm. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
   </main>
   <script>
     (() => {
@@ -347,7 +347,7 @@
       const strategyTerms = [6, 7, 11, 12, 13];
       const strategyUnit = 100000000;
       const strategyMaxUnits = 300;
-      const minimumInterest = 1000000;
+      const minimumInterest = 3000000;
       let currentCalculation = null;
       function calculateDeposit(principal, months, startDate, annualRate = selectedAnnualRate, isExistingAdditional = existingAdditional, extraAmount = 0) {
         const end = maturityDate(startDate, months);
@@ -613,8 +613,8 @@
         const lastIndex = interests.length - 1;
         const lastInterest = interests[lastIndex];
         byId('gate-note').textContent = lastInterest < minimumInterest
-          ? `Dừng sau Sổ ${interests.length}: lãi sổ này dưới 1.000.000 đồng nên chưa đủ mở sổ tiếp theo.`
-          : `Lãi sổ đạt từ 1.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
+          ? `Dừng sau Sổ ${interests.length}: lãi sổ này dưới 3.000.000 đồng nên chưa đủ mở sổ tiếp theo.`
+          : `Lãi sổ đạt từ 3.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
         byId('effective').textContent = effectiveText;
         byId('cash-gift').textContent = money(gift);
         byId('cash-gift-additional').textContent = money(additionalGift);
@@ -646,7 +646,7 @@
       function drawStatement() {
         const canvas = document.createElement('canvas');
         canvas.width = 1080;
-        canvas.height = 1800 + Math.max(0, (currentCalculation?.interests.length || 1) - 4) * 140;
+        canvas.height = 1000;
         const ctx = canvas.getContext('2d');
         if (!ctx) throw new Error('Canvas unavailable');
         ctx.fillStyle = '#f3f6f8';
@@ -663,9 +663,9 @@
         ctx.textAlign = 'left';
         ctx.fillStyle = '#fff';
         ctx.font = '700 35px Averta, Georgia, serif';
-        ctx.fillText('Tổng lãi ước tính', 82, 160);
+        ctx.fillText('Tổng lãi + quà ước tính', 82, 160);
         ctx.font = '700 54px Averta, Georgia, serif';
-        ctx.fillText(`${byId('total').textContent} VNĐ`, 82, 233);
+        ctx.fillText(`${byId('with-gift').textContent} VNĐ`, 82, 233);
         ctx.fillStyle = '#fff';
         ctx.fillRect(42, 292, 996, canvas.height - 360);
         let y = 310;
@@ -707,29 +707,15 @@
         row('Kỳ hạn gửi', termInput.selectedOptions[0].textContent);
         row('Tiền gửi', money(currentCalculation.amount));
         row('Số tiền chi thêm', money(currentCalculation.extraAmount));
-        row('Tổng quà (đưa vào vốn Sổ 2)', money(currentCalculation.gift), 'gift');
-        row('Trong đó: quà khách cũ gửi thêm', money(currentCalculation.additionalGift));
         row('Ngày gửi → tất toán', byId('date-range').textContent);
         row('Số ngày · lãi suất', `${byId('days').textContent} · ${formatRate(currentCalculation.annualRate)}`);
-        section('CHI TIẾT TỪNG SỔ VÀ CÔNG THỨC');
-        currentCalculation.interests.forEach((interest, index) => {
-          const principal = index === 0 ? currentCalculation.amount : currentCalculation.interests[index - 1] + (index === 1 ? currentCalculation.extraAmount + currentCalculation.gift : 0);
-          row(`Sổ ${index + 1} · Vốn tính lãi`, money(principal));
-          row(`Công thức (${currentCalculation.days} ngày × ${formatRate(currentCalculation.annualRate)} / 365)`, money(interest), 'strong');
-        });
-        section('KẾT QUẢ CHÍNH');
-        row('Tổng lãi ước tính', `${byId('total').textContent} đ`, 'strong');
-        row('Lãi suất quy đổi ước tính', byId('effective').textContent, 'strong');
+        section('KẾT QUẢ ƯỚC TÍNH');
         row('Quà tặng ước tính', byId('cash-gift').textContent, 'gift');
-        row('Tổng lãi + quà ước tính', byId('with-gift').textContent, 'strong');
         row('Lãi + quà quy đổi theo năm (ước tính)', byId('effective-with-gift').textContent, 'strong');
         ctx.fillStyle = '#5e7383';
         ctx.font = '400 17px Averta, Georgia, serif';
         y += 34;
-        ctx.fillText(`Công thức mỗi sổ: vốn tính lãi × ${formatRate(currentCalculation.annualRate)} × số ngày / 365; làm tròn đến đồng.`, 62, y);
-        ctx.fillText('Vốn Sổ 2 = lãi Sổ 1 + số tiền chi thêm + thưởng; từ Sổ 3 dùng lãi sổ liền trước.', 62, y + 30);
-        ctx.fillText('Mức quà, thời gian và điều kiện thực tế theo thể lệ của đơn vị cung cấp.', 62, y + 60);
-        ctx.fillText('Kết quả tham khảo theo thông số nhập, không phải cam kết lãi suất hoặc xác nhận ưu đãi.', 62, y + 90);
+        ctx.fillText('Kết quả tham khảo; vui lòng xác nhận lãi suất, quà và điều kiện với đơn vị cung cấp.', 62, y);
         return canvas;
       }
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2, align = 'left') {
