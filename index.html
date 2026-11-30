@@ -51,6 +51,8 @@
     .fixed{border-top:1px solid #e2e9ee;padding-top:18px;margin-top:2px;display:grid;gap:10px}
     .fixed-row{display:flex;justify-content:space-between;gap:8px;color:#52697d;font-size:.92rem}
     .fixed-row strong{color:#173148}
+    .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:2px;color:#40586b;font-size:.9rem;line-height:1.45}
+    .check-row input{width:18px;height:18px;flex:0 0 auto;margin:2px 0 0;accent-color:#0e6d83}
     .result-head{background:#112e46;color:#fff;padding:26px 28px 25px}
     .result-head .label{color:#c9d9e3;font-size:.9rem;margin:0 0 9px}
     .total{font-size:clamp(2rem,5vw,3.05rem);font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -133,10 +135,20 @@
     .strategy-term-note{margin:9px 0 0!important;font-size:.75rem!important}
     .strategy-note{margin:18px 0 0;padding:12px 14px;border-radius:9px;background:#f4f7f9;color:#5e7383;font-size:.82rem;line-height:1.5}
     .strategy-note strong{color:#435e72}
+    .compare-panel{margin-top:18px;padding:24px 28px 28px}
+    .compare-panel h2{padding-left:12px;border-left:4px solid #f1c75b}
+    .compare-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+    .compare-fields .field{margin:0}
+    .compare-fields label{margin-bottom:7px}
+    .compare-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+    .compare-metric{padding:12px;border-radius:10px;background:#f4f7f9;min-width:0}
+    .compare-metric span{display:block;color:#6b8191;font-size:.76rem;margin-bottom:5px}
+    .compare-metric strong{display:block;color:#173148;font-size:1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .compare-note{margin:12px 0 0;color:#64798a;font-size:.82rem;line-height:1.5}
     [hidden]{display:none!important}
     @media(max-width:900px){.strategy-grid{grid-template-columns:1fr}}
-    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.form-panel{grid-template-columns:1fr}.form-panel h2,.form-panel .fixed{grid-column:1}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}.ledger-table thead{display:none}.ledger-table,.ledger-table tbody,.ledger-table tfoot{display:block;width:100%}.ledger-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 12px;border-top:1px solid #e5ebef}.ledger-table tbody tr:nth-child(even){background:#f9fbfc}.ledger-table tbody td{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border:0;text-align:right;overflow-wrap:anywhere}.ledger-table tbody td::before{content:attr(data-label);flex:0 0 auto;color:#718596;font-size:.72rem;font-weight:600;text-align:left}.ledger-table tbody td:first-child,.ledger-table tbody td:nth-child(5){grid-column:1/-1}.ledger-table tbody td:first-child{display:block;text-align:left}.ledger-table tbody td:first-child::before{display:none}.ledger-table tbody td:nth-child(5){display:block;text-align:left}.ledger-table tbody td:nth-child(5)::before{display:block;margin-bottom:4px}.ledger-table tbody td.money{white-space:normal}.ledger-table tfoot tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px}.ledger-table tfoot td{border:0;padding:0}.ledger-table tfoot td:first-child{grid-column:1}.ledger-table tfoot td:last-child{text-align:right}}
-    @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.strategy-term-options{grid-template-columns:1fr}}
+    @media(max-width:760px){main{padding:24px 14px 44px}.layout{grid-template-columns:1fr}.form-panel{grid-template-columns:1fr}.form-panel h2,.form-panel .fixed{grid-column:1}.title-row{flex-direction:column;align-items:flex-start;gap:10px}.brand-mark{font-size:clamp(1.35rem,7vw,2.15rem);padding-right:3px}.intro{margin-bottom:20px}.form-panel{padding:20px}.result-head{padding:24px 22px}.result-body{padding:18px 22px 22px}.capture-panel,.compare-panel{padding:20px 22px 22px}.capture-actions{grid-template-columns:1fr}.compare-fields{grid-template-columns:1fr}.compare-result{grid-template-columns:repeat(2,minmax(0,1fr))}.strategy-panel{padding:20px 22px 22px}.panel{border-radius:17px}.ledger-table thead{display:none}.ledger-table,.ledger-table tbody,.ledger-table tfoot{display:block;width:100%}.ledger-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 12px;border-top:1px solid #e5ebef}.ledger-table tbody tr:nth-child(even){background:#f9fbfc}.ledger-table tbody td{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border:0;text-align:right;overflow-wrap:anywhere}.ledger-table tbody td::before{content:attr(data-label);flex:0 0 auto;color:#718596;font-size:.72rem;font-weight:600;text-align:left}.ledger-table tbody td:first-child,.ledger-table tbody td:nth-child(5){grid-column:1/-1}.ledger-table tbody td:first-child{display:block;text-align:left}.ledger-table tbody td:first-child::before{display:none}.ledger-table tbody td:nth-child(5){display:block;text-align:left}.ledger-table tbody td:nth-child(5)::before{display:block;margin-bottom:4px}.ledger-table tbody td.money{white-space:normal}.ledger-table tfoot tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px}.ledger-table tfoot td{border:0;padding:0}.ledger-table tfoot td:first-child{grid-column:1}.ledger-table tfoot td:last-child{text-align:right}}
+    @media(max-width:460px){.meta-grid{grid-template-columns:1fr 1fr}.meta-item:first-child{grid-column:1/-1}.strategy-term-options{grid-template-columns:1fr}.compare-result{grid-template-columns:1fr}}
     @media(max-width:350px){.row{font-size:.82rem}.row strong{font-size:.9rem}.result-body{padding-left:16px;padding-right:16px}}
   </style>
 </head>
@@ -146,27 +158,31 @@
     <div class="title-row"><h1>Tính lãi tiền gửi</h1><span class="brand-mark">Chi nhánh Thăng Long</span></div>
     <p class="intro">Nhập số tiền và chọn kỳ hạn. Ngày gửi tự cập nhật theo giờ Hà Nội.</p>
     <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1y-9hLN14ce8QZ-qlKSZ-udQ2MQ0gS-eRHJIKATLfMzs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Bảng tính Excel</a>
-    <aside class="campaign-note" aria-label="Thông tin chương trình tham khảo"><strong>Mức quà tham khảo:</strong> Theo kỳ hạn và số tiền gửi trong bảng cập nhật; thời gian, điều kiện và khả năng nhận quà theo thể lệ chính thức của đơn vị cung cấp.<br><strong>Sản phẩm tham khảo:</strong> Tiền gửi tiết kiệm, tiền gửi có kỳ hạn tại quầy. Vui lòng xác nhận trực tiếp với đơn vị cung cấp trước khi đăng ký.</aside>
+    <aside class="campaign-note" aria-label="Thông tin chương trình tham khảo"><strong>Mức quà tham khảo:</strong> Theo kỳ hạn và số tiền gửi trong bảng cập nhật, áp dụng theo bảng kê từ ngày 26/11/2026; thời gian, điều kiện và khả năng nhận quà theo thể lệ chính thức của đơn vị cung cấp.<br><strong>Sản phẩm tham khảo:</strong> Tiền gửi tiết kiệm, tiền gửi có kỳ hạn tại quầy. Vui lòng xác nhận trực tiếp với đơn vị cung cấp trước khi đăng ký.</aside>
     <div class="layout">
       <section class="panel form-panel" aria-labelledby="input-title">
         <h2 id="input-title">Thông tin khoản gửi</h2>
         <div class="field">
           <label for="amount">Số tiền gửi</label>
           <div class="money-wrap"><input id="amount" type="text" inputmode="numeric" autocomplete="off" value="2.000.000.000" aria-describedby="amount-hint amount-error"><span class="unit">VNĐ</span></div>
-          <p id="amount-hint" class="hint">Ví dụ: 2.000.000.000.</p>
+        <p id="amount-hint" class="hint">Ví dụ: 2.000.000.000.</p>
           <p id="amount-error" class="error" aria-live="polite"></p>
         </div>
         <div class="field">
           <label for="term">Kỳ hạn gửi</label>
-          <select id="term"><option value="6">6 tháng</option><option value="11">11 tháng</option><option value="12" selected>12 tháng</option><option value="13">13 tháng</option></select>
+          <select id="term"><option value="6">6 tháng</option><option value="7">7 tháng</option><option value="11">11 tháng</option><option value="12" selected>12 tháng</option><option value="13">13 tháng</option></select>
         </div>
         <div class="field">
           <label for="extra-amount">Số tiền chi thêm</label>
           <div class="money-wrap"><input id="extra-amount" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="extra-amount-hint"><span class="unit">VNĐ</span></div>
-          <p id="extra-amount-hint" class="hint">Cộng cùng tiền thưởng vào vốn tính lãi của Sổ 2.</p>
+          <p id="extra-amount-hint" class="hint">Cộng vào vốn tính lãi của Sổ 2 cùng tiền thưởng đủ điều kiện.</p>
+          <label class="check-row"><input id="existing-additional" type="checkbox"><span>Khách cũ gửi thêm (được cộng quà “Gửi thêm mới” theo mức tiền gửi)</span></label>
         </div>
         <div class="fixed">
-          <div class="fixed-row"><span>Lãi suất mô phỏng</span><strong id="simulated-rate">8,50%/năm</strong></div>
+          <div class="fixed-row"><label for="rate" style="margin:0">Lãi suất mô phỏng</label><strong id="simulated-rate">8,4%/năm</strong></div>
+          <select id="rate" aria-label="Chọn lãi suất mô phỏng">
+            <option value="0.08">8,0%</option><option value="0.081">8,1%</option><option value="0.082">8,2%</option><option value="0.083">8,3%</option><option value="0.084" selected>8,4%</option><option value="0.085">8,5%</option><option value="0.086">8,6%</option><option value="0.087">8,7%</option><option value="0.088">8,8%</option>
+          </select>
           <div class="fixed-row"><span>Ngày gửi · Hà Nội (UTC+7)</span><strong id="input-start-date">—</strong></div>
         </div>
       </section>
@@ -176,7 +192,7 @@
           <div class="meta-grid" aria-label="Thông tin kỳ gửi">
             <div class="meta-item"><span>Kỳ hạn</span><strong id="term-display">—</strong></div>
             <div class="meta-item"><span>Ngày gửi → tất toán</span><strong id="date-range">—</strong></div>
-            <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · <span id="term-rate">8,50%</span></strong></div>
+            <div class="meta-item"><span>Số ngày · lãi suất</span><strong><span id="days">—</span> · <span id="term-rate">8,40%</span></strong></div>
           </div>
           <p class="section-title">Chi tiết từng sổ và công thức</p>
           <p class="ledger-intro">Bảng dưới đây tách rõ vốn dùng để tính, kỳ hạn, lãi suất và phép tính ra tiền lãi; bố cục tự thích ứng với màn hình nhỏ.</p>
@@ -191,7 +207,8 @@
           <p id="gate-note" class="gate-note"></p>
           <p class="section-title">Kết quả chính</p>
           <div class="row emphasis"><span>Lãi suất quy đổi ước tính</span><strong id="effective">—</strong></div>
-          <div class="row gift"><span>Quà tặng ước tính</span><strong id="cash-gift">—</strong></div>
+          <div class="row gift"><span>Quà chính + quà khách cũ gửi thêm</span><strong id="cash-gift">—</strong></div>
+          <div class="row"><span>Trong đó: quà gửi thêm cho khách cũ</span><strong id="cash-gift-additional">—</strong></div>
           <div class="row emphasis"><span>Tổng lãi + quà ước tính</span><strong id="with-gift">—</strong></div>
           <div class="row final"><span>Lãi + quà quy đổi theo năm (ước tính)</span><strong id="effective-with-gift">—</strong></div>
         </div>
@@ -219,6 +236,21 @@
       </div>
       <p id="strategy-note" class="strategy-note"></p>
     </section>
+    <section id="compare-panel" class="panel compare-panel" aria-labelledby="compare-title">
+      <h2 id="compare-title">So sánh nhanh</h2>
+      <div class="compare-fields">
+        <div class="field"><label for="compare-amount">Số tiền gửi</label><div class="money-wrap"><input id="compare-amount" type="text" inputmode="numeric" autocomplete="off" value="1.000.000.000"><span class="unit">VNĐ</span></div></div>
+        <div class="field"><label for="compare-term">Kỳ hạn</label><select id="compare-term"><option value="6">6 tháng</option><option value="7">7 tháng</option><option value="11">11 tháng</option><option value="12" selected>12 tháng</option><option value="13">13 tháng</option></select></div>
+        <div class="field"><label for="compare-rate">Lãi suất</label><select id="compare-rate"><option value="0.08">8,0%</option><option value="0.081">8,1%</option><option value="0.082">8,2%</option><option value="0.083">8,3%</option><option value="0.084" selected>8,4%</option><option value="0.085">8,5%</option><option value="0.086">8,6%</option><option value="0.087">8,7%</option><option value="0.088">8,8%</option></select></div>
+      </div>
+      <div class="compare-result" aria-live="polite">
+        <div class="compare-metric"><span>Lãi + quà phương án so sánh</span><strong id="compare-benefit">—</strong></div>
+        <div class="compare-metric"><span>Lãi suất thực tế quy đổi</span><strong id="compare-effective">—</strong></div>
+        <div class="compare-metric"><span>Lãi suất bảng tính chính</span><strong id="main-effective">—</strong></div>
+        <div class="compare-metric"><span>Chênh lệch lãi suất</span><strong id="compare-difference">—</strong></div>
+      </div>
+      <p class="compare-note">Phương án so sánh dùng cùng quy tắc làm tròn, tái gửi và quà như bảng tính chính; trạng thái khách cũ gửi thêm lấy theo ô tích bên trên.</p>
+    </section>
     <section id="capture-panel" class="panel capture-panel" aria-labelledby="capture-title">
       <h2 id="capture-title">Chụp và chia sẻ kết quả</h2>
       <p class="capture-lead">Chọn đúng phần anh muốn gửi cho khách hàng. Ảnh sẽ được tạo theo dữ liệu đang hiển thị.</p>
@@ -233,7 +265,7 @@
         <img id="capture-preview" class="capture-preview" alt="Ảnh kết quả vừa tạo">
       </div>
     </section>
-    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất mô phỏng là 8,5%/năm dưới 5 tỷ đồng và 8,6%/năm từ 5 tỷ đồng trở lên. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
+    <p class="note"><strong>Cách tính:</strong> Sổ tiếp theo được tính khi lãi của sổ liền trước đạt từ 1.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất được chọn theo danh sách từ 8,0% đến 8,8%/năm. Quà gửi thêm chỉ được cộng khi đánh dấu khách cũ gửi thêm. Đây là công cụ tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.</p>
   </main>
   <script>
     (() => {
@@ -242,20 +274,36 @@
       const amountInput = byId('amount');
       const termInput = byId('term');
       const extraAmountInput = byId('extra-amount');
+      const rateInput = byId('rate');
+      const compareAmountInput = byId('compare-amount');
+      const compareTermInput = byId('compare-term');
+      const compareRateInput = byId('compare-rate');
+      const existingAdditionalInput = byId('existing-additional');
       const number = value => new Intl.NumberFormat('vi-VN').format(value);
       const money = value => `${number(value)} đ`;
       const parseAmount = value => Number(value.replace(/\D/g, ''));
-      const annualRateForAmount = amount => amount >= 5000000000 ? 0.086 : 0.085;
       const formatRate = rate => `${(rate * 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-      function cashGift(amount, months) {
-        const tiers = months >= 12
-          ? [[500000000, 2000000000, 500000], [2000000000, 5000000000, 2000000], [5000000000, 10000000000, 5000000], [10000000000, 20000000000, 15000000], [20000000000, 50000000000, 30000000], [50000000000, Infinity, 80000000]]
-          : months >= 6
-            ? [[500000000, 2000000000, 1000000], [2000000000, 5000000000, 4000000], [5000000000, 10000000000, 10000000], [10000000000, 20000000000, 25000000], [20000000000, 50000000000, 50000000], [50000000000, Infinity, 125000000]]
-            : [];
-        const tier = tiers.find(([minimum, maximum]) => amount >= minimum && amount < maximum);
-        return tier ? tier[2] : 0;
+      let selectedAnnualRate = Number(rateInput.value);
+      let existingAdditional = existingAdditionalInput.checked;
+      function rewardAt(amount, tiers) {
+        return tiers.reduce((reward, [minimum, value]) => amount >= minimum ? value : reward, 0);
       }
+      function giftBreakdown(amount, months, isExistingAdditional) {
+        const baseTiers = months >= 12
+          ? [[500000000, 500000], [1000000000, 500000], [3000000000, 3000000], [5000000000, 3000000], [6000000000, 3000000], [10000000000, 3000000], [20000000000, 15000000], [50000000000, 15000000]]
+          : months >= 6
+            ? [[500000000, 1200000], [1000000000, 2500000], [3000000000, 9000000], [5000000000, 14000000], [6000000000, 18000000], [10000000000, 30000000], [20000000000, 30000000], [50000000000, 30000000]]
+            : [];
+        const additionalTiers = [[500000000, 100000], [1000000000, 200000], [3000000000, 600000], [5000000000, 600000], [6000000000, 1200000], [10000000000, 2000000], [20000000000, 2000000], [50000000000, 2000000]];
+        return {
+          base: rewardAt(amount, baseTiers),
+          additional: isExistingAdditional ? rewardAt(amount, additionalTiers) : 0,
+        };
+      }
+      const cashGift = (amount, months, isExistingAdditional) => {
+        const gift = giftBreakdown(amount, months, isExistingAdditional);
+        return gift.base + gift.additional;
+      };
       const captureButton = byId('capture-button');
       const captureStrategyButton = byId('capture-strategy-button');
       const captureFullButton = byId('capture-full-button');
@@ -296,16 +344,17 @@
       function maturityDate(start, months) {
         return addMonths(start, months);
       }
-      const strategyTerms = [6, 11, 12, 13];
+      const strategyTerms = [6, 7, 11, 12, 13];
       const strategyUnit = 100000000;
       const strategyMaxUnits = 300;
       const minimumInterest = 1000000;
       let currentCalculation = null;
-      function calculateDeposit(principal, months, startDate) {
+      function calculateDeposit(principal, months, startDate, annualRate = selectedAnnualRate, isExistingAdditional = existingAdditional, extraAmount = 0) {
         const end = maturityDate(startDate, months);
         const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
-        const annualRate = annualRateForAmount(principal);
         const rateForTerm = annualRate * days / 365;
+        const gift = cashGift(principal, months, isExistingAdditional);
+        const giftDetails = giftBreakdown(principal, months, isExistingAdditional);
         const interests = [];
         let current = principal;
         let totalInterest = 0;
@@ -314,9 +363,8 @@
           interests.push(interest);
           totalInterest += interest;
           if (interest < minimumInterest) break;
-          current = interest;
+          current = interest + (index === 0 ? extraAmount + gift : 0);
         }
-        const gift = cashGift(principal, months);
         return {
           amount: principal,
           months,
@@ -327,6 +375,8 @@
           interests,
           interest: totalInterest,
           gift,
+          baseGift: giftDetails.base,
+          additionalGift: giftDetails.additional,
           benefit: totalInterest + gift,
           final: principal + totalInterest + gift,
         };
@@ -450,7 +500,7 @@
         const bestLonger = longerPlans.reduce((best, candidate) => isBetterStrategy(candidate, best) ? candidate : best, null);
         strategyState = { amount, startDate, requestedMonths, requestedPlan, longerPlans, bestLonger };
         byId('strategy-panel').hidden = false;
-        byId('strategy-lead').textContent = `Khách chọn ${money(amount)} · kỳ hạn ${requestedMonths} tháng · lãi suất theo từng sổ: 8,5%/năm dưới 5 tỷ, 8,6%/năm từ 5 tỷ · ngày gửi ${formatDate(startDate)}.`;
+        byId('strategy-lead').textContent = `Khách chọn ${money(amount)} · kỳ hạn ${requestedMonths} tháng · lãi suất ${formatRate(selectedAnnualRate)}/năm · ngày gửi ${formatDate(startDate)}.`;
         byId('strategy-one-sub').textContent = strategyPlanLabel(requestedPlan);
         byId('strategy-one-interest').textContent = money(requestedPlan.interest);
         byId('strategy-one-gift').textContent = money(requestedPlan.gift);
@@ -497,25 +547,20 @@
         captureButton.disabled = false;
         captureStrategyButton.disabled = false;
         captureFullButton.disabled = false;
-        if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}`) clearCapture();
+        selectedAnnualRate = Number(rateInput.value);
+        existingAdditional = existingAdditionalInput.checked;
+        if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}|${selectedAnnualRate}|${existingAdditional}`) clearCapture();
         byId('result-body').hidden = false;
-        const annualRate = annualRateForAmount(amount);
-        const rateForTerm = annualRate * days / 365;
-        const gift = cashGift(amount, months);
-        const interests = [];
-        let current = amount;
-        for (let index = 0; index < 20; index += 1) {
-          const interest = Math.round(current * rateForTerm);
-          interests.push(interest);
-          if (interest < minimumInterest) break;
-          current = interest + (index === 0 ? extraAmount + gift : 0);
-        }
+        const annualRate = selectedAnnualRate;
+        const deposit = calculateDeposit(amount, months, start, annualRate, existingAdditional, extraAmount);
+        const { gift, baseGift, additionalGift } = deposit;
+        const interests = deposit.interests;
         const total = interests.reduce((sum, interest) => sum + interest, 0);
         const effective = total / availableAmount * 365 / days * 100;
         const effectiveText = `${effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
         const totalWithGift = total + gift;
         const effectiveWithGift = totalWithGift / availableAmount * 365 / days * 100;
-        currentCalculation = { amount, extraAmount, availableAmount, months, start, end, days, annualRate, interests, total, gift, totalWithGift };
+        currentCalculation = { amount, extraAmount, availableAmount, months, start, end, days, annualRate, interests, total, gift, baseGift, additionalGift, totalWithGift };
         byId('total').textContent = number(total);
         byId('term-display').textContent = termInput.selectedOptions[0].textContent;
         byId('date-range').textContent = `${formatDate(start)} → ${formatDate(end)}`;
@@ -572,9 +617,31 @@
           : `Lãi sổ đạt từ 1.000.000 đồng; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
         byId('effective').textContent = effectiveText;
         byId('cash-gift').textContent = money(gift);
+        byId('cash-gift-additional').textContent = money(additionalGift);
         byId('with-gift').textContent = money(totalWithGift);
         byId('effective-with-gift').textContent = `${effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
         renderStrategies(availableAmount, start, months);
+        updateQuickComparison(start);
+      }
+      function updateQuickComparison(startDate = hanoiToday()) {
+        const amount = parseAmount(compareAmountInput.value);
+        const months = Number(compareTermInput.value);
+        const rate = Number(compareRateInput.value);
+        if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isFinite(rate) || !currentCalculation) {
+          byId('compare-benefit').textContent = 'Nhập số tiền hợp lệ';
+          byId('compare-effective').textContent = '—';
+          byId('main-effective').textContent = '—';
+          byId('compare-difference').textContent = '—';
+          return;
+        }
+        const deposit = calculateDeposit(amount, months, startDate, rate, existingAdditional);
+        const effective = deposit.benefit / amount * 365 / deposit.days * 100;
+        const mainEffective = currentCalculation.totalWithGift / currentCalculation.availableAmount * 365 / currentCalculation.days * 100;
+        const difference = effective - mainEffective;
+        byId('compare-benefit').textContent = money(deposit.benefit);
+        byId('compare-effective').textContent = `${effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
+        byId('main-effective').textContent = `${mainEffective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
+        byId('compare-difference').textContent = `${difference > 0 ? '+' : ''}${difference.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} điểm %`;
       }
       function drawStatement() {
         const canvas = document.createElement('canvas');
@@ -640,7 +707,8 @@
         row('Kỳ hạn gửi', termInput.selectedOptions[0].textContent);
         row('Tiền gửi', money(currentCalculation.amount));
         row('Số tiền chi thêm', money(currentCalculation.extraAmount));
-        row('Tiền thưởng (đưa vào vốn Sổ 2)', money(currentCalculation.gift));
+        row('Tổng quà (đưa vào vốn Sổ 2)', money(currentCalculation.gift), 'gift');
+        row('Trong đó: quà khách cũ gửi thêm', money(currentCalculation.additionalGift));
         row('Ngày gửi → tất toán', byId('date-range').textContent);
         row('Số ngày · lãi suất', `${byId('days').textContent} · ${formatRate(currentCalculation.annualRate)}`);
         section('CHI TIẾT TỪNG SỔ VÀ CÔNG THỨC');
@@ -805,7 +873,7 @@
           captureUrl = URL.createObjectURL(blob);
           captureBlob = blob;
           captureFile = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
-          captureSignature = `${parseAmount(amountInput.value)}|${parseAmount(extraAmountInput.value)}|${termInput.value}|${formatDate(date)}`;
+          captureSignature = `${parseAmount(amountInput.value)}|${parseAmount(extraAmountInput.value)}|${termInput.value}|${formatDate(date)}|${selectedAnnualRate}|${existingAdditional}`;
           byId('capture-preview').src = captureUrl;
           captureReady.hidden = false;
           shareButton.hidden = false;
@@ -847,6 +915,15 @@
         calculate();
       });
       termInput.addEventListener('change', calculate);
+      rateInput.addEventListener('change', calculate);
+      existingAdditionalInput.addEventListener('change', calculate);
+      compareAmountInput.addEventListener('input', () => {
+        const digits = compareAmountInput.value.replace(/\D/g, '').slice(0, 15);
+        compareAmountInput.value = digits ? number(Number(digits)) : '';
+        updateQuickComparison();
+      });
+      compareTermInput.addEventListener('change', () => updateQuickComparison());
+      compareRateInput.addEventListener('change', () => updateQuickComparison());
       document.addEventListener('visibilitychange', () => { if (!document.hidden) calculate(); });
       window.addEventListener('focus', calculate);
       window.setInterval(calculate, 60000);
