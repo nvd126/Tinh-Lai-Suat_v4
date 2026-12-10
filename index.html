@@ -1319,31 +1319,33 @@
     .compare-fields .field{margin:0}
     .compare-fields label.field-label{margin-bottom:6px;font-size:.8rem}
     .compare-result{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px;
-      margin-top:16px;
+      margin-top:14px;
     }
-    .compare-metric{
-      padding:13px 14px;
+    .compare-total-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
       border-radius:12px;
-      background:var(--surface-soft);
-      border:1px solid var(--border);
-      min-width:0;
+      background:var(--surface-emerald);
+      border:1px solid #b8d9cd;
+      flex-wrap:wrap;
     }
-    .compare-metric span{display:block;color:var(--ink-500);font-size:.75rem;margin-bottom:4px}
-    .compare-metric strong{
-      display:block;
-      color:var(--ink-900);
-      font-size:1.05rem;
+    .compare-total-box span{
+      color:var(--ink-700);
+      font-size:.82rem;
       font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+    .compare-total-box strong{
+      color:var(--emerald-700);
+      font-size:1.25rem;
+      font-weight:900;
       font-variant-numeric:tabular-nums;
       overflow-wrap:anywhere;
     }
-    .compare-metric.delta-up{background:var(--positive-soft);border-color:#b7ded0}
-    .compare-metric.delta-up strong{color:var(--positive)}
-    .compare-metric.delta-down{background:var(--danger-soft);border-color:#efc8c8}
-    .compare-metric.delta-down strong{color:var(--danger)}
     .compare-note{margin:12px 0 0;color:var(--ink-500);font-size:.79rem;line-height:1.5}
 
     /* Gift Tier Matrix */
@@ -1569,7 +1571,6 @@
     }
     @media(max-width:480px){
       .strategy-term-options{grid-template-columns:1fr}
-      .compare-result{grid-template-columns:1fr}
       .kpi-strip{grid-template-columns:1fr 1fr}
       .rate-pills{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
@@ -1932,7 +1933,6 @@
           <div class="card-head">
             <h2 id="compare-title" class="card-title">So sánh nhanh kịch bản</h2>
             <div class="compare-head-actions">
-              <span class="pill-tag" id="compare-existing-badge">Khách cũ: Tắt</span>
               <button type="button" class="sync-btn" id="sync-compare-btn">Lấy theo bảng chính</button>
             </div>
           </div>
@@ -1957,37 +1957,36 @@
             <div class="field">
               <label for="compare-rate" class="field-label">Lãi suất</label>
               <select id="compare-rate" class="native-select">
-                <option value="0.08">8,0%</option>
-                <option value="0.081">8,1%</option>
-                <option value="0.082">8,2%</option>
-                <option value="0.083">8,3%</option>
-                <option value="0.084" selected>8,4%</option>
-                <option value="0.085">8,5%</option>
+                <option value="0.085" selected>8,5%</option>
                 <option value="0.086">8,6%</option>
                 <option value="0.087">8,7%</option>
                 <option value="0.088">8,8%</option>
+                <option value="0.089">8,9%</option>
+                <option value="0.09">9,0%</option>
+                <option value="0.091">9,1%</option>
+                <option value="0.092">9,2%</option>
+                <option value="0.093">9,3%</option>
+                <option value="0.094">9,4%</option>
+                <option value="0.095">9,5%</option>
+                <option value="0.096">9,6%</option>
+                <option value="0.097">9,7%</option>
+                <option value="0.098">9,8%</option>
+                <option value="0.099">9,9%</option>
+                <option value="0.1">10,0%</option>
+                <option value="0.101">10,1%</option>
+                <option value="0.102">10,2%</option>
+                <option value="0.103">10,3%</option>
+                <option value="0.104">10,4%</option>
+                <option value="0.105">10,5%</option>
               </select>
             </div>
           </div>
           <div class="compare-result" aria-live="polite">
-            <div class="compare-metric">
-              <span>Lãi + quà phương án so sánh</span>
-              <strong id="compare-benefit">—</strong>
-            </div>
-            <div class="compare-metric">
-              <span>Lãi suất thực tế quy đổi</span>
-              <strong id="compare-effective">—</strong>
-            </div>
-            <div class="compare-metric">
-              <span>Lãi suất bảng tính chính</span>
-              <strong id="main-effective">—</strong>
-            </div>
-            <div class="compare-metric" id="compare-delta-box">
-              <span>Chênh lệch lãi suất</span>
-              <strong id="compare-difference">—</strong>
+            <div class="compare-total-box">
+              <span>Thành tiền</span>
+              <strong id="compare-total">—</strong>
             </div>
           </div>
-          <p class="compare-note">Phương án so sánh dùng cùng quy tắc làm tròn, tái gửi và quà như bảng tính chính; trạng thái khách cũ gửi thêm đồng bộ theo công tắc bên trên.</p>
         </section>
 
         <!-- GIFT SCHEDULE MATRIX -->
@@ -2593,7 +2592,6 @@
         byId('rate-dec').disabled = rateIdx <= 0;
         byId('rate-inc').disabled = rateIdx >= rateOptions.length - 1;
         byId('existing-toggle-card').classList.toggle('checked', existingAdditionalInput.checked);
-        byId('compare-existing-badge').textContent = existingAdditionalInput.checked ? 'Khách cũ: Bật' : 'Khách cũ: Tắt';
       }
 
       function calculate() {
@@ -2783,28 +2781,16 @@
         const amount = parseAmount(compareAmountInput.value);
         const months = Number(compareTermInput.value);
         const rate = Number(compareRateInput.value);
-        const deltaBox = byId('compare-delta-box');
-        deltaBox.classList.remove('delta-up', 'delta-down');
+        const totalEl = byId('compare-total');
 
-        if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isFinite(rate) || !currentCalculation) {
-          byId('compare-benefit').textContent = 'Nhập số tiền hợp lệ';
-          byId('compare-effective').textContent = '—';
-          byId('main-effective').textContent = '—';
-          byId('compare-difference').textContent = '—';
+        if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isFinite(rate)) {
+          totalEl.textContent = 'Nhập số tiền hợp lệ';
           return;
         }
-        const deposit = calculateDeposit(amount, months, startDate, rate, existingAdditional);
-        const effective = deposit.benefit / amount * 365 / deposit.days * 100;
-        const mainEffective = currentCalculation.totalWithGift / currentCalculation.availableAmount * 365 / currentCalculation.days * 100;
-        const difference = effective - mainEffective;
-
-        byId('compare-benefit').textContent = money(deposit.benefit);
-        byId('compare-effective').textContent = `${effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
-        byId('main-effective').textContent = `${mainEffective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
-        byId('compare-difference').textContent = `${difference > 0 ? '+' : ''}${difference.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} điểm %`;
-
-        if (difference > 0.00005) deltaBox.classList.add('delta-up');
-        else if (difference < -0.00005) deltaBox.classList.add('delta-down');
+        const end = maturityDate(startDate, months);
+        const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
+        const interest = Math.round(amount * rate * days / 365);
+        totalEl.textContent = money(amount + interest);
       }
 
       // Copy clean Zalo summary text
@@ -3011,54 +2997,7 @@
         row('Ngày gửi → Ngày tất toán', `${formatDate(c.start)} → ${formatDate(c.end)} (${number(c.days)} ngày)`);
 
         y += 14;
-        section('CHI TIẾT CÔNG THỨC TỪNG SỔ');
-        c.interests.forEach((interest, index) => {
-          const principal = index === 0 ? c.amount : c.interests[index - 1] + (index === 1 ? c.extraAmount + c.gift : 0);
-          const formulaPrincipal = index === 1
-            ? `(${[c.interests[0], ...(c.extraAmount ? [c.extraAmount] : []), ...(c.gift ? [c.gift] : [])].map(number).join(' + ')})`
-            : number(principal);
-          const formulaText = `${formulaPrincipal} × ${formatRate(c.annualRate)} × ${number(c.days)} / 365`;
-          const sourceText = index === 0
-            ? 'Vốn ban đầu'
-            : index === 1
-              ? `Tái gửi lãi Sổ 1${c.extraAmount ? ' + chi thêm' : ''}${c.gift ? ' + thưởng' : ''}`
-              : `Tái gửi lãi Sổ ${index}`;
-
-          ctx.fillStyle = index % 2 === 1 ? '#fafcfa' : '#ffffff';
-          ctx.fillRect(66, y, 948, 86);
-          ctx.strokeStyle = '#e5ebe7';
-          ctx.beginPath();
-          ctx.moveTo(66, y + 86);
-          ctx.lineTo(1014, y + 86);
-          ctx.stroke();
-
-          ctx.fillStyle = '#0b2822';
-          ctx.font = '700 22px "Averta-Vietnamese", Georgia, serif';
-          ctx.fillText(`Sổ ${index + 1}`, 86, y + 32);
-
-          ctx.fillStyle = '#697c76';
-          ctx.font = '600 18px "Averta-Vietnamese", Georgia, serif';
-          ctx.fillText(`· ${sourceText}`, 152, y + 32, 480);
-
-          ctx.fillStyle = '#145246';
-          ctx.font = '700 25px "Averta-Vietnamese", Georgia, serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(money(interest), 994, y + 34);
-          ctx.textAlign = 'left';
-
-          ctx.fillStyle = '#4a5f59';
-          ctx.font = '500 19px Consolas, monospace';
-          ctx.fillText(formulaText, 86, y + 66, 890);
-
-          y += 86;
-        });
-
-        y += 14;
         section('KẾT QUẢ TỔNG HỢP ƯỚC TÍNH');
-        row('Tổng lãi ước tính các sổ', money(c.total), 'strong');
-        row('Quà tặng ước tính (gồm quà khách cũ nếu có)', money(c.gift), 'gift');
-        if (c.additionalGift > 0) row('Trong đó: quà gửi thêm cho khách cũ', money(c.additionalGift));
-        row('Lãi suất quy đổi (chưa gồm quà)', `${c.effective.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`);
         row('Tổng lãi + quà ước tính', money(c.totalWithGift), 'highlight');
         row('Lãi + quà quy đổi theo năm', `${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`, 'highlight');
         row('Tổng số tiền nhận cuối kỳ', money(c.finalTotal), 'strong');
@@ -3310,7 +3249,8 @@
         if (!currentCalculation) return;
         compareAmountInput.value = number(currentCalculation.amount);
         compareTermInput.value = String(currentCalculation.months);
-        compareRateInput.value = String(currentCalculation.annualRate);
+        const clampedRate = Math.min(0.105, Math.max(0.085, Math.round(currentCalculation.annualRate * 1000) / 1000));
+        compareRateInput.value = String(clampedRate);
         updateQuickComparison();
       });
 
