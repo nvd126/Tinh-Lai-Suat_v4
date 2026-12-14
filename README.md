@@ -1,12 +1,18 @@
-# Bảng tính lãi tiền gửi — Chi nhánh Thăng Long (Phiên bản Private Banking)
+# LS86 · Bảng tính lãi tiền gửi — Chi nhánh Thăng Long
 
-Website tĩnh gồm `index.html` và thư mục `fonts/` chứa bộ font `Averta` & `Lora` cùng giấy phép. Không cần cài Node.js, cơ sở dữ liệu hay cấu hình biến môi trường; hoạt động 100% offline và triển khai trực tiếp lên GitHub Pages hoặc Tenten.
+## Sử dụng VIX Soft UI
 
-## Đưa lên GitHub và Tenten
+Giải nén ZIP rồi mở `index.html` bằng trình duyệt hiện đại. Giữ nguyên thư mục `fonts/` và các tệp CSS, JS cùng cấp với `index.html`. Phần tính toán và tạo phiếu PNG dùng được khi máy không có mạng. Liên kết Bảng tính Excel cần Internet. Chia sẻ và sao chép tùy thuộc trình duyệt, quyền người dùng và kết nối HTTPS.
 
-1. Giải nén file ZIP. Giữ `index.html` ở thư mục gốc của repository GitHub (không đặt trong thư mục con).
-2. Tạo repository GitHub rồi tải `index.html`, `README.md` và cả thư mục `fonts/` lên.
-3. Trong Tenten Vibe Code Hosting, mở **Tenten 1-Click Launch Website** → tạo dự án → chọn nguồn GitHub, dán liên kết repository, chọn tên miền và triển khai. Bạn cũng có thể tải trực tiếp file ZIP lên Tenten.
+Trên điện thoại, chạm vào thanh **Lãi + quà ước tính** để xem kết quả. Thanh điều hướng dưới màn hình cho phép quay lại nhập liệu, xem từng sổ, chia sổ và so sánh. Chọn **Thêm** để xem biểu quà hoặc xuất phiếu. Chạm dòng ngày áp dụng để đọc điều kiện quà tặng.
+
+## Cập nhật và khôi phục
+
+1. Sao lưu nguyên thư mục web đang sử dụng. Nếu bản đang chạy đã được sửa sau ngày đóng gói bản gốc, đối chiếu các thay đổi trong `index.html` trước khi cập nhật.
+2. Đưa `index.html`, `type.css`, `vix-soft.css`, `vix-ui.js` và toàn bộ `fonts/` vào cùng thư mục gốc của trang tĩnh. Không cần npm hay lệnh build. Có thể dùng bố cục thư mục này trên GitHub Pages hoặc Tenten.
+3. Làm mới bộ nhớ đệm, thử một khoản gửi, đối chiếu kết quả và tải phiếu PNG. Để quay lại, khôi phục cả thư mục đã sao lưu hoặc giải nén ZIP LS86 gốc vào một thư mục riêng. Bản mới đã thay CSS cũ nên bỏ riêng liên kết CSS sẽ làm mất kiểu hiển thị.
+
+Xem `VIX-HANDOFF.md` để tùy chỉnh và xem kết quả kiểm thử. Các thông số dưới đây được giữ theo tài liệu do chủ dự án cung cấp, phục vụ mô phỏng.
 
 ## Công thức và số liệu (giữ nguyên 100% theo quy tắc gốc)
 
@@ -20,7 +26,7 @@ Website tĩnh gồm `index.html` và thư mục `fonts/` chứa bộ font `Avert
 
 ## Cải tiến giao diện & tính năng thông minh
 
-- **Phong cách Ngân hàng & Tài chính (Private Banking):** Thiết kế theo bảng màu Xanh Ngọc Bảo (Emerald Obsidian) kết hợp Vàng Champagne & giấy tài chính sáng, bố cục 2 cột linh hoạt (bảng thiết lập cố định bên trái, phiếu kết quả & sổ chi tiết bên phải trên máy tính; tự động chuyển dạng thẻ dễ đọc trên điện thoại).
+- **VIX Soft UI · Soft Sage** dùng chữ Inter tiếng Việt, bảng điều khiển nổi và ô nhập lõm. Phiếu PNG giữ mẫu Private Banking với Averta và Lora.
 - **Nhập liệu thông minh 1 chạm:** Nút chọn nhanh mệnh giá (`500 tr` → `20 tỷ`), tự động đọc số tiền bằng chữ tiếng Việt tránh gõ nhầm số 0, chọn nhanh kỳ hạn bằng thẻ bấm, tăng/giảm lãi suất 0,1% bằng nút `−`/`+` hoặc thanh chọn nhanh.
 - **Cố vấn tư vấn thông minh (Smart Insights):** Tự động nhận diện khi số tiền khách nhập sắp chạm bậc quà cao hơn (ví dụ chỉ cần thêm một khoản nhỏ để nâng mức quà) và tính ngay chênh lệch lợi ích khi chia nhỏ sổ cùng kỳ hạn.
 - **Biểu đồ trực quan so sánh tất cả kỳ hạn:** So sánh ngay lãi suất quy đổi sau quà của cả 5 kỳ hạn (6, 7, 11, 12, 13 tháng) và cho phép bấm chọn áp dụng trực tiếp.
