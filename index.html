@@ -1659,352 +1659,220 @@ option,optgroup,button,input,select,textarea,code{font-family:var(--font-family)
         }
       });
 
-      // Executive Private Banking PNG Generators
-      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2, align = 'left') {
-        const words = String(text).split(/\s+/);
-        const lines = [];
-        let line = '';
-        words.forEach(word => {
-          const candidate = line ? `${line} ${word}` : word;
-          if (line && ctx.measureText(candidate).width > maxWidth) {
-            lines.push(line);
-            line = word;
-          } else {
-            line = candidate;
-          }
-        });
-        if (line) lines.push(line);
-        if (lines.length > maxLines) {
-          lines.length = maxLines;
-          let last = lines[maxLines - 1];
-          while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 1) last = last.slice(0, -1);
-          lines[maxLines - 1] = `${last}…`;
-        }
-        ctx.textAlign = align;
-        lines.forEach((value, index) => ctx.fillText(value, x, y + index * lineHeight));
-        ctx.textAlign = 'left';
-        return Math.max(lines.length, 1);
-      }
-
-      function drawRoundedRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      const theme = getComputedStyle(document.documentElement);
-      const palette = name => theme.getPropertyValue('--' + name).trim();
-      function drawBankingHeader(ctx, subtitle, mainHeadline, subline, badgeLabel, badgeValue) {
-        ctx.fillStyle = palette('bg');
-        ctx.fillRect(0, 0, 1080, ctx.canvas.height);
-
-        // Soft Sage header
-        ctx.save();
-        drawRoundedRect(ctx, 42, 38, 996, 248, 20);
-        ctx.clip();
-        ctx.fillStyle = palette('primary');
-        ctx.fillRect(42, 38, 996, 248);
-
-        // Accent
-        ctx.fillStyle = palette('shadow-dark');
-        ctx.fillRect(42, 38, 996, 6);
-        ctx.restore();
-
-        // Eyebrow & Branch mark
-        ctx.fillStyle = palette('surface-light');
-        ctx.font = '700 22px Averta-Vietnamese';
-        ctx.textAlign = 'left';
-        ctx.fillText(subtitle, 82, 92, 548);
-
-        ctx.fillStyle = palette('surface-light');
-        ctx.font = '700 29px Averta-Vietnamese';
-        ctx.textAlign = 'right';
-        ctx.fillText('Chi nhánh Thăng Long', 998, 92, 340);
-
-        // Headline
-        ctx.textAlign = 'left';
-        ctx.fillStyle = palette('surface-light');
-        ctx.font = '600 24px Averta-Vietnamese';
-        ctx.fillText(subline, 82, 146);
-
-        ctx.fillStyle = palette('shadow-light');
-        ctx.font = '900 48px Averta-Vietnamese';
-        ctx.fillText(mainHeadline, 82, 212, 620);
-
-        if (badgeLabel && badgeValue) {
-          drawRoundedRect(ctx, 725, 134, 275, 114, 14);
-          ctx.fillStyle = palette('primary-hover');
-          ctx.fill();
-          ctx.strokeStyle = palette('shadow-dark');
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.fillStyle = palette('surface-light');
-          ctx.font = '700 18px Averta-Vietnamese';
-          ctx.textAlign = 'right';
-          ctx.fillText(badgeLabel, 978, 172, 235);
-
-          ctx.fillStyle = palette('shadow-light');
-          ctx.font = '900 34px Averta-Vietnamese';
-          ctx.fillText(badgeValue, 978, 222, 235);
-          ctx.textAlign = 'left';
-        }
-      }
-
-      function drawStatement() {
-        if (!currentCalculation) throw new Error('Calculation unavailable');
+      // The three PNG exports share the page palette, typeface and measured layout.
+      function renderSlip(kind) {
         const c = currentCalculation;
+        const plan = strategyState;
+        if (!c || (kind !== 'standard' && !plan)) throw new Error('Missing calculation');
+        const style = getComputedStyle(document.documentElement);
+        const token = key => style.getPropertyValue('--' + key).trim();
+        const bg = token('bg'), base = token('surface'), dark = token('primary');
+        const ink = token('text-primary'), soft = token('text-secondary');
+        const light = token('shadow-light'), shade = token('shadow-dark'), muted = token('surface-alt');
         const canvas = document.createElement('canvas');
         canvas.width = 1080;
-        canvas.height = 3600;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas unavailable');
-
-        drawBankingHeader(
-          ctx,
-          'PHIẾU MÔ PHỎNG LÃI TIỀN GỬI · PRIVATE BANKING',
-          `${number(c.totalWithGift)} VNĐ`,
-          'Tổng lãi + quà ước tính',
-          'QUY ĐỔI / NĂM',
-          `${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`
-        );
-
-        let y = 312;
-        const cardTop = 304;
-
-        // Body surface
-        drawRoundedRect(ctx, 42, cardTop, 996, canvas.height - cardTop - 20, 20);
-        ctx.fillStyle = palette('shadow-light');
-        ctx.fill();
-
-        function section(title) {
-          ctx.fillStyle = palette('surface-alt');
-          ctx.fillRect(66, y, 948, 46);
-          ctx.fillStyle = palette('success');
-          ctx.fillRect(66, y, 6, 46);
-          ctx.fillStyle = palette('primary');
-          ctx.font = '700 22px Averta-Vietnamese';
-          ctx.fillText(title, 88, y + 31);
-          y += 52;
+        const g = canvas.getContext('2d');
+        if (!g) throw new Error('Canvas unavailable');
+        const font = (px, weight) => weight + ' ' + px + 'px Averta-Vietnamese';
+        const percent = value => value.toLocaleString('vi-VN', {minimumFractionDigits:4, maximumFractionDigits:4}) + '%';
+        const sections = [];
+        let height = 40;
+        function block(h, paint, gap = 36) {
+          const y = height;
+          sections.push(() => { g.save(); g.translate(0, y); paint(); g.restore(); });
+          height += h + gap;
         }
-
-        function row(label, value, kind = '') {
-          const height = 58;
-          if (kind === 'gift') {
-            ctx.fillStyle = palette('surface-alt');
-            ctx.fillRect(66, y, 948, height);
-          } else if (kind === 'highlight') {
-            ctx.fillStyle = palette('surface-alt');
-            ctx.fillRect(66, y, 948, height);
+        function box(x,y,w,h,r) {
+          g.beginPath();
+          g.moveTo(x+r,y);
+          g.arcTo(x+w,y,x+w,y+h,r);
+          g.arcTo(x+w,y+h,x,y+h,r);
+          g.arcTo(x,y+h,x,y,r);
+          g.arcTo(x,y,x+w,y,r);
+          g.closePath();
+        }
+        function panel(x,y,w,h,r,fill=base,depth='raised') {
+          g.save();
+          box(x,y,w,h,r);
+          g.fillStyle = fill;
+          g.fill();
+          if (depth === 'inset') {
+            g.clip();
+            g.rect(x-60,y-60,w+120,h+120);
           }
-          ctx.strokeStyle = palette('shadow-dark');
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(66, y + height);
-          ctx.lineTo(1014, y + height);
-          ctx.stroke();
-
-          ctx.fillStyle = kind === 'strong' || kind === 'highlight' ? palette('text-primary') : palette('text-secondary');
-          ctx.font = `${kind === 'strong' || kind === 'highlight' ? 700 : 400} 24px Averta-Vietnamese`;
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(label, 86, y + height / 2, 520);
-
-          ctx.fillStyle = kind === 'highlight' || kind === 'gift' ? palette('primary') : palette('text-primary');
-          ctx.font = `${kind === 'strong' || kind === 'highlight' || kind === 'gift' ? 700 : 600} 25px Averta-Vietnamese`;
-          ctx.textAlign = 'right';
-          ctx.fillText(value, 994, y + height / 2, 390);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'alphabetic';
-          y += height;
+          if (depth) {
+            const offset = depth === 'raised' ? 10 : 5;
+            for (const direction of [-1,1]) {
+              g.shadowColor = direction === 1 ? shade : light;
+              g.shadowOffsetX = g.shadowOffsetY = offset * direction;
+              g.shadowBlur = offset * 2.3;
+              g.fill('evenodd');
+            }
+          }
+          g.restore();
         }
-
-        section('THÔNG TIN KHOẢN GỬI');
-        row('Số tiền gửi', money(c.amount), 'strong');
-        if (c.extraAmount > 0) row('Số tiền chi thêm (vào Sổ 2)', money(c.extraAmount));
-        row('Kỳ hạn · Lãi suất năm', `${termInput.selectedOptions[0].textContent} · ${formatRate(c.annualRate)}`);
-        row('Ngày gửi → Ngày tất toán', `${formatDate(c.start)} → ${formatDate(c.end)} (${number(c.days)} ngày)`);
-
-        y += 14;
-        section('CHI TIẾT CÔNG THỨC TỪNG SỔ');
-        c.interests.forEach((interest, index) => {
-          const principal = index === 0 ? c.amount : c.interests[index - 1] + (index === 1 ? c.extraAmount + c.gift : 0);
-          const formulaPrincipal = index === 1
-            ? `(${[c.interests[0], ...(c.extraAmount ? [c.extraAmount] : []), ...(c.gift ? [c.gift] : [])].map(number).join(' + ')})`
-            : number(principal);
-          const formulaText = `${formulaPrincipal} × ${formatRate(c.annualRate)} × ${number(c.days)} / 365`;
-          const sourceText = index === 0
-            ? 'Vốn ban đầu'
-            : index === 1
-              ? `Tái gửi lãi Sổ 1${c.extraAmount ? ' + chi thêm' : ''}${c.gift ? ' + thưởng' : ''}`
-              : `Tái gửi lãi Sổ ${index}`;
-
-          ctx.fillStyle = index % 2 === 1 ? palette('surface-light') : palette('shadow-light');
-          ctx.fillRect(66, y, 948, 86);
-          ctx.strokeStyle = palette('shadow-dark');
-          ctx.beginPath();
-          ctx.moveTo(66, y + 86);
-          ctx.lineTo(1014, y + 86);
-          ctx.stroke();
-
-          ctx.fillStyle = palette('primary');
-          ctx.font = '700 22px Averta-Vietnamese';
-          ctx.fillText(`Sổ ${index + 1}`, 86, y + 32);
-
-          ctx.fillStyle = palette('text-secondary');
-          ctx.font = '600 18px Averta-Vietnamese';
-          ctx.fillText(`· ${sourceText}`, 152, y + 32, 480);
-
-          ctx.fillStyle = palette('primary');
-          ctx.font = '700 25px Averta-Vietnamese';
-          ctx.textAlign = 'right';
-          ctx.fillText(money(interest), 994, y + 34);
-          ctx.textAlign = 'left';
-
-          ctx.fillStyle = palette('text-secondary');
-          ctx.font = '600 19px Averta-Vietnamese';
-          ctx.fillText(formulaText, 86, y + 66, 890);
-
-          y += 86;
-        });
-
-        y += 14;
-        section('KẾT QUẢ TỔNG HỢP ƯỚC TÍNH');
-        row('Tổng lãi + quà ước tính', money(c.totalWithGift), 'highlight');
-        row('Lãi + quà quy đổi theo năm', `${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`, 'highlight');
-        row('Tổng số tiền nhận cuối kỳ', money(c.finalTotal), 'strong');
-
-        y += 30;
-        ctx.fillStyle = palette('text-secondary');
-        ctx.font = '400 17px Averta-Vietnamese';
-        ctx.fillText('Kết quả mô phỏng mang tính tham khảo; vui lòng xác nhận lãi suất, quà tặng và thể lệ tại Chi nhánh Thăng Long.', 66, y, 948);
-        y += 42;
-
-        const out = document.createElement('canvas');
-        out.width = 1080;
-        out.height = Math.min(canvas.height, y);
-        const octx = out.getContext('2d');
-        if (!octx) throw new Error('Canvas unavailable');
-        octx.fillStyle = palette('bg');
-        octx.fillRect(0, 0, out.width, out.height);
-        octx.drawImage(canvas, 0, 0, 1080, out.height, 0, 0, 1080, out.height);
-        // Clean bottom margin border
-        octx.fillStyle = palette('bg');
-        octx.fillRect(0, out.height - 24, 1080, 24);
-        return out;
-      }
-
-      function drawStrategy() {
-        if (!strategyState) throw new Error('Strategy unavailable');
-        const { amount, requestedMonths, requestedPlan, longerPlans, bestLonger } = strategyState;
-        const canvas = document.createElement('canvas');
-        canvas.width = 1080;
-        canvas.height = 4200;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas unavailable');
-
-        drawBankingHeader(
-          ctx,
-          'PHƯƠNG ÁN TỐI ƯU PHÂN BỔ SỔ · PRIVATE BANKING',
-          `${compactMoney(amount)} · ${requestedMonths} tháng`,
-          'Đầy đủ các phương án tham khảo để khách lựa chọn',
-          'QUY ĐỔI TỐI ƯU',
-          strategyAnnualizedPercent(requestedPlan)
-        );
-
-        let y = 312;
-        drawRoundedRect(ctx, 42, 304, 996, canvas.height - 324, 20);
-        ctx.fillStyle = palette('shadow-light');
-        ctx.fill();
-
-        function section(title) {
-          ctx.fillStyle = palette('surface-alt');
-          ctx.fillRect(66, y, 948, 46);
-          ctx.fillStyle = palette('success');
-          ctx.fillRect(66, y, 6, 46);
-          ctx.fillStyle = palette('primary');
-          ctx.font = '700 22px Averta-Vietnamese';
-          ctx.fillText(title, 88, y + 31);
-          y += 52;
+        function text(value,x,y,size,weight,color,maxWidth,align='left') {
+          g.font = font(size,weight);
+          g.textAlign = align;
+          g.textBaseline = 'middle';
+          g.fillStyle = color;
+          g.fillText(String(value),x,y,maxWidth);
         }
-
-        function row(label, value, kind = '') {
-          ctx.strokeStyle = palette('shadow-dark');
-          ctx.lineWidth = 1;
-          ctx.fillStyle = palette('text-secondary');
-          ctx.font = '400 24px Averta-Vietnamese';
-          const labelLines = wrapCanvasText(ctx, label, 86, y + 30, 500, 27, 2);
-          ctx.fillStyle = kind === 'strong' || kind === 'gold' ? palette('primary') : palette('text-primary');
-          ctx.font = `${kind === 'strong' || kind === 'gold' ? 700 : 600} 24px Averta-Vietnamese`;
-          const valueLines = wrapCanvasText(ctx, value, 994, y + 30, 395, 27, 2, 'right');
-          const height = Math.max(labelLines, valueLines) * 27 + 22;
-          ctx.beginPath();
-          ctx.moveTo(66, y + height);
-          ctx.lineTo(1014, y + height);
-          ctx.stroke();
-          y += height;
+        function wrap(value,width,size,weight) {
+          g.font = font(size,weight);
+          const lines = [];
+          let line = '';
+          for (const word of value.split(/\s+/)) {
+            const next = line ? line + ' ' + word : word;
+            if (line && g.measureText(next).width > width) {
+              lines.push(line);
+              line = word;
+            } else line = next;
+          }
+          if (line) lines.push(line);
+          return lines;
         }
-
-        section('PHƯƠNG ÁN 1 · ĐÚNG KỲ HẠN KHÁCH CHỌN');
-        row('Cách chia sổ', strategyPlanLabel(requestedPlan), 'gold');
-        row('Lãi ước tính', money(requestedPlan.interest), 'strong');
-        row('Quà ước tính', money(requestedPlan.gift));
-        row('Tổng lãi + quà ước tính', money(requestedPlan.benefit), 'strong');
-        row('Lãi + quà quy đổi theo năm', strategyAnnualizedPercent(requestedPlan), 'strong');
-        row('Tổng cuối kỳ', money(requestedPlan.amount + requestedPlan.benefit), 'strong');
-        row('Ngày đáo hạn dự kiến', strategyMaturityLabel(requestedPlan));
-
-        y += 16;
-        section('PHƯƠNG ÁN 2 · THAM KHẢO KỲ HẠN DÀI HƠN');
-        if (!longerPlans.length) {
-          row('Gợi ý', 'Đây là kỳ hạn dài nhất hiện có.');
-        } else {
-          longerPlans.forEach(plan => {
-            row(`${plan.parts[0].months} tháng${plan === bestLonger ? ' · Nên cân nhắc' : ''}`, strategyPlanLabel(plan), plan === bestLonger ? 'gold' : '');
-            row('Tổng lãi + quà ước tính', money(plan.benefit), 'strong');
-            row('Lãi + quà quy đổi theo năm', strategyAnnualizedPercent(plan), 'strong');
-            row('Tổng cuối kỳ ước tính', money(plan.amount + plan.benefit));
+        function rule(x,y,w) {
+          g.fillStyle = shade;
+          g.fillRect(x,y,w,1.5);
+        }
+        const icons = {
+          bank:'M3 10L12 4 21 10Z M6 10V17 M10 10V17 M14 10V17 M18 10V17 M4 17H20 M3 21H21',
+          calendar:'M4 5H20V21H4Z M4 10H20 M8 3V7 M16 3V7 M8 14H10 M14 14H16 M8 17H10',
+          trend:'M3 17L10 10 14 14 21 6 M15 6H21V12',
+          stack:'M3 7L12 3 21 7 12 11Z M3 12L12 16 21 12 M3 17L12 21 21 17',
+          chart:'M3 3V21H21 M8 16V10 M13 16V5 M18 16V8'
+        };
+        function icon(name,x,y,size,color) {
+          g.save();
+          g.translate(x,y); g.scale(size/24,size/24);
+          g.lineJoin = g.lineCap = 'round';
+          g.strokeStyle = color;
+          g.lineWidth = 1.9;
+          g.stroke(new Path2D(icons[name]));
+          g.restore();
+        }
+        function heading(title,mark,tag='') {
+          icon(mark,88,32,40,token('success'));
+          text(title,148,54,35,700,ink,tag ? 588 : 832);
+          if (tag) {
+            panel(756,29,234,50,25,muted,false);
+            text(tag,873,55,25,700,dark,206,'center');
+          }
+        }
+        function masthead(title) {
+          block(88,()=>{
+            panel(48,0,88,88,26,dark);
+            icon('bank',66,16,52,light);
+            text('PRIVATE BANKING',164,19,22,700,soft,460);
+            text(title,164,64,41,700,dark,562);
+            text('Chi nhánh Thăng Long',1032,45,28,700,dark,304,'right');
           });
-          row('Kết luận tư vấn', `Kỳ hạn dài hơn tốt nhất hiện tại là ${bestLonger.parts[0].months} tháng.`, 'strong');
         }
-
-        y += 30;
-        ctx.fillStyle = palette('text-secondary');
-        ctx.font = '400 17px Averta-Vietnamese';
-        ctx.fillText('Kết quả giả định quà tính riêng từng sổ và chỉ mang tính tham khảo theo bảng kê từ 26/11/2026.', 66, y, 948);
-        y += 42;
-
-        const out = document.createElement('canvas');
-        out.width = 1080;
-        out.height = Math.min(canvas.height, y);
-        const octx = out.getContext('2d');
-        if (!octx) throw new Error('Canvas unavailable');
-        octx.fillStyle = palette('bg');
-        octx.fillRect(0, 0, out.width, out.height);
-        octx.drawImage(canvas, 0, 0, 1080, out.height, 0, 0, 1080, out.height);
-        octx.fillStyle = palette('bg');
-        octx.fillRect(0, out.height - 24, 1080, 24);
-        return out;
-      }
-
-      function drawFullPage() {
-        const statement = drawStatement();
-        const strategy = drawStrategy();
-        const canvas = document.createElement('canvas');
-        canvas.width = 1080;
-        canvas.height = statement.height + strategy.height + 24;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas unavailable');
-        ctx.fillStyle = palette('bg');
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(statement, 0, 0);
-        ctx.drawImage(strategy, 0, statement.height + 24);
+        function hero(label,value,rate,caption) {
+          block(212,()=>{
+            panel(48,0,984,212,32,dark);
+            icon('trend',90,41,35,muted);
+            text(label,142,60,30,600,base,470);
+            text(value,88,139,61,900,light,558);
+            panel(680,32,316,148,24,token('primary-hover'),false);
+            text(caption,838,76,25,600,muted,292,'center');
+            text(rate,838,139,47,700,light,290,'center');
+          });
+        }
+        function pair(label,value,y,emphasis=false) {
+          text(label,90,y,29,emphasis?700:400,emphasis?ink:soft,380);
+          text(value,990,y,emphasis?38:31,700,dark,emphasis?510:505,'right');
+        }
+        function totals(left,right,y) {
+          for (const [x,label,value] of [[88,'Lãi ước tính',left],[556,'Quà tặng ước tính',right]]) {
+            panel(x,y,436,125,22,base,'inset');
+            text(label,x+28,y+38,26,600,soft,378);
+            text(money(value),x+28,y+85,36,700,dark,380);
+          }
+        }
+        function footer(note) {
+          const lines = wrap(note,956,25,400);
+          block(36*lines.length,()=>{
+            lines.forEach((l,i)=>text(l,540,18+36*i,25,400,soft,956,'center'));
+          },40);
+        }
+        function statement() {
+          masthead('Phiếu mô phỏng lãi tiền gửi');
+          hero('Tổng lãi + quà ước tính',number(c.totalWithGift)+' VNĐ',percent(c.effectiveWithGift),'Quy đổi / năm');
+          const rows = [['Số tiền gửi',money(c.amount)]];
+          if (c.extraAmount) rows.push(['Số tiền chi thêm',money(c.extraAmount)]);
+          rows.push(['Kỳ hạn · Lãi suất năm',c.months+' tháng · '+formatRate(c.annualRate)]);
+          rows.push(['Ngày gửi → Tất toán',formatDate(c.start)+' → '+formatDate(c.end)]);
+          const h = 112+rows.length*72;
+          block(h,()=>{
+            panel(48,0,984,h,32);
+            heading('Thông tin khoản gửi','calendar',number(c.days)+' ngày');
+            rows.forEach(([k,v],i)=>{
+              if (i) rule(90,92+i*72,900);
+              pair(k,v,128+i*72);
+            });
+          });
+          block(370,()=>{
+            panel(48,0,984,370,32);
+            heading('Kết quả ước tính','chart');
+            totals(c.total,c.gift,104);
+            rule(90,264,900);
+            pair('Tổng nhận cuối kỳ',money(c.finalTotal),312,true);
+          });
+        }
+        function strategy(combined) {
+          const {amount,requestedMonths,requestedPlan:chosen,longerPlans,bestLonger} = plan;
+          if (combined) {
+            block(64,()=>{
+              rule(48,2,984);
+              text('Phương án phân bổ sổ',48,49,40,700,dark,984);
+            });
+          } else masthead('Phương án phân bổ sổ');
+          hero('Khoản gửi · '+requestedMonths+' tháng',number(amount)+' VNĐ',strategyAnnualizedPercent(chosen),'Quy đổi tối ưu / năm');
+          function allocation(entry,selected,recommended) {
+            const lines = wrap(strategyPlanLabel(entry),898,30,600);
+            const start = 124 + lines.length*41;
+            const rows = [];
+            if (selected) rows.push(['Ngày đáo hạn dự kiến',strategyMaturityLabel(entry)]);
+            rows.push(['Tổng lãi + quà ước tính',money(entry.benefit)]);
+            if (!selected) rows.push(['Lãi + quà quy đổi / năm',strategyAnnualizedPercent(entry)]);
+            const top = start + (selected?156:0);
+            const h = top + 66*rows.length + 105;
+            block(h,()=>{
+              panel(48,0,984,h,32);
+              heading('Kỳ hạn '+entry.parts[0].months+' tháng',selected?'stack':'calendar',
+                selected?'Đang chọn':recommended?'Nên cân nhắc':'');
+              lines.forEach((l,i)=>text(l,90,115+41*i,30,600,ink,898));
+              if (selected) totals(entry.interest,entry.gift,start+7);
+              rows.forEach(([k,v],i)=>pair(k,v,top+33+i*66));
+              rule(90,h-93,900);
+              pair('Tổng nhận cuối kỳ',money(entry.amount+entry.benefit),h-46,true);
+            });
+          }
+          allocation(chosen,true,false);
+          if (longerPlans.length) {
+            block(56,()=>text('Tham khảo kỳ hạn dài hơn',52,34,36,700,ink,970),24);
+            longerPlans.forEach(entry=>allocation(entry,false,entry===bestLonger));
+            block(88,()=>{
+              panel(48,0,984,88,24,base,'inset');
+              text('Kỳ hạn dài hơn có tổng lãi và quà cao nhất',84,45,27,600,soft,688);
+              text(bestLonger.parts[0].months+' tháng',990,45,32,700,dark,205,'right');
+            });
+          } else block(56,()=>text('Đây là kỳ hạn dài nhất hiện có.',540,28,29,600,soft,970,'center'));
+        }
+        if (kind !== 'strategy') statement();
+        if (kind !== 'standard') strategy(kind === 'full');
+        footer(kind === 'standard'
+          ? 'Kết quả mô phỏng chỉ mang tính tham khảo. Vui lòng xác nhận lãi suất, quà tặng và thể lệ tại Chi nhánh Thăng Long.'
+          : 'Quà tặng được tính riêng cho từng sổ. Kết quả chỉ mang tính tham khảo. Vui lòng xác nhận lãi suất và thể lệ tại Chi nhánh Thăng Long.');
+        canvas.height = height;
+        g.fillStyle = bg;
+        g.fillRect(0,0,canvas.width,height);
+        sections.forEach(paint=>paint());
         return canvas;
       }
+
 
       async function createCapture(kind) {
         calculate();
@@ -2018,7 +1886,7 @@ option,optgroup,button,input,select,textarea,code{font-family:var(--font-family)
             if (faces.some(list => !list.length)) throw new Error('Font unavailable');
             await document.fonts.ready;
           }
-          const canvas = kind === 'strategy' ? drawStrategy() : kind === 'full' ? drawFullPage() : drawStatement();
+          const canvas = renderSlip(kind);
           const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG unavailable')), 'image/png'));
           clearCapture();
           const date = hanoiToday();
