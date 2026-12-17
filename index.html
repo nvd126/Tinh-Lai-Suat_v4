@@ -703,9 +703,26 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .hero-figure { font-size: clamp(28px, 4.8cqw, 46px); letter-spacing: -.04em; font-weight: 800; line-height: 1.18; align-items: baseline; margin: 6px 0; }
 .hero-figure small { font-size: 15px; font-weight: 600; opacity: .85; }
 .hero-sub { font-size: 13.5px; opacity: .92; margin: 0; }
-.yield-badge { flex: none; text-align: right; border-left: 1px solid color-mix(in srgb, var(--action-ink) 28%, transparent); padding-left: 20px; font-size: 13px; }
-.yield-badge strong { display: block; font-size: clamp(22px, 3.2cqw, 32px); letter-spacing: -.03em; }
-.yield-badge em { font-size: 12px; font-style: normal; opacity: .85; }
+.yield-badge {
+  flex: none;
+  text-align: right;
+  padding: 12px 18px;
+  border-radius: 15px;
+  background: color-mix(in srgb, #0e1e21 44%, transparent);
+  border: 2px solid #F2C46D;
+  box-shadow: 0 0 0 3px rgb(242 196 109 / 20%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  font-size: 13px;
+}
+.yield-badge span { color: #F9E4B7; font-weight: 600; }
+.yield-badge strong { display: block; font-size: clamp(23px, 3.2cqw, 33px); letter-spacing: -.03em; color: #FFFFFF; line-height: 1.18; margin: 2px 0; }
+.yield-badge em { font-size: 12px; font-style: normal; opacity: .9; }
+:root[data-theme="dark"] .yield-badge {
+  background: color-mix(in srgb, #0b1622 24%, transparent);
+  border-color: #0e161f;
+  box-shadow: 0 0 0 3px rgb(14 22 31 / 22%);
+}
+:root[data-theme="dark"] .yield-badge span { color: #0e161f; }
+:root[data-theme="dark"] .yield-badge strong { color: #071019; }
 .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 8px; }
 .kpi-item { padding-inline: 14px; }
 .kpi-item + .kpi-item { border-left: 1px solid var(--line); }
@@ -713,7 +730,7 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .kpi-item > strong { display: block; font-size: 14.5px; margin-top: 3px; letter-spacing: -.02em; color: var(--ink); }
 .gold-tint strong, .interest, .emerald strong, .tier-active .col-active { color: var(--accent); }
 @container (max-width: 580px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); row-gap: 12px; } .kpi-item:nth-child(3) { border-left: 0; } }
-@container (max-width: 470px) { .hero-top { display: block; padding: 18px; } .yield-badge { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--action-ink) 25%, transparent); padding: 10px 0 0; margin-top: 12px; text-align: left; } }
+@container (max-width: 470px) { .hero-top { display: block; padding: 18px; } .yield-badge { margin-top: 12px; text-align: left; } }
 
 /* Advisor */
 .advisor-item { padding: 13px 16px; font-size: 13.5px; flex-wrap: nowrap; }
@@ -761,10 +778,24 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 .strategy-term-foot { margin-top: 12px; }
 
 /* Compare & Gift & Capture */
+.compare-stack { display: grid; gap: 16px; }
+.compare-block { padding: 16px; border-radius: var(--radius-md); background: var(--raised-background); box-shadow: var(--button-shadow); border: 1px solid transparent; }
+.compare-block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.compare-block-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.method-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--action-face); color: var(--action-ink); }
+.method-badge.opt { background: var(--success-bg); color: var(--success-ink); }
+.method-badge.custom { background: var(--info-bg); color: var(--info-ink); }
 .compare-fields { grid-template-columns: 1.5fr 1fr 1fr; gap: 12px; align-items: end; }
-.quick-summary { margin: 14px 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--recessed-background); box-shadow: var(--inset-shadow); }
+.quick-summary { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--recessed-background); box-shadow: var(--inset-shadow); }
 .quick-summary span { display: block; font-size: 12px; color: var(--muted); }
 .quick-summary strong { font-size: 16.5px; color: var(--accent); }
+.opt-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--recessed-background); box-shadow: var(--inset-shadow); }
+.opt-summary-grid span { display: block; font-size: 12px; color: var(--muted); }
+.opt-summary-grid strong { display: block; font-size: 15px; margin-top: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.opt-summary-grid .opt-accent strong { color: var(--accent); font-size: 16px; }
+.rate-free-wrap input { padding-right: 38px; font-size: 17px; }
+.pair-section { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .opt-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pick-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pick-panel { padding: 14px; border-radius: var(--radius-md); background: var(--recessed-background); box-shadow: var(--inset-shadow); border: 1px solid transparent; }
 .pick-panel:has([aria-pressed="true"]) { border-color: var(--success); }
@@ -839,7 +870,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
   .active-indicator { display: none; }
   .theme-toggle { position: fixed; top: 18px; right: 66px; bottom: auto; left: auto; width: 38px; height: 38px; z-index: 10; }
   .topbar-meta { display: none; }
-  .compare-fields, .pick-grid, .capture-actions, .summary-grid { grid-template-columns: 1fr; }
+  .compare-fields, .pick-grid, .capture-actions, .summary-grid, .opt-summary-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1290,92 +1321,167 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
                 So sánh nhanh kịch bản
               </h2>
-              <button type="button" class="sync-btn btn-sm" id="sync-compare-btn">Lấy theo bảng chính</button>
+              <span class="pill-tag">3 phương án · So chênh lệch</span>
             </div>
-            <div class="compare-fields">
-              <div class="field" style="margin:0">
-                <label for="compare-amount" class="field-label" style="margin-bottom:6px">Số tiền gửi</label>
-                <div class="money-wrap">
-                  <input id="compare-amount" aria-describedby="compare-total" type="text" inputmode="numeric" autocomplete="off" value="1.000.000.000">
-                  <span class="unit">VNĐ</span>
+
+            <div class="compare-stack">
+              <!-- PHƯƠNG ÁN 1: GIỮ NGUYÊN BẢNG TÍNH ĐẦU (Lãi đơn chọn lãi suất sẵn) -->
+              <div class="compare-block" id="compare-method-1">
+                <div class="compare-block-head">
+                  <div class="compare-block-title">
+                    <span class="method-badge">Phương án 1</span>
+                    <span>Lãi đơn (chọn lãi suất)</span>
+                  </div>
+                  <button type="button" class="sync-btn btn-sm" id="sync-compare-btn">Lấy theo bảng chính</button>
+                </div>
+                <div class="compare-fields">
+                  <div class="field" style="margin:0">
+                    <label for="compare-amount" class="field-label" style="margin-bottom:6px">Số tiền gửi</label>
+                    <div class="money-wrap">
+                      <input id="compare-amount" data-money="1" aria-describedby="compare-total" type="text" inputmode="numeric" autocomplete="off" value="1.000.000.000">
+                      <span class="unit">VNĐ</span>
+                    </div>
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="compare-term" class="field-label" style="margin-bottom:6px">Kỳ hạn</label>
+                    <select id="compare-term" class="native-select">
+                      <option value="6">6 tháng</option>
+                      <option value="7">7 tháng</option>
+                      <option value="11">11 tháng</option>
+                      <option value="12" selected>12 tháng</option>
+                      <option value="13">13 tháng</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="compare-rate" class="field-label" style="margin-bottom:6px">Lãi suất</label>
+                    <select id="compare-rate" class="native-select">
+                      <option value="0.085" selected>8,5%</option>
+                      <option value="0.086">8,6%</option>
+                      <option value="0.087">8,7%</option>
+                      <option value="0.088">8,8%</option>
+                      <option value="0.089">8,9%</option>
+                      <option value="0.09">9,0%</option>
+                      <option value="0.091">9,1%</option>
+                      <option value="0.092">9,2%</option>
+                      <option value="0.093">9,3%</option>
+                      <option value="0.094">9,4%</option>
+                      <option value="0.095">9,5%</option>
+                      <option value="0.096">9,6%</option>
+                      <option value="0.097">9,7%</option>
+                      <option value="0.098">9,8%</option>
+                      <option value="0.099">9,9%</option>
+                      <option value="0.1">10,0%</option>
+                      <option value="0.101">10,1%</option>
+                      <option value="0.102">10,2%</option>
+                      <option value="0.103">10,3%</option>
+                      <option value="0.104">10,4%</option>
+                      <option value="0.105">10,5%</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="quick-summary" aria-live="polite">
+                  <div><span>Lãi đơn · không quà</span><strong id="quick-interest">—</strong></div>
+                  <div><span>Tổng nhận cuối kỳ</span><strong id="compare-total">—</strong></div>
                 </div>
               </div>
-              <div class="field" style="margin:0">
-                <label for="compare-term" class="field-label" style="margin-bottom:6px">Kỳ hạn</label>
-                <select id="compare-term" class="native-select">
-                  <option value="6">6 tháng</option>
-                  <option value="7">7 tháng</option>
-                  <option value="11">11 tháng</option>
-                  <option value="12" selected>12 tháng</option>
-                  <option value="13">13 tháng</option>
-                </select>
-              </div>
-              <div class="field" style="margin:0">
-                <label for="compare-rate" class="field-label" style="margin-bottom:6px">Lãi suất</label>
-                <select id="compare-rate" class="native-select">
-                  <option value="0.085" selected>8,5%</option>
-                  <option value="0.086">8,6%</option>
-                  <option value="0.087">8,7%</option>
-                  <option value="0.088">8,8%</option>
-                  <option value="0.089">8,9%</option>
-                  <option value="0.09">9,0%</option>
-                  <option value="0.091">9,1%</option>
-                  <option value="0.092">9,2%</option>
-                  <option value="0.093">9,3%</option>
-                  <option value="0.094">9,4%</option>
-                  <option value="0.095">9,5%</option>
-                  <option value="0.096">9,6%</option>
-                  <option value="0.097">9,7%</option>
-                  <option value="0.098">9,8%</option>
-                  <option value="0.099">9,9%</option>
-                  <option value="0.1">10,0%</option>
-                  <option value="0.101">10,1%</option>
-                  <option value="0.102">10,2%</option>
-                  <option value="0.103">10,3%</option>
-                  <option value="0.104">10,4%</option>
-                  <option value="0.105">10,5%</option>
-                </select>
-              </div>
-            </div>
-            <div class="quick-summary" aria-live="polite">
-              <div><span>Lãi đơn · không quà</span><strong id="quick-interest">—</strong></div>
-              <div><span>Tổng nhận cuối kỳ</span><strong id="compare-total">—</strong></div>
-            </div>
-            <div class="pair-heading" style="margin:12px 0 8px">
-              <label for="pair-metric" class="field-label">Chỉ tiêu so sánh</label>
-              <select id="pair-metric" class="native-select" style="width:auto;min-width:200px">
-                <option value="final">Tổng nhận cuối kỳ</option>
-                <option value="benefit">Lãi + quà</option>
-                <option value="interest">Tiền lãi</option>
-                <option value="gift">Quà tặng</option>
-              </select>
-            </div>
-            <p class="pair-help" style="margin:0 0 12px">Chọn hai kết quả bên dưới. Nhấn <strong>Giữ cố định</strong> để giữ một kết quả khi thay đổi thông số.</p>
-            <div class="pick-grid">
-              <div class="pick-panel">
-                <div class="pick-top" style="margin-bottom:10px">
-                  <label for="pick-A">Kết quả <b>A</b></label>
-                  <button type="button" class="btn-sm" id="pin-A" aria-pressed="false" aria-label="Giữ kết quả A">Giữ cố định</button>
+
+              <!-- PHƯƠNG ÁN 2: CHIA SỔ TỐI ƯU CÙNG SỐ TIỀN & KỲ HẠN ĐANG CHỌN -->
+              <div class="compare-block" id="compare-method-2">
+                <div class="compare-block-head">
+                  <div class="compare-block-title">
+                    <span class="method-badge opt">Phương án 2</span>
+                    <span>Tối ưu chia sổ (cùng số tiền &amp; kỳ hạn đang chọn)</span>
+                  </div>
+                  <span class="pill-tag" id="opt-plan-meta">—</span>
                 </div>
-                <select id="pick-A" class="native-select" aria-describedby="info-A value-A"></select>
-                <div class="pick-info" id="info-A"></div>
-                <strong class="pick-value" id="value-A">—</strong>
-              </div>
-              <div class="pick-panel">
-                <div class="pick-top" style="margin-bottom:10px">
-                  <label for="pick-B">Kết quả <b>B</b></label>
-                  <button type="button" class="btn-sm" id="pin-B" aria-pressed="false" aria-label="Giữ kết quả B">Giữ cố định</button>
+                <div class="opt-summary-grid" aria-live="polite">
+                  <div><span>Cách phân bổ tối ưu</span><strong id="opt-plan-label">—</strong></div>
+                  <div><span>Tổng lãi + quà</span><strong id="opt-benefit">—</strong></div>
+                  <div class="opt-accent"><span>LS quy đổi / năm cao nhất</span><strong id="opt-yield">—</strong></div>
+                  <div class="opt-accent"><span>Tổng nhận cuối kỳ</span><strong id="opt-final">—</strong></div>
                 </div>
-                <select id="pick-B" class="native-select" aria-describedby="info-B value-B"></select>
-                <div class="pick-info" id="info-B"></div>
-                <strong class="pick-value" id="value-B">—</strong>
+              </div>
+
+              <!-- PHƯƠNG ÁN 3: GIỐNG PHƯƠNG ÁN 1 NHƯNG TỰ GÕ SỐ % TỰ DO -->
+              <div class="compare-block" id="compare-method-3">
+                <div class="compare-block-head">
+                  <div class="compare-block-title">
+                    <span class="method-badge custom">Phương án 3</span>
+                    <span>Lãi đơn (tự nhập lãi suất %)</span>
+                  </div>
+                  <button type="button" class="sync-btn btn-sm" id="sync-custom-btn">Lấy theo bảng chính</button>
+                </div>
+                <div class="compare-fields">
+                  <div class="field" style="margin:0">
+                    <label for="custom-amount" class="field-label" style="margin-bottom:6px">Số tiền gửi</label>
+                    <div class="money-wrap">
+                      <input id="custom-amount" data-money="1" aria-describedby="custom-total" type="text" inputmode="numeric" autocomplete="off" value="1.000.000.000">
+                      <span class="unit">VNĐ</span>
+                    </div>
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="custom-term" class="field-label" style="margin-bottom:6px">Kỳ hạn</label>
+                    <select id="custom-term" class="native-select">
+                      <option value="6">6 tháng</option>
+                      <option value="7">7 tháng</option>
+                      <option value="11">11 tháng</option>
+                      <option value="12" selected>12 tháng</option>
+                      <option value="13">13 tháng</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="custom-rate" class="field-label" style="margin-bottom:6px">Lãi suất tự nhập</label>
+                    <div class="money-wrap rate-free-wrap">
+                      <input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" value="9,0" placeholder="VD: 9,25" aria-describedby="custom-total">
+                      <span class="unit">%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="quick-summary" aria-live="polite">
+                  <div><span>Lãi đơn · không quà</span><strong id="custom-interest">—</strong></div>
+                  <div><span>Tổng nhận cuối kỳ</span><strong id="custom-total">—</strong></div>
+                </div>
+              </div>
+
+              <!-- DÒNG CUỐI: CHỌN 2 PHƯƠNG ÁN ĐỂ SO SÁNH CHÊNH LỆCH -->
+              <div class="pair-section">
+                <div class="pair-heading" style="margin:0 0 8px">
+                  <label for="pair-metric" class="field-label">So sánh chênh lệch giữa 2 phương án · Chỉ tiêu</label>
+                  <select id="pair-metric" class="native-select" style="width:auto;min-width:200px">
+                    <option value="final">Tổng nhận cuối kỳ</option>
+                    <option value="benefit">Lãi + quà</option>
+                    <option value="interest">Tiền lãi</option>
+                    <option value="gift">Quà tặng</option>
+                  </select>
+                </div>
+                <p class="pair-help" style="margin:0 0 12px">Chọn 2 phương án bất kỳ (Bảng chính, Phương án 1, 2, 3 hoặc các kỳ hạn đã tính). Nhấn <strong>Giữ cố định</strong> để giữ một kết quả khi thay đổi thông số.</p>
+                <div class="pick-grid">
+                  <div class="pick-panel">
+                    <div class="pick-top" style="margin-bottom:10px">
+                      <label for="pick-A">Kết quả <b>A</b></label>
+                      <button type="button" class="btn-sm" id="pin-A" aria-pressed="false" aria-label="Giữ kết quả A">Giữ cố định</button>
+                    </div>
+                    <select id="pick-A" class="native-select" aria-describedby="info-A value-A"></select>
+                    <div class="pick-info" id="info-A"></div>
+                    <strong class="pick-value" id="value-A">—</strong>
+                  </div>
+                  <div class="pick-panel">
+                    <div class="pick-top" style="margin-bottom:10px">
+                      <label for="pick-B">Kết quả <b>B</b></label>
+                      <button type="button" class="btn-sm" id="pin-B" aria-pressed="false" aria-label="Giữ kết quả B">Giữ cố định</button>
+                    </div>
+                    <select id="pick-B" class="native-select" aria-describedby="info-B value-B"></select>
+                    <div class="pick-info" id="info-B"></div>
+                    <strong class="pick-value" id="value-B">—</strong>
+                  </div>
+                </div>
+                <div class="difference" role="status" aria-atomic="true">
+                  <div><span id="difference-label">Số tiền chênh lệch</span><strong id="pair-difference">—</strong></div>
+                  <p id="pair-leader">Chờ kết quả</p>
+                </div>
+                <p class="pair-context" id="pair-context" style="margin:10px 0 0"></p>
               </div>
             </div>
-            <div class="difference" role="status" aria-atomic="true">
-              <div><span id="difference-label">Số tiền chênh lệch</span><strong id="pair-difference">—</strong></div>
-              <p id="pair-leader">Chờ kết quả</p>
-            </div>
-            <p class="pair-context" id="pair-context" style="margin:10px 0 0"></p>
           </section>
         </div>
 
@@ -2336,7 +2442,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         byId('simulated-rate').textContent = formatRate(Number(rateInput.value));
         ['hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total'].forEach(id => byId(id).textContent = '—');
         renderGiftMatrix(0, months, existingAdditionalInput.checked);
-        updateQuickComparison(start);
+        updateAllComparisons(start);
         return;
       }
 
@@ -2411,16 +2517,21 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       renderGiftMatrix(amount, months, existingAdditional);
       const requestedPlan = renderStrategies(availableAmount, start, months);
       renderAdvisorInsights(currentCalculation, requestedPlan);
-      updateQuickComparison(start);
+      updateAllComparisons(start);
     }
 
-    // Quick Pair Comparison (A vs B + Giữ cố định)
+    // 3-Method Quick Comparison + Pair Difference (A vs B + Giữ cố định)
+    const customAmountInput = byId('custom-amount');
+    const customTermInput = byId('custom-term');
+    const customRateInput = byId('custom-rate');
     const pairMetric = byId('pair-metric');
-    let quickResult = null;
+    let quickResult = null, optimalResult = null, customResult = null;
     const picks = ['A', 'B'].map((key, index) => {
       const select = byId('pick-' + key), pin = byId('pin-' + key);
       select.add(new Option('Bảng chính', 'main'));
-      select.add(new Option('Lãi đơn', 'quick'));
+      select.add(new Option('Phương án 1 · Lãi đơn', 'quick'));
+      select.add(new Option('Phương án 2 · Tối ưu chia sổ (đang chọn)', 'optimal'));
+      select.add(new Option('Phương án 3 · Lãi đơn tự nhập %', 'custom'));
       for (const m of strategyTerms) select.add(new Option('Chia sổ · ' + m + ' tháng', String(m)));
       select.value = index ? 'quick' : 'main';
       const slot = { key, select, pin, held: null };
@@ -2430,14 +2541,23 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     });
     pairMetric.addEventListener('change', renderPair);
 
+    function parseFreePercent(raw) {
+      const cleaned = String(raw || '').trim().replace(',', '.').replace(/\.$/, '');
+      if (!cleaned || !/^\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      const pct = Number(cleaned);
+      return Number.isFinite(pct) && pct > 0 && pct <= 100 ? pct : NaN;
+    }
+
     function readChoice(source) {
       if (source === 'quick') return quickResult;
+      if (source === 'optimal') return optimalResult;
+      if (source === 'custom') return customResult;
       const c = currentCalculation; if (!c) return null;
       if (source === 'main') return { amount: c.availableAmount, months: c.months, rate: c.annualRate, days: c.days, interest: c.total, gift: c.gift, benefit: c.totalWithGift, final: c.finalTotal };
       const item = strategyState?.allPlans.find(e => e.months === Number(source));
       if (!item) return null;
       const plan = item.plan;
-      return { amount: plan.amount, months: item.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: plan.amount + plan.benefit };
+      return { amount: plan.amount, months: item.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: plan.amount + plan.benefit, yieldLabel: strategyAnnualizedPercent(plan) };
     }
     function renderPair() {
       const metric = pairMetric.value;
@@ -2451,10 +2571,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         const info = byId('info-' + key);
         if (result) {
           const capital = document.createElement('span'); capital.textContent = 'Vốn ' + money(result.amount);
-          const term = document.createElement('span'); term.textContent = result.months + ' tháng · ' + formatRate(result.rate) + '/năm';
+          const term = document.createElement('span');
+          term.textContent = result.yieldLabel
+            ? `${result.months} tháng · quy đổi ${result.yieldLabel}/năm${result.planLabel ? ' · ' + result.planLabel : ''}`
+            : `${result.months} tháng · ${formatRate(result.rate)}/năm`;
           info.replaceChildren(capital, term);
         } else {
-          info.textContent = select.value === 'quick' ? 'Nhập số tiền ở mục lãi đơn.' : 'Nhập số tiền ở bảng chính.';
+          info.textContent = select.value === 'quick' ? 'Nhập số tiền hợp lệ ở Phương án 1.'
+            : select.value === 'custom' ? 'Nhập số tiền và lãi suất % hợp lệ ở Phương án 3.'
+            : 'Nhập số tiền ở bảng chính.';
         }
         byId('value-' + key).textContent = result ? money(result[metric]) : '—';
         return result;
@@ -2470,10 +2595,12 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       }
       byId('pair-context').textContent = notes.join(' ');
     }
-    function updateQuickComparison(startDate = hanoiToday()) {
+    function updateQuickComparison(startDate = hanoiToday(), refreshPair = true) {
       const amount = parseAmount(compareAmountInput.value), months = Number(compareTermInput.value), rate = Number(compareRateInput.value);
       if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isFinite(rate)) {
-        byId('compare-total').textContent = 'Nhập số tiền hợp lệ'; byId('quick-interest').textContent = '—'; quickResult = null; renderPair(); return;
+        byId('compare-total').textContent = 'Nhập số tiền hợp lệ'; byId('quick-interest').textContent = '—'; quickResult = null;
+        if (refreshPair) renderPair();
+        return;
       }
       const end = maturityDate(startDate, months);
       const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
@@ -2481,6 +2608,56 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('compare-total').textContent = money(amount + interest);
       byId('quick-interest').textContent = money(interest);
       quickResult = { amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
+      if (refreshPair) renderPair();
+    }
+    function updateOptimalComparison(refreshPair = true) {
+      const c = currentCalculation, plan = strategyState?.requestedPlan;
+      if (!c || !plan) {
+        byId('opt-plan-meta').textContent = 'Chưa có dữ liệu';
+        byId('opt-plan-label').textContent = 'Nhập số tiền ở Bảng chính';
+        byId('opt-benefit').textContent = '—';
+        byId('opt-yield').textContent = '—';
+        byId('opt-final').textContent = '—';
+        optimalResult = null;
+        if (refreshPair) renderPair();
+        return;
+      }
+      const planLabel = strategyPlanLabel(plan);
+      const yieldLabel = strategyAnnualizedPercent(plan);
+      const finalVal = plan.amount + plan.benefit;
+      byId('opt-plan-meta').textContent = `${compactMoney(plan.amount)} · ${c.months} tháng · ${formatRate(c.annualRate)}/năm`;
+      byId('opt-plan-label').textContent = planLabel;
+      byId('opt-benefit').textContent = money(plan.benefit);
+      byId('opt-yield').textContent = yieldLabel;
+      byId('opt-final').textContent = money(finalVal);
+      optimalResult = { amount: plan.amount, months: c.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: finalVal, yieldLabel, planLabel };
+      if (refreshPair) renderPair();
+    }
+    function updateCustomComparison(startDate = hanoiToday(), refreshPair = true) {
+      const amount = parseAmount(customAmountInput.value), months = Number(customTermInput.value), ratePct = parseFreePercent(customRateInput.value);
+      if (!Number.isSafeInteger(amount) || amount <= 0) {
+        byId('custom-total').textContent = 'Nhập số tiền hợp lệ'; byId('custom-interest').textContent = '—'; customResult = null;
+        if (refreshPair) renderPair();
+        return;
+      }
+      if (!Number.isFinite(ratePct)) {
+        byId('custom-total').textContent = 'Nhập lãi suất % hợp lệ'; byId('custom-interest').textContent = '—'; customResult = null;
+        if (refreshPair) renderPair();
+        return;
+      }
+      const rate = ratePct / 100;
+      const end = maturityDate(startDate, months);
+      const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
+      const interest = Math.round(amount * rate * days / 365);
+      byId('custom-total').textContent = money(amount + interest);
+      byId('custom-interest').textContent = money(interest);
+      customResult = { amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
+      if (refreshPair) renderPair();
+    }
+    function updateAllComparisons(startDate = hanoiToday()) {
+      updateQuickComparison(startDate, false);
+      updateOptimalComparison(false);
+      updateCustomComparison(startDate, false);
       renderPair();
     }
 
@@ -2548,7 +2725,24 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const icon = (name, x, y, sz, col) => { g.save(); g.translate(x, y); g.scale(sz / 24, sz / 24); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = col; g.lineWidth = 1.9; g.stroke(new Path2D(icons[name])); g.restore(); };
       const heading = (title, mark, tag = '') => { icon(mark, 88, 32, 40, success); text(title, 148, 54, 35, 700, ink, tag ? 588 : 832); if (tag) { panel(756, 29, 234, 50, 25, muted, false); text(tag, 873, 55, 25, 700, dark, 206, 'center'); } };
       const masthead = title => block(88, () => { panel(48, 0, 88, 88, 26, dark); icon('bank', 66, 16, 52, light); text('PRIVATE BANKING', 164, 19, 22, 700, soft, 460); text(title, 164, 64, 41, 700, dark, 562); text('Chi nhánh Thăng Long', 1032, 45, 28, 700, dark, 304, 'right'); });
-      const hero = (label, val, rt, cap) => block(212, () => { panel(48, 0, 984, 212, 32, dark); icon('trend', 90, 41, 35, muted); text(label, 142, 60, 30, 600, base, 470); text(val, 88, 139, 61, 900, light, 558); panel(680, 32, 316, 148, 24, darkHover, false); text(cap, 838, 76, 25, 600, muted, 292, 'center'); text(rt, 838, 139, 47, 700, light, 290, 'center'); });
+      const hero = (label, val, rt, cap) => block(212, () => {
+        panel(48, 0, 984, 212, 32, dark);
+        icon('trend', 90, 41, 35, muted);
+        text(label, 142, 60, 30, 600, base, 470);
+        text(val, 88, 139, 61, 900, light, 558);
+        g.save();
+        box(680, 30, 318, 152, 24);
+        g.fillStyle = '#183135';
+        g.fill();
+        g.shadowColor = 'rgba(242, 196, 109, 0.55)';
+        g.shadowBlur = 16;
+        g.lineWidth = 4.5;
+        g.strokeStyle = '#F2C46D';
+        g.stroke();
+        g.restore();
+        text(cap, 839, 74, 25, 700, '#F9E4B7', 292, 'center');
+        text(rt, 839, 138, 49, 900, light, 292, 'center');
+      });
       const pair = (l, v, y, em = false) => { text(l, 90, y, 29, em ? 700 : 400, em ? ink : soft, 380); text(v, 990, y, em ? 38 : 31, 700, dark, em ? 510 : 505, 'right'); };
       const totals = (l, r, y) => { for (const [x, lbl, val] of [[88, 'Lãi ước tính', l], [556, 'Quà tặng ước tính', r]]) { panel(x, y, 436, 125, 22, base, 'inset'); text(lbl, x + 28, y + 38, 26, 600, soft, 378); text(money(val), x + 28, y + 85, 36, 700, dark, 380); } };
       const footer = note => { const lines = wrap(note, 956, 25, 400); block(36 * lines.length, () => lines.forEach((l, i) => text(l, 540, 18 + 36 * i, 25, 400, soft, 956, 'center')), 40); };
@@ -2663,7 +2857,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       input.style.removeProperty('font-size');
       if (input.scrollWidth > input.clientWidth) input.style.fontSize = '16px';
     }
-    const moneyInputs = [...document.querySelectorAll('.money-wrap input')];
+    const moneyInputs = [...document.querySelectorAll('#amount, #extra-amount, #compare-amount, #custom-amount')];
     moneyInputs.forEach(inp => inp.addEventListener('input', () => fitAmount(inp)));
     const moneyRO = new ResizeObserver(() => moneyInputs.forEach(fitAmount));
     moneyInputs.forEach(inp => moneyRO.observe(inp));
@@ -2686,6 +2880,14 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       compareRateInput.value = String(rate);
       updateQuickComparison();
     });
+    byId('sync-custom-btn').addEventListener('click', () => {
+      if (!currentCalculation) return;
+      customAmountInput.value = number(currentCalculation.amount);
+      fitAmount(customAmountInput);
+      customTermInput.value = String(currentCalculation.months);
+      customRateInput.value = (currentCalculation.annualRate * 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      updateCustomComparison();
+    });
     amountInput.addEventListener('input', () => { const d = amountInput.value.replace(/\D/g, '').slice(0, 15); amountInput.value = d ? number(Number(d)) : ''; calculate(false); });
     extraAmountInput.addEventListener('input', () => { const d = extraAmountInput.value.replace(/\D/g, '').slice(0, 15); extraAmountInput.value = d ? number(Number(d)) : ''; calculate(false); });
     termInput.addEventListener('change', () => calculate(true));
@@ -2694,6 +2896,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     compareAmountInput.addEventListener('input', () => { const d = compareAmountInput.value.replace(/\D/g, '').slice(0, 15); compareAmountInput.value = d ? number(Number(d)) : ''; updateQuickComparison(); });
     compareTermInput.addEventListener('change', () => updateQuickComparison());
     compareRateInput.addEventListener('change', () => updateQuickComparison());
+    customAmountInput.addEventListener('input', () => { const d = customAmountInput.value.replace(/\D/g, '').slice(0, 15); customAmountInput.value = d ? number(Number(d)) : ''; updateCustomComparison(); });
+    customTermInput.addEventListener('change', () => updateCustomComparison());
+    customRateInput.addEventListener('input', () => {
+      let v = customRateInput.value.replace(/[^0-9.,]/g, '');
+      let sepSeen = false;
+      v = v.replace(/[.,]/g, m => { if (sepSeen) return ''; sepSeen = true; return m; }).slice(0, 7);
+      if (customRateInput.value !== v) customRateInput.value = v;
+      updateCustomComparison();
+    });
 
     // Original Hanoi date auto-refresh
     document.addEventListener('visibilitychange', () => { if (!document.hidden) calculate(false); });
