@@ -170,7 +170,7 @@ body {
   font: 14.5px/1.55 var(--font-family);
   color: var(--ink);
   background: var(--canvas);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; color: inherit; font-variant-numeric: inherit; }
@@ -278,6 +278,8 @@ svg { flex: none; }
   transition: box-shadow .16s, color .22s, transform .32s cubic-bezier(.2, .7, .3, 1);
 }
 .nav-button svg { width: 26px; height: 26px; position: relative; z-index: 1; }
+.nav-label { display: none; }
+.mobile-quick-result { display: none; }
 .nav-button:hover { color: var(--ink); }
 .nav-button:active { transform: translateX(var(--icon-shift)) scale(.95); }
 .nav-button:focus-visible { outline: 2px solid var(--focus-accent); outline-offset: 3px; }
@@ -852,25 +854,240 @@ tfoot td { font-weight: 700; border-bottom: 0; }
   .page-content { left: 16px !important; right: 16px; }
 }
 @media (max-width: 650px) {
-  .dashboard-shell { padding: 10px 10px 84px 10px; }
-  .dock-position {
-    left: 50%;
-    top: auto;
-    bottom: 10px;
-    width: min(360px, calc(100% - 20px));
-    height: 64px;
-    transform: translateX(-50%);
+  .dashboard-shell { padding: 0; }
+  .glass-panel { border-radius: 0; box-shadow: none; background: var(--canvas); }
+  .panel-surface, .panel-outline { display: none; }
+  .page-title {
+    top: 10px;
+    left: 12px !important;
+    width: calc(100% - 142px) !important;
+    font-size: 15px;
+    gap: 8px;
   }
-  .dock { width: 100%; height: 64px; transform: none; }
-  .dock-outline { width: 100%; height: 64px; }
-  .dock-tabs { display: flex; align-items: center; justify-content: space-around; padding: 0 12px; }
-  .nav-stack { position: static; display: flex; gap: 14px; }
-  .nav-button { --icon-shift: 0px; width: 42px; height: 42px; }
-  .nav-button[aria-selected="true"] { --icon-shift: 0px; transform: translateY(-6px); }
-  .active-indicator { display: none; }
-  .theme-toggle { position: fixed; top: 18px; right: 66px; bottom: auto; left: auto; width: 38px; height: 38px; z-index: 10; }
-  .topbar-meta { display: none; }
-  .compare-fields, .pick-grid, .capture-actions, .summary-grid, .opt-summary-grid { grid-template-columns: 1fr; }
+  .brand-crest-sm { width: 30px; height: 30px; border-radius: 9px; }
+  .mobile-submenu-toggle { display: none !important; }
+  .topbar-meta {
+    display: flex;
+    top: 8px;
+    right: 56px;
+    gap: 6px;
+  }
+  .topbar-meta .meta-pill { display: none; }
+  .btn-excel { height: 36px; padding: 0 11px; font-size: 12px; gap: 5px; }
+  .btn-excel .excel-full { display: none; }
+  .theme-toggle {
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    width: 36px;
+    height: 36px;
+    z-index: 12;
+  }
+  .page-content {
+    top: 52px;
+    left: 0 !important;
+    right: 0;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 12px 24px;
+  }
+
+  /* Sleek Floating Soft UI Bottom Navigation Bar */
+  .dock-position {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: 62px;
+    transform: none;
+  }
+  .dock {
+    width: 100%;
+    height: 62px;
+    transform: none;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: var(--raised-background);
+    box-shadow: var(--frame-shadow);
+  }
+  .dock-outline, .active-indicator { display: none; }
+  .dock-tabs { display: flex; align-items: center; padding: 5px 6px; }
+  .nav-stack { position: static; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .nav-button {
+    --icon-shift: 0px;
+    width: 100%;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    transform: none;
+  }
+  .nav-button svg { width: 20px; height: 20px; }
+  .nav-label { display: block; font-size: 11px; font-weight: 700; line-height: 1.1; white-space: nowrap; position: relative; z-index: 1; }
+  .nav-button[aria-selected="true"] {
+    --icon-shift: 0px;
+    transform: none;
+    background: var(--action-face);
+    color: var(--action-ink);
+    box-shadow: var(--button-shadow);
+  }
+  .nav-button[aria-selected="true"]::before { display: none; }
+
+  /* Compact, crisp mobile cards & controls */
+  .view-pane, .results-stack, .workspace, .advisor-box, .strategy-grid { gap: 12px; }
+  .card { padding: 14px; border-radius: 16px; }
+  .card-head, .section-head { margin-bottom: 10px; gap: 8px; }
+  .card-title, .section-eyebrow { font-size: 15.5px; }
+  .field + .field, .toggle-card, .console-footer { margin-top: 14px; }
+  .campaign-banner { padding: 9px 12px; }
+  .campaign-strip { gap: 6px; font-size: 12.5px; }
+  .mobile-quick-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 10px 13px;
+    border-radius: var(--radius-md);
+    background: var(--action-face);
+    color: var(--action-ink);
+    border: 0;
+    box-shadow: var(--button-shadow);
+    cursor: pointer;
+    text-align: left;
+  }
+  .mobile-quick-result span { font-size: 12px; font-weight: 600; opacity: .9; }
+  .mobile-quick-result strong { font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; margin-left: auto; }
+  .mobile-quick-result svg { width: 16px; height: 16px; opacity: .9; flex: none; }
+
+  #amount { font-size: 20px; height: 46px; }
+  .money-wrap input, .native-select { height: 42px; font-size: 15px; }
+  .chip-row { gap: 6px; }
+  .segmented-terms { gap: 5px; }
+  .term-btn { padding: 5px 2px; }
+  .t-num { font-size: 15px; }
+  .t-unit { font-size: 10.5px; }
+  .rate-pills { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rate-pill, .chip { font-size: 13px; min-height: 36px; }
+
+  /* Hero & Advisor */
+  .hero-top { display: block; padding: 16px; }
+  .hero-figure { font-size: 30px; }
+  .yield-badge { margin-top: 12px; text-align: left; padding: 10px 14px; }
+  .yield-badge strong { font-size: 26px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; padding: 12px 4px; }
+  .kpi-item { padding-inline: 10px; }
+  .kpi-item:nth-child(odd) { border-left: 0; }
+  .kpi-item > strong { font-size: 13.5px; }
+
+  .advisor-item { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; font-size: 13px; }
+  .advisor-left { align-items: flex-start; gap: 10px; }
+  .advisor-icon { width: 34px; height: 34px; font-size: 16px; }
+  .advisor-cta { width: 100%; }
+
+  /* Mobile Book Cards for Ledger Table (100% readable, zero character wrapping!) */
+  .ledger-wrap { overflow: visible; margin-top: 12px; }
+  .ledger-table, .ledger-table tbody, .ledger-table tfoot { display: block; width: 100%; }
+  .ledger-table thead { display: none; }
+  .ledger-table tbody { display: grid; gap: 10px; }
+  .ledger-table tbody tr {
+    display: grid;
+    gap: 5px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--recessed-background);
+    box-shadow: var(--inset-shadow);
+  }
+  .ledger-table tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    font-size: 13px;
+  }
+  .ledger-table tbody td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+    flex: none;
+  }
+  .ledger-table tbody td:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 0 0 7px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .ledger-table tbody td:first-child::before { display: none; }
+  .ledger-table tbody td:nth-child(5) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    text-align: left;
+    padding-top: 4px;
+  }
+  .ledger-table tbody td:last-child {
+    padding-top: 7px;
+    margin-top: 3px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .ledger-table tfoot { margin-top: 10px; border-radius: var(--radius-md); background: var(--well); }
+  .ledger-table tfoot tr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; }
+  .ledger-table tfoot td { padding: 0; border: 0; font-size: 13.5px; }
+
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summary-tile { padding: 11px; }
+  .summary-tile strong { font-size: 14.5px; }
+
+  /* Strategy Yield Bars: 2-row full-width bar on mobile */
+  .yield-bar-row {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px 10px;
+    padding: 11px 12px;
+    align-items: center;
+  }
+  .yield-bar-term { font-weight: 700; font-size: 14px; }
+  .yield-track { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 9px; }
+  .yield-bar-val { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+  /* Compare 3 Methods: compact & readable */
+  .compare-stack { gap: 12px; }
+  .compare-block { padding: 12px; }
+  .compare-block-head { margin-bottom: 10px; }
+  .compare-block-title { font-size: 13.5px; }
+  .compare-fields { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .compare-fields > .field:first-child { grid-column: 1 / -1; }
+  .quick-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; }
+  .quick-summary strong { font-size: 14.5px; }
+  .opt-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; }
+  .opt-summary-grid strong { font-size: 14px; }
+  .pick-grid, .capture-actions { grid-template-columns: 1fr; gap: 10px; }
+  .pair-heading .native-select { width: 100% !important; min-width: 0 !important; }
+  .difference { padding: 12px 14px; }
+  .difference strong { font-size: 20px; }
+
+  /* Gift tables: crisp padding */
+  .gift-table { font-size: 12.5px; }
+  .gift-table th, .gift-table td { padding: 9px 7px; }
+  .gift-table th:first-child, .gift-table td:first-child { min-width: 130px; }
+  .disclaimer { font-size: 12px; padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -900,15 +1117,19 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           <div class="nav-stack">
             <button class="nav-button" id="nav-overview" type="button" role="tab" aria-label="Khoản gửi & Chi tiết từng sổ" title="Khoản gửi & Chi tiết từng sổ" aria-selected="true" data-view="overview">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h11m4 0h1M9 4v4m8 2v4m-2 2v4"/></svg>
+              <span class="nav-label">Tính lãi</span>
             </button>
             <button class="nav-button" id="nav-strategy" type="button" role="tab" aria-label="Tối ưu chia sổ" title="Tối ưu chia sổ" aria-selected="false" data-view="strategy">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>
+              <span class="nav-label">Chia sổ</span>
             </button>
             <button class="nav-button" id="nav-compare" type="button" role="tab" aria-label="So sánh nhanh" title="So sánh nhanh" aria-selected="false" data-view="compare">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
+              <span class="nav-label">So sánh</span>
             </button>
             <button class="nav-button" id="nav-gifts" type="button" role="tab" aria-label="Biểu quà tặng & Xuất phiếu ảnh" title="Biểu quà tặng & Xuất phiếu ảnh" aria-selected="false" data-view="gifts">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 9 4 3 7 3s5 6 5 6c8 0 8-6 5-6s-5 6-5 6"/></svg>
+              <span class="nav-label">Quà &amp; Ảnh</span>
             </button>
           </div>
         </div>
@@ -958,7 +1179,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         </div>
         <a class="btn-excel" href="https://docs.google.com/spreadsheets/d/1y-9hLN14ce8QZ-qlKSZ-udQ2MQ0gS-eRHJIKATLfMzs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          Bảng tính Excel
+          <span><span class="excel-full">Bảng tính </span>Excel</span>
         </a>
       </div>
 
@@ -1033,6 +1254,12 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                 </h2>
                 <span class="pill-tag">UTC+7</span>
               </div>
+
+              <button type="button" class="mobile-quick-result" id="mobile-quick-result">
+                <span>Lãi + quà ước tính</span>
+                <strong id="mobile-mini-total" aria-live="polite">—</strong>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
 
               <div class="field">
                 <div class="field-header">
@@ -2440,7 +2667,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         byId('strategy-panel').hidden = true; byId('strategy-empty').hidden = false;
         byId('advisor-box').hidden = true;
         byId('simulated-rate').textContent = formatRate(Number(rateInput.value));
-        ['hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total'].forEach(id => byId(id).textContent = '—');
+        ['hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total', 'mobile-mini-total'].forEach(id => byId(id).textContent = '—');
         renderGiftMatrix(0, months, existingAdditionalInput.checked);
         updateAllComparisons(start);
         return;
@@ -2469,6 +2696,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
       byId('hero-with-gift').textContent = number(totalWithGift);
       byId('mini-total').textContent = money(totalWithGift);
+      byId('mobile-mini-total').textContent = money(totalWithGift);
       byId('total').textContent = number(total);
       byId('hero-gift').textContent = money(gift);
       byId('effective-with-gift').textContent = effectiveWithGiftText;
@@ -2864,6 +3092,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
     // Control event listeners
     byId('jump-gift-btn').addEventListener('click', () => window.GlassNavigation.selectView('gifts', 'gift-matrix-panel', true));
+    byId('mobile-quick-result').addEventListener('click', () => byId('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     document.querySelectorAll('#amount-presets .chip').forEach(b => b.addEventListener('click', () => { amountInput.value = number(Number(b.dataset.amount)); fitAmount(amountInput); calculate(true); }));
     document.querySelectorAll('#extra-presets .chip').forEach(b => b.addEventListener('click', () => { extraAmountInput.value = number(Number(b.dataset.extra)); fitAmount(extraAmountInput); calculate(true); }));
     document.querySelectorAll('#term-buttons .term-btn').forEach(b => b.addEventListener('click', () => { termInput.value = b.dataset.term; calculate(true); }));
