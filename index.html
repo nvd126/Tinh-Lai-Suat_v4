@@ -643,10 +643,10 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .view-pane[hidden] { display: none !important; }
 .workspace { display: grid; grid-template-columns: clamp(312px, 29vw, 392px) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .results-stack, .advisor-box, .strategy-grid, .summary-grid, .capture-actions, .compare-fields, .strategy-term-options { display: grid; gap: var(--gap); align-items: start; }
-.card-head, .section-head, .field-header, .rate-top, .toggle-card, .console-footer, .comp-header, .yield-chart-title, .strategy-term-head, .advisor-item, .strategy-term-foot, .quick-summary, .pair-heading, .pick-top, .difference {
+.card-head, .section-head, .field-header, .rate-top, .toggle-card, .console-footer, .yield-chart-title, .strategy-term-head, .advisor-item, .strategy-term-foot, .quick-summary, .pair-heading, .pick-top, .difference {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
-.card-title, .section-eyebrow, .stepper, .hero-label, .hero-sub, .hero-figure, .comp-legend, .legend-item, .advisor-left, .share-bar, .campaign-strip {
+.card-title, .section-eyebrow, .stepper, .hero-label, .hero-sub, .hero-figure, .advisor-left, .share-bar, .campaign-strip {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .card-head, .section-head { margin-bottom: 14px; }
@@ -655,7 +655,7 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .control-console .card-head { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .field + .field, .toggle-card, .console-footer { margin-top: 18px; }
 .field-label { display: block; font-size: 14px; font-weight: 700; }
-.field-meta, .hint, .money-words, .toggle-text span, .console-footer, .ledger-source, .strategy-term-note, .module-lead, .pair-help, .pair-context { font-size: 12.5px; color: var(--muted); }
+.field-meta, .hint, .money-words, .toggle-text span, .console-footer, .strategy-term-note, .module-lead, .pair-help, .pair-context { font-size: 12.5px; color: var(--muted); }
 .field-header { margin-bottom: 6px; }
 .money-wrap { position: relative; }
 .money-wrap input, .native-select {
@@ -744,30 +744,42 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 @media (max-width: 720px) { .advisor-item { flex-wrap: wrap; } }
 
 /* Composition Bar & Tables */
-.comp-bar, .yield-track { display: flex; height: 10px; border-radius: 999px; background: var(--recessed-background); box-shadow: var(--inset-shadow); overflow: hidden; }
-.comp-bar { margin: 10px 0; }
-.comp-seg-interest, .yield-fill { background: var(--interest); transition: width .35s var(--fx-ease); }
-.comp-seg-base-gift { background: var(--gift); transition: width .35s var(--fx-ease); }
-.comp-seg-add-gift { background: var(--info); transition: width .35s var(--fx-ease); }
-.legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.ledger-wrap, .gift-table-wrap { overflow: auto; border-radius: var(--radius-md); margin-top: 14px; scrollbar-width: thin; }
+.yield-track { display: flex; height: 10px; border-radius: 999px; background: var(--recessed-background); box-shadow: var(--inset-shadow); overflow: hidden; }
+.yield-fill { background: var(--interest); transition: width .35s var(--fx-ease); }
+.gift-table-wrap { overflow: auto; border-radius: var(--radius-md); margin-top: 14px; scrollbar-width: thin; }
 table { width: 100%; border-spacing: 0; font-size: 13.5px; text-align: left; }
 th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); }
 th, tfoot, .tier-active { background: var(--well); }
 th { font-size: 12px; font-weight: 700; color: var(--muted); }
 tfoot td { font-weight: 700; border-bottom: 0; }
 .money, .rate, .gift-table :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; }
-.ledger-book, .interest, .tier-active { font-weight: 700; }
-.ledger-source { display: block; font-size: 11.5px; }
-.ledger-formula { font: 400 12.5px/1.5 var(--font-family); color: var(--muted); font-variant-numeric: tabular-nums; }
-.formula-box, .gate-note, .strategy-note, .strategy-two-summary, .disclaimer, .gift-intro, .gift-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
-.gate-note { border-left: 3px solid var(--interest); padding-left: 10px; }
+.interest, .tier-active { font-weight: 700; }
+.strategy-note, .strategy-two-summary, .disclaimer, .gift-intro, .gift-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
 .summary-grid, .strategy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .summary-grid { gap: 12px; }
 .summary-tile { padding: 14px; border-radius: var(--radius-md); background: var(--recessed-background); box-shadow: var(--inset-shadow); }
 .summary-tile strong { display: block; font-size: 17px; margin-top: 3px; color: var(--ink); }
 
 /* Yield Bars & Strategy Cards */
+#split-area { container-type: inline-size; scroll-margin-top: 8px; }
+#strategy-panel .strategy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#strategy-two-card { grid-column: 1 / -1; }
+#strategy-one-sub { font-size: 14px; font-weight: 700; color: var(--accent); }
+#strategy-one-card .total strong { color: var(--accent); }
+#strategy-panel .yield-bar-row { grid-template-columns: auto minmax(0,1fr) auto; gap: 9px; padding: 8px 10px; }
+#strategy-panel .yield-bar-val { min-width: 76px; }
+.strategy-metric strong, .strategy-term-metric strong { text-align: right; flex-shrink: 0; max-width: 100%; overflow-wrap: anywhere; }
+@container (max-width: 710px) {
+  #strategy-panel .strategy-grid { grid-template-columns: minmax(0,1fr); }
+}
+@container (max-width: 430px) {
+  #strategy-panel .yield-bar-row { grid-template-columns: auto 1fr; }
+  #strategy-panel .strategy-card, #strategy-panel .strategy-term-option { padding: 12px; }
+  .strategy-metric, .strategy-term-metric { flex-wrap: wrap; gap: 4px; }
+  .strategy-metric strong, .strategy-term-metric strong { margin-left: auto; }
+}
+.summary-tile strong, .kpi-item > strong { overflow-wrap: anywhere; }
+
 .yield-bars { display: grid; gap: 8px; }
 .yield-bar-row { display: grid; grid-template-columns: 74px 1fr 142px; gap: 14px; justify-content: stretch; padding: 10px 14px; width: 100%; }
 .yield-bar-row.is-selected { box-shadow: var(--inset-shadow); border-color: var(--accent); }
@@ -992,65 +1004,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
   .advisor-icon { width: 34px; height: 34px; font-size: 16px; }
   .advisor-cta { width: 100%; }
 
-  /* Mobile Book Cards for Ledger Table (100% readable, zero character wrapping!) */
-  .ledger-wrap { overflow: visible; margin-top: 12px; }
-  .ledger-table, .ledger-table tbody, .ledger-table tfoot { display: block; width: 100%; }
-  .ledger-table thead { display: none; }
-  .ledger-table tbody { display: grid; gap: 10px; }
-  .ledger-table tbody tr {
-    display: grid;
-    gap: 5px;
-    padding: 12px;
-    border-radius: var(--radius-md);
-    background: var(--recessed-background);
-    box-shadow: var(--inset-shadow);
-  }
-  .ledger-table tbody td {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 2px 0;
-    border: 0;
-    text-align: right;
-    white-space: normal;
-    font-size: 13px;
-  }
-  .ledger-table tbody td::before {
-    content: attr(data-label);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    text-align: left;
-    flex: none;
-  }
-  .ledger-table tbody td:first-child {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-    padding: 0 0 7px;
-    margin-bottom: 3px;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-  }
-  .ledger-table tbody td:first-child::before { display: none; }
-  .ledger-table tbody td:nth-child(5) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    text-align: left;
-    padding-top: 4px;
-  }
-  .ledger-table tbody td:last-child {
-    padding-top: 7px;
-    margin-top: 3px;
-    border-top: 1px solid var(--line);
-    font-size: 14.5px;
-  }
-  .ledger-table tfoot { margin-top: 10px; border-radius: var(--radius-md); background: var(--well); }
-  .ledger-table tfoot tr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; }
-  .ledger-table tfoot td { padding: 0; border: 0; font-size: 13.5px; }
-
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .summary-tile { padding: 11px; }
   .summary-tile strong { font-size: 14.5px; }
@@ -1086,7 +1039,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
   /* Gift tables: crisp padding */
   .gift-table { font-size: 12.5px; }
   .gift-table th, .gift-table td { padding: 9px 7px; }
-  .gift-table th:first-child, .gift-table td:first-child { min-width: 130px; }
+  .gift-table th:first-child, .gift-table td:first-child { min-width: 82px; }
+  .gift-table th, .gift-table td { padding-inline: 4px; font-size: 12px; }
   .disclaimer { font-size: 12px; padding: 10px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1115,7 +1069,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         <span class="active-indicator" aria-hidden="true"></span>
         <div class="dock-tabs" role="tablist" aria-label="Phân hệ bảng tính" aria-orientation="vertical">
           <div class="nav-stack">
-            <button class="nav-button" id="nav-overview" type="button" role="tab" aria-label="Khoản gửi & Chi tiết từng sổ" title="Khoản gửi & Chi tiết từng sổ" aria-selected="true" data-view="overview">
+            <button class="nav-button" id="nav-overview" type="button" role="tab" aria-label="Thiết lập khoản gửi" title="Thiết lập khoản gửi" aria-selected="true" data-view="overview">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h11m4 0h1M9 4v4m8 2v4m-2 2v4"/></svg>
               <span class="nav-label">Tính lãi</span>
             </button>
@@ -1226,19 +1180,19 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
       <!-- SCROLLABLE WORKSPACE CONTENT (100% Original Content) -->
       <section class="page-content" id="page-content" aria-label="Nội dung bảng tính">
-        <!-- VIEW 1: KHOẢN GỬI & CHI TIẾT TỪNG SỔ -->
+        <!-- VIEW 1: KHOẢN GỬI VÀ TỐI ƯU CHIA SỔ -->
         <div class="view-pane" id="pane-overview" data-pane="overview">
           <aside aria-label="Thông tin chương trình tham khảo">
             <details class="campaign-banner">
               <summary aria-label="Quà tặng theo từng sổ. Xem điều kiện quà tặng">
                 <span class="campaign-strip">
                   <span class="campaign-badge">Quà tặng theo từng sổ</span>
-                  <span>Từ 500 triệu đồng · Kỳ hạn từ 6 tháng</span>
+                  <span>Trên 100 triệu đồng · Kỳ hạn từ 6 tháng · Áp dụng từ 22/12/2026</span>
                 </span>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
               </summary>
               <div class="campaign-banner-body">
-                <span><strong>Nhóm “Sản phẩm khác”</strong> có mức quà chính theo số tiền trên từng sổ và kỳ hạn. Chương trình 2 cộng quà cho khách hàng có số dư tăng so với ngày 30/11/2026, áp dụng từ 6 đến dưới 12 tháng. Vui lòng xác nhận điều kiện và thời gian áp dụng tại quầy.</span>
+                <span><strong>Nhóm “Sản phẩm khác”</strong> có mức quà chính theo số tiền trên từng sổ và kỳ hạn. Chương trình 2 cộng quà từ 500 triệu đồng mỗi sổ cho khách hàng có số dư tăng so với ngày 30/11/2026, áp dụng từ 6 đến dưới 12 tháng. Vui lòng xác nhận điều kiện và thời gian áp dụng tại quầy.</span>
                 <button type="button" class="btn-link-subtle btn-sm" id="jump-gift-btn">Xem biểu quà ↓</button>
               </div>
             </details>
@@ -1273,6 +1227,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                 <p id="amount-words" class="money-words" aria-live="polite"></p>
                 <p id="amount-error" class="error" aria-live="polite"></p>
                 <div class="chip-row" id="amount-presets" role="group" aria-label="Chọn nhanh số tiền gửi">
+                  <button type="button" class="chip" data-amount="100000000">100 tr</button>
+                  <button type="button" class="chip" data-amount="200000000">200 tr</button>
+                  <button type="button" class="chip" data-amount="300000000">300 tr</button>
                   <button type="button" class="chip" data-amount="500000000">500 tr</button>
                   <button type="button" class="chip" data-amount="1000000000">1 tỷ</button>
                   <button type="button" class="chip" data-amount="2000000000">2 tỷ</button>
@@ -1375,7 +1332,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               </div>
             </section>
 
-            <!-- RIGHT EXECUTIVE STATEMENT & LEDGER -->
+            <!-- Kết quả và phân bổ sổ -->
             <div class="results-stack">
               <section id="estimate" class="hero-card glass-card" aria-labelledby="result-title">
                 <div class="hero-top">
@@ -1419,12 +1376,54 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
               <section id="advisor-box" class="advisor-box" aria-label="Gợi ý tối ưu cho chuyên viên tư vấn" hidden></section>
 
-              <section id="ledger-section" class="card glass-card statement-card" aria-label="Chi tiết phép tính và kết quả">
+              <div id="split-area">
+                <section id="strategy-panel" class="card glass-card module-card" aria-labelledby="strategy-title">
+                  <div class="card-head">
+                    <h2 id="strategy-title" class="card-title">
+                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>
+                      Tối ưu chia sổ
+                    </h2>
+                    <span class="pill-tag">Tính quà theo từng sổ</span>
+                  </div>
+                  <p id="strategy-lead" class="module-lead"></p>
+
+                  <div class="strategy-grid">
+                    <article id="strategy-one-card" class="strategy-card">
+                      <h3 id="strategy-one-title" style="margin:0 0 4px">Phân bổ theo kỳ hạn đã chọn</h3>
+                      <p id="strategy-one-sub" class="module-lead" style="margin:0 0 10px"></p>
+                      <div class="strategy-metric"><span>Lãi ước tính</span><strong id="strategy-one-interest">—</strong></div>
+                      <div class="strategy-metric"><span>Quà ước tính</span><strong id="strategy-one-gift">—</strong></div>
+                      <div class="strategy-metric total"><span>Tổng lãi + quà</span><strong id="strategy-one-benefit">—</strong></div>
+                      <div class="strategy-metric total"><span>Lãi + quà quy đổi theo năm</span><strong id="strategy-one-percent">—</strong></div>
+                      <div class="strategy-metric total"><span>Tổng nhận cuối kỳ</span><strong id="strategy-one-final">—</strong></div>
+                    </article>
+                    <div class="yield-chart" role="group" aria-label="Biểu đồ so sánh lãi suất quy đổi tất cả kỳ hạn">
+                      <div class="yield-chart-title" style="margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--muted)">
+                        <span>Lãi + quà quy đổi theo năm · Bấm để chọn kỳ hạn</span>
+  
+                      </div>
+                      <div id="yield-bars" class="yield-bars"></div>
+                    </div>
+                  <article id="strategy-two-card" class="strategy-card">
+                      <h3 style="margin:0 0 4px">Tham khảo kỳ hạn dài hơn</h3>
+                      <p id="strategy-two-sub" class="module-lead" style="margin:0 0 10px"></p>
+                      <div id="strategy-term-options" class="strategy-term-options"></div>
+                      <p id="strategy-two-note" class="strategy-two-summary"></p>
+                    </article>
+                  </div>
+                  <p id="strategy-note" class="strategy-note"></p>
+                </section>
+                <div id="strategy-empty" class="card glass-card" hidden style="text-align:center;color:var(--muted);padding:28px">
+                  Nhập số tiền gửi hợp lệ ở mục <strong>Khoản gửi</strong> để xem phương án tối ưu chia sổ.
+                </div>
+              </div>
+
+              <section id="summary-section" class="card glass-card statement-card" aria-label="Tổng hợp khoản gửi ban đầu">
                 <div id="result-body">
                   <div class="section-head">
                     <h2 class="section-eyebrow">
                       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></svg>
-                      Chi tiết từng sổ và công thức
+                      Tổng hợp khoản gửi ban đầu
                     </h2>
                     <button type="button" class="copy-text-btn btn-sm" id="copy-zalo-btn">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1432,60 +1431,12 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     </button>
                   </div>
 
-                  <div class="comp-wrap" role="group" aria-label="Cơ cấu tổng lợi ích">
-                    <div class="comp-header">
-                      <span style="font-size:13px;color:var(--muted)">Cơ cấu tổng lợi ích (Lãi các sổ + Quà ưu đãi)</span>
-                      <strong id="comp-total-label">—</strong>
-                    </div>
-                    <div class="comp-bar" aria-hidden="true">
-                      <div class="comp-seg-interest" id="seg-interest" style="width:100%"></div>
-                      <div class="comp-seg-base-gift" id="seg-base-gift" style="width:0%"></div>
-                      <div class="comp-seg-add-gift" id="seg-add-gift" style="width:0%"></div>
-                    </div>
-                    <div class="comp-legend" style="font-size:12.5px;color:var(--muted)">
-                      <span class="legend-item"><span class="legend-dot" style="background:var(--interest)"></span>Lãi các sổ: <strong id="legend-interest" style="color:var(--ink)">—</strong></span>
-                      <span class="legend-item"><span class="legend-dot" style="background:var(--gift)"></span>Quà chính: <strong id="legend-base-gift" style="color:var(--ink)">—</strong></span>
-                      <span class="legend-item"><span class="legend-dot" style="background:var(--info)"></span>Quà Chương trình 2: <strong id="legend-add-gift" style="color:var(--ink)">—</strong></span>
-                    </div>
-                  </div>
-
-                  <div class="ledger-wrap" role="region" aria-label="Bảng chi tiết cách tính lãi từng sổ" tabindex="0">
-                    <table class="ledger-table">
-                      <thead>
-                        <tr>
-                          <th>Sổ / Nguồn vốn</th>
-                          <th class="money">Vốn tính lãi</th>
-                          <th class="money">Số ngày</th>
-                          <th class="rate">Lãi suất</th>
-                          <th>Công thức tính</th>
-                          <th class="money">Tiền lãi ước tính</th>
-                        </tr>
-                      </thead>
-                      <tbody id="ledger-body" aria-live="polite"></tbody>
-                      <tfoot>
-                        <tr>
-                          <td colspan="5">Tổng lãi ước tính các sổ</td>
-                          <td id="ledger-total" class="money interest">—</td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>
-
-                  <p class="formula-box"><strong>Công thức chuẩn:</strong> Tiền lãi = vốn tính lãi × lãi suất áp dụng × số ngày gửi / 365; mỗi sổ làm tròn đến đồng. Khi đủ điều kiện mở Sổ 2 (lãi Sổ 1 ≥ 3.000.000 đ), vốn Sổ 2 gồm lãi Sổ 1 + số tiền chi thêm + tiền thưởng. Từ Sổ 3 trở đi, vốn là lãi của sổ liền trước.</p>
-                  <p id="gate-note" class="gate-note"></p>
-
-                  <div class="section-head" style="margin-top:20px;margin-bottom:10px">
-                    <h2 class="section-eyebrow">Tổng hợp chỉ số quy đổi</h2>
-                  </div>
                   <div class="summary-grid">
                     <div class="summary-tile"><span>Lãi suất quy đổi ước tính (chưa gồm quà)</span><strong id="effective">—</strong></div>
                     <div class="summary-tile gold"><span>Tổng quà chính và quà cộng thêm</span><strong id="cash-gift">—</strong></div>
                     <div class="summary-tile"><span>Trong đó, quà Chương trình 2</span><strong id="cash-gift-additional">—</strong></div>
                     <div class="summary-tile emerald"><span>Tổng lãi + quà ước tính</span><strong id="with-gift">—</strong></div>
                   </div>
-                </div>
-                <div id="result-empty" hidden style="padding:28px 0;text-align:center;color:var(--muted);font-size:13.5px">
-                  Nhập số tiền gửi hợp lệ ở phần thiết lập khoản gửi để hệ thống tính toán tự động.
                 </div>
               </section>
             </div>
@@ -1494,50 +1445,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           <footer class="disclaimer">
             <strong>Nguyên tắc &amp; Lưu ý miễn trừ trách nhiệm:</strong> Sổ tiếp theo chỉ được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất mô phỏng chọn từ 8,0% đến 8,8%/năm. Quà chính tính theo từng sổ thuộc nhóm “Sản phẩm khác”. Chương trình 2 chỉ cộng quà cho kỳ hạn từ 6 đến dưới 12 tháng khi bật xác nhận số dư tăng so với ngày 30/11/2026. Đây là công cụ mô phỏng tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.
           </footer>
-        </div>
-
-        <!-- VIEW 2: TỐI ƯU CHIA SỔ -->
-        <div class="view-pane" id="pane-strategy" data-pane="strategy" hidden>
-          <section id="strategy-panel" class="card glass-card module-card" aria-labelledby="strategy-title">
-            <div class="card-head">
-              <h2 id="strategy-title" class="card-title">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>
-                Phương án tối ưu &amp; phân bổ sổ theo số tiền đang nhập
-              </h2>
-              <span class="pill-tag">Tự động tối ưu quà + tái gửi</span>
-            </div>
-            <p id="strategy-lead" class="module-lead"></p>
-
-            <div class="yield-chart" role="group" aria-label="Biểu đồ so sánh lãi suất quy đổi tất cả kỳ hạn" style="margin:14px 0 18px">
-              <div class="yield-chart-title" style="margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--muted)">
-                <span>So sánh Lãi + Quà quy đổi theo năm giữa các kỳ hạn (nhấn để chọn kỳ hạn)</span>
-                <span style="font-weight:600">Tối ưu chia sổ cho từng kỳ hạn</span>
-              </div>
-              <div id="yield-bars" class="yield-bars"></div>
-            </div>
-
-            <div class="strategy-grid">
-              <article id="strategy-one-card" class="strategy-card">
-                <h3 id="strategy-one-title" style="margin:0 0 4px">1. Phân bổ theo kỳ hạn khách chọn</h3>
-                <p id="strategy-one-sub" class="module-lead" style="margin:0 0 10px"></p>
-                <div class="strategy-metric"><span>Lãi ước tính</span><strong id="strategy-one-interest">—</strong></div>
-                <div class="strategy-metric"><span>Quà ước tính</span><strong id="strategy-one-gift">—</strong></div>
-                <div class="strategy-metric total"><span>Tổng lãi + quà</span><strong id="strategy-one-benefit">—</strong></div>
-                <div class="strategy-metric total"><span>Lãi + quà quy đổi theo năm</span><strong id="strategy-one-percent">—</strong></div>
-                <div class="strategy-metric total"><span>Tổng nhận cuối kỳ</span><strong id="strategy-one-final">—</strong></div>
-              </article>
-              <article id="strategy-two-card" class="strategy-card">
-                <h3 style="margin:0 0 4px">2. Tham khảo các kỳ hạn dài hơn</h3>
-                <p id="strategy-two-sub" class="module-lead" style="margin:0 0 10px"></p>
-                <div id="strategy-term-options" class="strategy-term-options"></div>
-                <p id="strategy-two-note" class="strategy-two-summary"></p>
-              </article>
-            </div>
-            <p id="strategy-note" class="strategy-note"></p>
-          </section>
-          <div id="strategy-empty" class="card glass-card" hidden style="text-align:center;color:var(--muted);padding:28px">
-            Nhập số tiền gửi hợp lệ ở mục <strong>Khoản gửi</strong> để xem phương án tối ưu chia sổ.
-          </div>
         </div>
 
         <!-- VIEW 3: SO SÁNH NHANH -->
@@ -1722,7 +1629,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               </h2>
               <span class="pill-tag">Sản phẩm khác</span>
             </div>
-            <p class="gift-intro">Quà tính theo số tiền trên từng sổ. Sổ dưới 500 triệu đồng không có quà theo biểu này.</p>
+            <p class="gift-intro">Áp dụng từ <strong>22/12/2026</strong>. Đơn vị quà tặng là đồng. TG là số tiền gửi trên từng sổ. Quà chính chỉ tính khi TG nằm giữa hai mốc, không bao gồm hai đầu mốc.</p>
             <div class="gift-period">
               <h3 id="short-title">Từ 6 đến dưới 12 tháng</h3>
               <div class="gift-table-wrap" role="region" aria-labelledby="short-title" tabindex="0">
@@ -1731,7 +1638,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <tbody id="gift-matrix-body"></tbody>
                 </table>
               </div>
-              <p class="gift-note"><strong>Chương trình 2</strong> dành cho khách hàng có số dư tăng so với ngày 30/11/2026. Bật <strong>Khách cũ gửi thêm</strong> trong phần thiết lập khoản gửi nếu đủ điều kiện.</p>
+              <p class="gift-note"><strong>Chương trình 2</strong> áp dụng từ 500 triệu đồng mỗi sổ cho khách hàng có số dư tăng so với ngày 30/11/2026. Bật <strong>Khách cũ gửi thêm</strong> trong phần thiết lập khoản gửi nếu đủ điều kiện.</p>
             </div>
             <div class="gift-period">
               <h3 id="long-title">Từ 12 tháng trở lên</h3>
@@ -1945,10 +1852,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         { opacity: 0, transform: 'translateY(10px) scale(.99)' },
         { opacity: 1, transform: 'translateY(0) scale(1)' }
       ], { duration: 300, delay: Math.min(i, 5) * 35 }));
-      [...host.querySelectorAll('.ledger-table tbody > tr')].slice(0, 10).forEach((row, i) => play(row, [
-        { opacity: 0, transform: 'translateX(6px)' },
-        { opacity: 1, transform: 'translateX(0)' }
-      ], { duration: 210, delay: 60 + i * 20 }));
       [...host.querySelectorAll('.yield-fill')].forEach((bar, i) => {
         bar.style.transformOrigin = 'left center';
         play(bar, [{ transform: 'scaleX(0)', opacity: .4 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 420, delay: 80 + i * 40 });
@@ -2004,11 +1907,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const smoothstep = (min, max, v) => { const t = clamp((v - min) / (max - min), 0, 1); return t * t * (3 - 2 * t); };
 
-    // Exact 6 navigation links from original index.html
+    // Section shortcuts
     const navSections = [
       { id: 'setup', view: 'overview', label: 'Khoản gửi', icon: '<path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h11m4 0h1M9 4v4m8 2v4m-2 2v4"/>' },
-      { id: 'ledger-section', view: 'overview', label: 'Chi tiết từng sổ', icon: '<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/>' },
-      { id: 'strategy-panel', view: 'strategy', label: 'Tối ưu chia sổ', icon: '<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>' },
+      { id: 'split-area', view: 'strategy', label: 'Tối ưu chia sổ', icon: '<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>' },
       { id: 'compare-panel', view: 'compare', label: 'So sánh nhanh', icon: '<path d="M3 7h17l-4-4m5 14H4l4 4"/>' },
       { id: 'gift-matrix-panel', view: 'gifts', label: 'Biểu quà tặng', icon: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 9 4 3 7 3s5 6 5 6c8 0 8-6 5-6s-5 6-5 6"/>' },
       { id: 'capture-panel', view: 'gifts', label: 'Xuất phiếu ảnh', icon: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>' },
@@ -2189,9 +2091,11 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       requestAnimationFrame(() => setActiveSubmenu('setup', false));
     }
 
+    const paneFor = view => view === 'strategy' ? 'overview' : view;
     function selectView(view, sectionId = null, animate = true) {
       const tab = tabs.find(t => t.dataset.view === view) || tabs[0];
-      const changedView = workspace.dataset.view !== tab.dataset.view;
+      const pane = paneFor(tab.dataset.view);
+      const changedView = paneFor(workspace.dataset.view) !== pane;
       selectedTab = tab;
       tabs.forEach(t => {
         const active = t === tab;
@@ -2199,15 +2103,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         t.tabIndex = active ? 0 : -1;
       });
       workspace.dataset.view = tab.dataset.view;
-      document.querySelectorAll('.view-pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.view; });
+      document.querySelectorAll('.view-pane').forEach(p => { p.hidden = p.dataset.pane !== pane; });
       const defaultSec = navSections.find(s => s.view === tab.dataset.view)?.id || 'setup';
       const targetSec = sectionId || defaultSec;
       setActiveSubmenu(targetSec, animate);
       target = centerOf(tab);
       if (!reducedMotion.matches) startMotion(); else { position = target; pullY = circleY(); paint(); }
-      const activePane = document.querySelector(`.view-pane[data-pane="${tab.dataset.view}"]`);
-      if (sectionId && sectionId !== defaultSec) {
-        requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }));
+      const activePane = document.querySelector(`.view-pane[data-pane="${pane}"]`);
+      if (view === 'strategy' || (sectionId && sectionId !== defaultSec)) {
+        requestAnimationFrame(() => document.getElementById(targetSec)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }));
       } else {
         pc.scrollTop = 0;
       }
@@ -2249,17 +2153,31 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const size = Math.min(24, Math.max(12, pc.clientHeight * .04));
       pc.style.setProperty('--content-fade-top', `${max > 1 && pc.scrollTop > 1 ? Math.min(size, pc.scrollTop) : 0}px`);
       pc.style.setProperty('--content-fade-bottom', `${max > 1 && max - pc.scrollTop > 1 ? Math.min(size, max - pc.scrollTop) : 0}px`);
-      // Track scroll position for overview (setup vs ledger) and gifts (gift-matrix vs capture)
+      // Track scroll position for overview (setup vs split) and gifts (gift-matrix vs capture)
       const curView = workspace.dataset.view;
-      const viewItems = navSections.filter(s => s.view === curView);
+      const viewItems = navSections.filter(s => paneFor(s.view) === paneFor(curView));
       if (viewItems.length > 1) {
         const pcTop = pc.getBoundingClientRect().top;
         let current = viewItems[0].id;
         for (const item of viewItems) {
           const el = document.getElementById(item.id);
-          if (el && el.getBoundingClientRect().top - pcTop <= 140) current = item.id;
+          if (el && (el.getBoundingClientRect().top - pcTop <= 100 || (max > 1 && pc.scrollTop >= max - 1))) current = item.id;
         }
-        if (current !== activeSectionId) setActiveSubmenu(current, true);
+        if (current !== activeSectionId) {
+          setActiveSubmenu(current, true);
+          const nextView = viewItems.find(item => item.id === current).view;
+          if (nextView !== curView) {
+            workspace.dataset.view = nextView;
+            selectedTab = tabs.find(t => t.dataset.view === nextView);
+            tabs.forEach(t => {
+              t.setAttribute('aria-selected', String(t === selectedTab));
+              t.tabIndex = t === selectedTab ? 0 : -1;
+            });
+            target = centerOf(selectedTab);
+            if (!reducedMotion.matches) startMotion();
+            else { position = target; pullY = circleY(); paint(); }
+          }
+        }
       }
     }
     pc.addEventListener('scroll', () => { if (!featherFrame) featherFrame = requestAnimationFrame(updateFeather); }, { passive: true });
@@ -2297,23 +2215,26 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const rateOptions = [0.08, 0.081, 0.082, 0.083, 0.084, 0.085, 0.086, 0.087, 0.088];
     const strategyTerms = [6, 7, 11, 12, 13];
     const strategyUnit = 100000000;
-    const strategyMaxUnits = 300;
+    const strategyMaxUnits = 1100;
     const minimumInterest = 3000000;
 
-    // Per savings book, in VND. Thresholds are inclusive and ascending.
+    // Biểu quà chính theo từng sổ, đơn vị đồng, áp dụng từ 22/12/2026.
     const GIFT_TIERS_6_TO_11 = [
-      [500_000_000, 1_500_000],
-      [1_000_000_000, 3_000_000],
-      [3_000_000_000, 12_000_000],
-      [6_000_000_000, 24_000_000],
-      [10_000_000_000, 40_000_000],
+      [100_000_000, 500_000],
+      [300_000_000, 1_500_000],
+      [1_000_000_000, 5_000_000],
+      [3_000_000_000, 16_000_000],
+      [6_000_000_000, 33_000_000],
+      [10_000_000_000, 55_000_000],
+      [100_000_000_000, 550_000_000],
     ];
     const GIFT_TIERS_12_PLUS = [
-      [500_000_000, 1_000_000],
-      [1_000_000_000, 2_000_000],
-      [3_000_000_000, 6_000_000],
-      [10_000_000_000, 20_000_000],
-      [100_000_000_000, 200_000_000],
+      [100_000_000, 500_000],
+      [300_000_000, 1_500_000],
+      [1_000_000_000, 5_000_000],
+      [3_000_000_000, 15_000_000],
+      [10_000_000_000, 50_000_000],
+      [100_000_000_000, 500_000_000],
     ];
     const GIFT_TIERS_ADDITIONAL = [
       [500_000_000, 100_000],
@@ -2329,9 +2250,13 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     let existingAdditional = existingAdditionalInput.checked;
 
     const rewardAt = (amount, tiers) => tiers.reduce((reward, [minimum, value]) => amount >= minimum ? value : reward, 0);
+    const mainTierIndex = (amount, tiers) => tiers.findIndex(([min], i) =>
+      amount > min && amount < (tiers[i + 1]?.[0] ?? Infinity));
+    const firstEligible = min => min + 1;
+    const onBoundary = (amount, months) => mainTiers(months).some(([min]) => min === amount);
     function giftBreakdown(amount, months, isExistingAdditional) {
       return {
-        base: rewardAt(amount, mainTiers(months)),
+        base: mainTiers(months)[mainTierIndex(amount, mainTiers(months))]?.[1] ?? 0,
         additional: isExistingAdditional && bonusTerm(months) ? rewardAt(amount, GIFT_TIERS_ADDITIONAL) : 0,
       };
     }
@@ -2346,6 +2271,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (value >= 1000) return `${(value / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} nghìn`;
       return money(value);
     }
+    function exactAmount(value) {
+      return value % 1_000_000 === 0 && (value < 1_000_000_000 || value % 10_000_000 === 0)
+        ? compactMoney(value) : money(value);
+    }
     function describeMoneyVi(value) {
       if (!Number.isSafeInteger(value) || value <= 0) return '';
       const ty = Math.floor(value / 1000000000);
@@ -2356,7 +2285,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (ty) parts.push(`${number(ty)} tỷ`);
       if (trieu) parts.push(`${number(trieu)} triệu`);
       if (nghin) parts.push(`${number(nghin)} nghìn`);
-      if (dong && !ty) parts.push(`${number(dong)}`);
+      if (dong) parts.push(`${number(dong)}`);
       return parts.length ? `≈ ${parts.join(' ')} đồng` : '';
     }
 
@@ -2418,20 +2347,18 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     }
 
     function evaluateStrategyParts(parts, startDate) {
-      const details = parts.filter(p => p.amount > 0).map(p => calculateDeposit(p.amount, p.months, startDate));
-      return {
-        parts: details,
-        amount: details.reduce((s, p) => s + p.amount, 0),
-        interest: details.reduce((s, p) => s + p.interest, 0),
-        gift: details.reduce((s, p) => s + p.gift, 0),
-        benefit: details.reduce((s, p) => s + p.benefit, 0),
-      };
+      const details = parts.filter(p => p.amount > 0 && p.count !== 0).map(p => ({
+        ...calculateDeposit(p.amount, p.months, startDate), count: p.count ?? 1
+      }));
+      const sum = key => details.reduce((s, p) => s + p[key] * p.count, 0);
+      return { parts: details, count: details.reduce((s, p) => s + p.count, 0),
+        amount: sum('amount'), interest: sum('interest'), gift: sum('gift'), benefit: sum('benefit') };
     }
     function isBetterStrategy(candidate, current) {
       if (!current) return true;
       if (candidate.benefit !== current.benefit) return candidate.benefit > current.benefit;
-      if (candidate.parts.length !== current.parts.length) return candidate.parts.length < current.parts.length;
-      return candidate.parts.reduce((s, p) => s + p.months, 0) > current.parts.reduce((s, p) => s + p.months, 0);
+      if (candidate.count !== current.count) return candidate.count < current.count;
+      return candidate.parts[0].months > current.parts[0].months;
     }
     function addStrategyCandidate(candidates, parts, amount, startDate) {
       const plan = evaluateStrategyParts(parts, startDate);
@@ -2446,36 +2373,51 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     function buildBestSplitForTerm(amount, months, startDate) {
       const candidates = [];
       addStrategyCandidate(candidates, [{ amount, months }], amount, startDate);
-      for (const chunk of [2000000000, 500000000]) {
-        const parts = []; let rem = amount;
-        while (rem > chunk) { parts.push({ amount: chunk, months }); rem -= chunk; }
-        if (rem > 0) parts.push({ amount: rem, months });
-        addStrategyCandidate(candidates, parts, amount, startDate);
+      const chunks = new Set([2_000_000_000, 500_000_000, ...mainTiers(months).map(([min]) => firstEligible(min))]);
+      for (const chunk of chunks) {
+        const count = Math.floor(amount / chunk);
+        if (count < 1) continue;
+        const rest = amount - count * chunk;
+        if (!rest || rest >= strategyUnit) addStrategyCandidate(candidates,
+          [{ amount: chunk, count, months }, { amount: rest, months }], amount, startDate);
+        if (rest && count > 1) addStrategyCandidate(candidates,
+          [{ amount: chunk, count: count - 1, months }, { amount: chunk + rest, months }], amount, startDate);
       }
       for (let count = 2; count <= 12 && count <= Math.floor(amount / 100000000); count += 1) {
         addStrategyCandidate(candidates, splitIntoEqualParts(amount, count, months), amount, startDate);
       }
       const wholeUnits = Math.floor(amount / strategyUnit);
-      const remainder = amount - wholeUnits * strategyUnit;
       if (wholeUnits > 0 && wholeUnits <= strategyMaxUnits) {
-        const pieceBenefit = new Array(wholeUnits + 1);
-        for (let piece = 1; piece <= wholeUnits; piece += 1) pieceBenefit[piece] = calculateDeposit(piece * strategyUnit, months, startDate).benefit;
-        const best = Array(wholeUnits + 1).fill(null);
-        best[0] = { value: 0, parts: [] };
-        for (let used = 1; used <= wholeUnits; used += 1) {
-          for (let piece = 1; piece <= used; piece += 1) {
-            const prev = best[used - piece];
-            if (!prev) continue;
-            const value = prev.value + pieceBenefit[piece];
-            const nextLen = prev.parts.length + 1;
-            const cur = best[used];
-            if (!cur || value > cur.value || (value === cur.value && nextLen < cur.parts.length)) {
-              best[used] = { value, parts: [...prev.parts, { amount: piece * strategyUnit, months }] };
-            }
+        const pieces = [];
+        for (let units = 1; units <= wholeUnits; units++) {
+          const raw = units * strategyUnit;
+          const value = onBoundary(raw, months) ? firstEligible(raw) : raw;
+          pieces.push({ units, amount: value, months, benefit: calculateDeposit(value, months, startDate).benefit });
+        }
+        const best = [{ benefit: 0, amount: 0, count: 0 }];
+        let winner = null;
+        for (let used = 0; used <= wholeUnits; used++) {
+          const prev = best[used];
+          if (!prev) continue;
+          const rest = amount - prev.amount;
+          if (rest === 0 || rest >= strategyUnit) {
+            const total = prev.benefit + (rest ? calculateDeposit(rest, months, startDate).benefit : 0);
+            const count = prev.count + Number(rest > 0);
+            if (!winner || total > winner.total || (total === winner.total && count < winner.count))
+              winner = { prev, rest, total, count };
+          }
+          for (const piece of pieces) {
+            const n = used + piece.units;
+            if (n > wholeUnits || piece.amount > rest) break;
+            const benefit = prev.benefit + piece.benefit, current = best[n];
+            if (!current || benefit > current.benefit || (benefit === current.benefit && prev.count + 1 < current.count))
+              best[n] = { prev, piece, benefit, amount: prev.amount + piece.amount, count: prev.count + 1 };
           }
         }
-        if (best[wholeUnits]) {
-          addStrategyCandidate(candidates, remainder > 0 ? [...best[wholeUnits].parts, { amount: remainder, months }] : best[wholeUnits].parts, amount, startDate);
+        if (winner) {
+          const parts = winner.rest ? [{ amount: winner.rest, months }] : [];
+          for (let p = winner.prev; p.piece; p = p.prev) parts.push(p.piece);
+          addStrategyCandidate(candidates, parts, amount, startDate);
         }
       }
       return candidates.reduce((best, cand) => isBetterStrategy(cand, best) ? cand : best, null);
@@ -2486,14 +2428,14 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       plan.parts.forEach(part => {
         const key = `${part.amount}|${part.months}`;
         const existing = map.get(key);
-        if (existing) existing.count += 1;
-        else { const g = { amount: part.amount, months: part.months, count: 1 }; map.set(key, g); groups.push(g); }
+        if (existing) existing.count += part.count;
+        else { const g = { amount: part.amount, months: part.months, count: part.count }; map.set(key, g); groups.push(g); }
       });
-      return groups.map(g => `${g.count > 1 ? `${g.count} sổ × ` : ''}${compactMoney(g.amount)} · ${g.months} tháng`).join(' + ');
+      return groups.map(g => `${g.count > 1 ? `${g.count} sổ × ` : ''}${exactAmount(g.amount)} · ${g.months} tháng`).join(' + ');
     }
     const strategyMaturityLabel = plan => plan.parts.map(p => formatDate(p.end)).filter((d, i, arr) => arr.indexOf(d) === i).join(', ');
     const strategyAnnualizedValue = plan => {
-      const wd = plan.parts.reduce((s, p) => s + p.days * p.amount, 0) / plan.amount;
+      const wd = plan.parts.reduce((s, p) => s + p.days * p.amount * p.count, 0) / plan.amount;
       return plan.benefit / plan.amount * 365 / wd * 100;
     };
     const strategyAnnualizedPercent = plan => `${strategyAnnualizedValue(plan).toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
@@ -2505,11 +2447,17 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         const activeTerm = tiers === mainTiers(months);
         byId(id).innerHTML = tiers.map(([min], idx) => {
           const next = tiers[idx + 1]?.[0];
-          const active = activeTerm && amount >= min && (!next || amount < next);
-          const range = next ? `Từ ${compactMoney(min)} đến dưới ${compactMoney(next)}` : `Từ ${compactMoney(min)} trở lên`;
-          const { base, additional } = giftBreakdown(min, sampleTerm, true);
-          const cell = (value, mark) => `<td class="${mark ? 'col-active' : ''}">${compactMoney(value)}</td>`;
-          return `<tr${active ? ' class="tier-active" aria-current="true"' : ''}><td>${range}</td>${cell(base, active)}${includeBonus ? cell(additional, active && isExistingAdditional) : ''}</tr>`;
+          const active = activeTerm && mainTierIndex(amount, tiers) === idx;
+          const range = next ? `${compactMoney(min)} &lt; TG &lt; ${compactMoney(next)}` : `TG &gt; ${compactMoney(min)}`;
+          const base = tiers[idx][1];
+          const additional = rewardAt(firstEligible(min), GIFT_TIERS_ADDITIONAL);
+          const cell = (value, mark, note = '') => `<td class="${mark ? 'col-active' : ''}">${value ? number(value) : '—'}${note}</td>`;
+          const bonusFloor = GIFT_TIERS_ADDITIONAL[0][0];
+          const partial = min < bonusFloor && next > bonusFloor;
+          const bonusCell = partial
+            ? cell(GIFT_TIERS_ADDITIONAL[0][1], active && isExistingAdditional && amount >= bonusFloor, '<small style="display:block">từ 500 triệu</small>')
+            : cell(additional, active && isExistingAdditional && additional > 0);
+          return `<tr${active ? ' class="tier-active" aria-current="true"' : ''}><td>${range}</td>${cell(base, active)}${includeBonus ? bonusCell : ''}</tr>`;
         }).join('');
       }
       table('gift-matrix-body', 6);
@@ -2517,7 +2465,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const { base, additional } = giftBreakdown(amount, months, isExistingAdditional);
       byId('gift-current').textContent = !amount ? 'Nhập số tiền gửi để xem mức quà.' :
         `${months} tháng · ${money(amount)} mỗi sổ · Quà ước tính ${money(base + additional)}` +
-        (additional ? ` (gồm ${money(additional)} từ Chương trình 2).` : '.');
+        (additional ? ` (gồm ${money(additional)} từ Chương trình 2).` : '.') +
+        (onBoundary(amount, months) ? ' Số tiền đúng mốc nên chưa tính quà chính.' : '');
       byId('bonus-state').textContent = !bonusTerm(months) ? (isExistingAdditional ? 'Đã bật · ' : 'Đang tắt · ') + 'Kỳ hạn này chỉ tính quà chính.' :
         !isExistingAdditional ? 'Đang tắt · Chỉ tính quà chính.' : !amount ? '' :
         additional ? `Đã bật · Quà cộng thêm ${money(additional)}` : 'Đã bật · Sổ chưa đạt 500 triệu đồng.';
@@ -2527,26 +2476,28 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const box = byId('advisor-box');
       const items = [];
       const currentGift = cashGift(calc.amount, calc.months, existingAdditional);
-      const nextTier = mainTiers(calc.months).find(([min]) => min > calc.amount && cashGift(min, calc.months, existingAdditional) > currentGift);
+      const targets = mainTiers(calc.months).map(([min]) => firstEligible(min));
+      if (existingAdditional && bonusTerm(calc.months)) targets.push(...GIFT_TIERS_ADDITIONAL.map(([min]) => min));
+      const nextTier = targets.sort((a, b) => a - b).find(v => v > calc.amount && cashGift(v, calc.months, existingAdditional) > currentGift);
       if (nextTier) {
-        const targetAmount = nextTier[0], gap = targetAmount - calc.amount, nextGift = cashGift(targetAmount, calc.months, existingAdditional);
+        const targetAmount = nextTier, gap = targetAmount - calc.amount, nextGift = cashGift(targetAmount, calc.months, existingAdditional);
         if (gap <= Math.max(calc.amount * 0.5, 500000000)) {
           items.push({
             tone: 'gold', tag: 'Gợi ý tối ưu bậc quà',
-            html: `Chỉ cần gửi thêm <strong>${money(gap)}</strong> (đạt mốc <strong>${compactMoney(targetAmount)}</strong>) để nâng quà tặng từ ${compactMoney(currentGift)} lên <strong>${compactMoney(nextGift)}</strong> (+${compactMoney(nextGift - currentGift)}).`,
-            cta: `Thử mốc ${compactMoney(targetAmount)}`,
+            html: `${onBoundary(calc.amount, calc.months) ? 'Số tiền đúng mốc nên chưa tính quà chính. ' : ''}Gửi thêm <strong>${money(gap)}</strong> để nhận quà dự kiến <strong>${money(nextGift)}</strong> (tăng ${money(nextGift - currentGift)}).`,
+            cta: `Thử gửi ${exactAmount(targetAmount)}`,
             action: () => { amountInput.value = number(targetAmount); calculate(true); }
           });
         }
       }
-      if (requestedPlan && requestedPlan.parts.length > 1) {
+      if (requestedPlan && requestedPlan.count > 1) {
         const splitGain = requestedPlan.benefit - calc.totalWithGift;
         if (splitGain > 0) {
           items.push({
             tone: 'emerald', tag: 'Gợi ý chia sổ cùng kỳ hạn',
             html: `Chia thành <strong>${strategyPlanLabel(requestedPlan)}</strong> giúp tổng lãi + quà tăng thêm <strong>+${money(splitGain)}</strong> (đạt quy đổi <strong>${strategyAnnualizedPercent(requestedPlan)}/năm</strong>).`,
             cta: 'Xem phương án',
-            action: () => window.GlassNavigation.selectView('strategy', 'strategy-panel', true)
+            action: () => window.GlassNavigation.selectView('strategy', 'split-area', true)
           });
         }
       }
@@ -2602,6 +2553,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('strategy-one-benefit').textContent = money(requestedPlan.benefit);
       byId('strategy-one-percent').textContent = strategyAnnualizedPercent(requestedPlan);
       byId('strategy-one-final').textContent = money(requestedPlan.amount + requestedPlan.benefit);
+      byId('strategy-two-card').hidden = !longerPlans.length;
       byId('strategy-two-sub').textContent = longerPlans.length ? 'Các kỳ hạn dài hơn để khách hàng cân nhắc thêm (đã tối ưu cách chia sổ).' : 'Khách đã chọn kỳ hạn dài nhất hiện có (13 tháng).';
 
       const optionsContainer = byId('strategy-term-options');
@@ -2620,12 +2572,12 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           return el;
         }));
       }
-      byId('strategy-two-note').textContent = longerPlans.length
-        ? `Kỳ hạn dài hơn tốt nhất hiện tại là ${bestLonger.parts[0].months} tháng, tổng lợi ích cao hơn phương án đang chọn khoảng ${money(bestLonger.benefit - requestedPlan.benefit)}.`
-        : 'Có thể giữ nguyên kỳ hạn khách chọn vì đây là kỳ hạn dài nhất hiện có.';
+      const delta = bestLonger ? bestLonger.benefit - requestedPlan.benefit : 0;
+      byId('strategy-two-note').textContent = !bestLonger ? '' :
+        `Kỳ hạn ${bestLonger.parts[0].months} tháng có tổng lãi và quà ${delta === 0 ? 'bằng' : (delta > 0 ? 'cao hơn' : 'thấp hơn') + ' ' + money(Math.abs(delta)) + ' so với'} kỳ hạn đang chọn.`;
       byId('strategy-one-card').classList.toggle('recommended', !longerPlans.length);
       byId('strategy-two-card').classList.toggle('recommended', Boolean(longerPlans.length));
-      byId('strategy-note').innerHTML = '<strong>Cách đọc:</strong> Phương án 1 giữ đúng kỳ hạn khách chọn; các mục bên cạnh thể hiện kết quả mô phỏng nếu cân nhắc kỳ hạn dài hơn. Mức lãi + quà quy đổi theo năm giúp tiện so sánh. Kết quả giả định quà tính riêng cho từng sổ và chỉ mang tính tham khảo; tổ chức cung cấp xác nhận lãi suất, quà tặng, điều kiện và kết quả thực tế.';
+      byId('strategy-note').textContent = 'Các phương án giả định mỗi sổ được nhận quà riêng. Hãy xác nhận điều kiện nhận quà tại quầy.';
       return requestedPlan;
     }
 
@@ -2663,7 +2615,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         strategyState = null; currentCalculation = null;
         error.textContent = amountInput.value.trim() ? 'Vui lòng kiểm tra số tiền gửi và số tiền chi thêm.' : 'Vui lòng nhập số tiền gửi.';
         amountInput.setAttribute('aria-invalid', 'true');
-        byId('result-body').hidden = true; byId('result-empty').hidden = false;
+        byId('summary-section').hidden = true;
         byId('strategy-panel').hidden = true; byId('strategy-empty').hidden = false;
         byId('advisor-box').hidden = true;
         byId('simulated-rate').textContent = formatRate(Number(rateInput.value));
@@ -2681,7 +2633,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
       if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}|${selectedAnnualRate}|${existingAdditional}`) clearCapture();
 
-      byId('result-body').hidden = false; byId('result-empty').hidden = true;
+      byId('summary-section').hidden = false;
       const deposit = calculateDeposit(amount, months, start, selectedAnnualRate, existingAdditional, extraAmount);
       const { gift, baseGift, additionalGift, interests } = deposit;
       const total = interests.reduce((s, v) => s + v, 0);
@@ -2714,29 +2666,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         window.GlassMotion?.rollNumber(byId('effective-with-gift'), 40);
       }
 
-      const denom = Math.max(totalWithGift, 1);
-      byId('seg-interest').style.width = `${(total / denom * 100).toFixed(2)}%`;
-      byId('seg-base-gift').style.width = `${(baseGift / denom * 100).toFixed(2)}%`;
-      byId('seg-add-gift').style.width = `${(additionalGift / denom * 100).toFixed(2)}%`;
-      byId('comp-total-label').textContent = money(totalWithGift);
-      byId('legend-interest').textContent = money(total);
-      byId('legend-base-gift').textContent = money(baseGift);
-      byId('legend-add-gift').textContent = money(additionalGift);
-
-      byId('ledger-body').replaceChildren(...interests.map((interest, index) => {
-        const principal = index === 0 ? amount : interests[index - 1] + (index === 1 ? extraAmount + gift : 0);
-        const row = document.createElement('tr');
-        const formulaPrincipal = index === 1 ? `(${[interests[0], ...(extraAmount ? [extraAmount] : []), ...(gift ? [gift] : [])].map(number).join(' + ')})` : number(principal);
-        const sourceText = index === 0 ? 'Vốn ban đầu' : index === 1 ? `Tái gửi lãi Sổ 1${extraAmount ? ' + chi thêm' : ''}${gift ? ' + thưởng' : ''}` : `Tái gửi lãi Sổ ${index}`;
-        row.innerHTML = `<td data-label="Sổ / Nguồn vốn"><span class="ledger-book">Sổ ${index + 1}</span><span class="ledger-source">${sourceText}</span></td><td data-label="Vốn tính lãi" class="money">${money(principal)}</td><td data-label="Số ngày" class="money">${number(days)}</td><td data-label="Lãi suất" class="rate">${formatRate(selectedAnnualRate)}</td><td data-label="Công thức tính"><code class="ledger-formula">${formulaPrincipal} × ${formatRate(selectedAnnualRate)} × ${number(days)} / 365</code></td><td data-label="Tiền lãi ước tính" class="money interest">${money(interest)}</td>`;
-        return row;
-      }));
-
-      byId('ledger-total').textContent = money(total);
-      const lastInterest = interests[interests.length - 1];
-      byId('gate-note').textContent = lastInterest < minimumInterest
-        ? `Dừng sau Sổ ${interests.length}: tiền lãi đạt ${money(lastInterest)} (dưới ngưỡng 3.000.000 đ) nên chưa đủ mở sổ tiếp theo.`
-        : `Lãi sổ đạt từ 3.000.000 đ; có thể mở Sổ ${interests.length + 1} theo điều kiện áp dụng.`;
       byId('effective').textContent = effectiveText;
       byId('cash-gift').textContent = money(gift);
       byId('cash-gift-additional').textContent = money(additionalGift);
@@ -2917,7 +2846,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       }
     });
 
-    // Exact PNG Slip Renderer (preserved from original index.html)
+    // PNG slip renderer
     function renderSlip(kind) {
       const c = currentCalculation, plan = strategyState;
       if (!c || (kind !== 'standard' && !plan)) throw new Error('Missing calculation');
@@ -3092,7 +3021,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
     // Control event listeners
     byId('jump-gift-btn').addEventListener('click', () => window.GlassNavigation.selectView('gifts', 'gift-matrix-panel', true));
-    byId('mobile-quick-result').addEventListener('click', () => byId('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    byId('mobile-quick-result').addEventListener('click', () => byId('quick-result-jump').click());
     document.querySelectorAll('#amount-presets .chip').forEach(b => b.addEventListener('click', () => { amountInput.value = number(Number(b.dataset.amount)); fitAmount(amountInput); calculate(true); }));
     document.querySelectorAll('#extra-presets .chip').forEach(b => b.addEventListener('click', () => { extraAmountInput.value = number(Number(b.dataset.extra)); fitAmount(extraAmountInput); calculate(true); }));
     document.querySelectorAll('#term-buttons .term-btn').forEach(b => b.addEventListener('click', () => { termInput.value = b.dataset.term; calculate(true); }));
