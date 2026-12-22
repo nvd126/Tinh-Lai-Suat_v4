@@ -676,6 +676,7 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--muted); pointer-events: none; }
 .money-words { margin: 6px 0 0; color: var(--accent); font-weight: 600; }
 .error:not(:empty) { margin: 6px 0 0; font-size: 13px; color: var(--danger-ink); background: var(--danger-bg); padding: 7px 10px; border-radius: var(--radius-sm); }
+#amount-presets .chip:last-child { grid-column: 1 / -1; }
 .chip-row { display: grid; gap: 7px; margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
 .segmented-terms, .rate-pills { display: grid; gap: 7px; margin-top: 10px; grid-template-columns: repeat(5, 1fr); }
 .chip, .rate-pill, .term-btn { padding: 4px 6px; min-height: 36px; border-radius: var(--radius-sm); font-size: 12.5px; }
@@ -725,6 +726,13 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 }
 :root[data-theme="dark"] .yield-badge span { color: #0e161f; }
 :root[data-theme="dark"] .yield-badge strong { color: #071019; }
+.base-line { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 15px; flex-wrap: wrap; padding: 13px 20px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.base-line strong { display: inline-block; color: var(--accent); font-weight: 700; padding-left: 3px; }
+@container (max-width: 540px) {
+  .base-line { padding: 12px 14px; }
+  .base-line > span { display: flex; justify-content: space-between; gap: 6px; width: 100%; }
+  .base-line strong { flex: none; }
+}
 .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 8px; }
 .kpi-item { padding-inline: 14px; }
 .kpi-item + .kpi-item { border-left: 1px solid var(--line); }
@@ -1187,7 +1195,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               <summary aria-label="Quà tặng theo từng sổ. Xem điều kiện quà tặng">
                 <span class="campaign-strip">
                   <span class="campaign-badge">Quà tặng theo từng sổ</span>
-                  <span>Trên 100 triệu đồng · Kỳ hạn từ 6 tháng · Áp dụng từ 22/12/2026</span>
+                  <span>Từ 100 triệu đồng · Kỳ hạn từ 6 tháng · Áp dụng từ 22/12/2026</span>
                 </span>
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
               </summary>
@@ -1238,6 +1246,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <button type="button" class="chip" data-amount="6000000000">6 tỷ</button>
                   <button type="button" class="chip" data-amount="10000000000">10 tỷ</button>
                   <button type="button" class="chip" data-amount="20000000000">20 tỷ</button>
+                  <button type="button" class="chip" data-amount="50000000000">50 tỷ</button>
                   <button type="button" class="chip" data-amount="100000000000">100 tỷ</button>
                 </div>
               </div>
@@ -1265,10 +1274,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
               <div class="field">
                 <div class="field-header">
-                  <label for="rate" class="field-label">Lãi suất mô phỏng</label>
-                  <span class="field-meta">8,0% – 8,8%/năm</span>
+                  <span class="field-label" id="rate-mode">Lãi suất theo bảng</span>
+                  <span class="field-meta">22/12/2026</span>
                 </div>
-                <select id="rate" hidden aria-label="Chọn lãi suất mô phỏng">
+                <select id="rate" autocomplete="off" hidden aria-label="Chọn lãi suất mô phỏng">
                   <option value="0.08">8,0%</option>
                   <option value="0.081">8,1%</option>
                   <option value="0.082">8,2%</option>
@@ -1281,12 +1290,13 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                 </select>
                 <div class="rate-top">
                   <div class="rate-display"><span id="simulated-rate">8,40%</span> <small>/năm</small></div>
-                  <div class="stepper" role="group" aria-label="Tăng giảm lãi suất 0,1%">
+                  <button type="button" class="btn-link-subtle btn-sm" id="rate-toggle" aria-expanded="false" aria-controls="rate-pills rate-stepper">Mô phỏng lãi khác</button>
+                  <div class="stepper" id="rate-stepper" role="group" aria-label="Tăng giảm lãi suất 0,1%" hidden>
                     <button type="button" class="step-btn" id="rate-dec" aria-label="Giảm 0,1%">−</button>
                     <button type="button" class="step-btn" id="rate-inc" aria-label="Tăng 0,1%">+</button>
                   </div>
                 </div>
-                <div class="rate-pills" id="rate-pills" role="group" aria-label="Chọn nhanh lãi suất">
+                <div class="rate-pills" id="rate-pills" hidden role="group" aria-label="Chọn nhanh lãi suất">
                   <button type="button" class="rate-pill" data-rate="0.08">8,0%</button>
                   <button type="button" class="rate-pill" data-rate="0.081">8,1%</button>
                   <button type="button" class="rate-pill" data-rate="0.082">8,2%</button>
@@ -1345,14 +1355,19 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     <p class="hero-sub">
                       <span>Tiền lãi các sổ: <strong id="total">—</strong> đ</span>
                       <span>·</span>
-                      <span>Quà tặng: <strong id="hero-gift">—</strong></span>
+                      <span>Tổng quà: <strong id="hero-gift">—</strong></span>
                     </p>
                   </div>
                   <div class="yield-badge">
                     <span>Lãi + quà quy đổi / năm</span>
                     <strong id="effective-with-gift" data-roll-kpi>—</strong>
-                    <em>Chỉ tính lãi: <span id="hero-effective-only">—</span></em>
+                    <em>Lãi các sổ chưa có quà · <span id="hero-effective-only">—</span></em>
                   </div>
+                </div>
+                <div class="base-line" role="group" aria-label="Đối chiếu khoản gửi ban đầu">
+                  <span>Lãi suất gốc <strong id="base-rate-label">—</strong></span>
+                  <span>Thưởng TM sổ đầu <strong id="base-tm">—</strong></span>
+                  <span>Lãi sổ đầu + TM trước tái gửi <strong id="base-yield">—</strong></span>
                 </div>
                 <div class="kpi-strip" role="group" aria-label="Thông số kỳ gửi">
                   <div class="kpi-item">
@@ -1443,7 +1458,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           </div>
 
           <footer class="disclaimer">
-            <strong>Nguyên tắc &amp; Lưu ý miễn trừ trách nhiệm:</strong> Sổ tiếp theo chỉ được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất mô phỏng chọn từ 8,0% đến 8,8%/năm. Quà chính tính theo từng sổ thuộc nhóm “Sản phẩm khác”. Chương trình 2 chỉ cộng quà cho kỳ hạn từ 6 đến dưới 12 tháng khi bật xác nhận số dư tăng so với ngày 30/11/2026. Đây là công cụ mô phỏng tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.
+            <strong>Nguyên tắc &amp; Lưu ý miễn trừ trách nhiệm:</strong> Sổ tiếp theo chỉ được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất gốc theo bảng ngày 22/12/2026 là 8,4%/năm. Lãi tính theo số ngày thực tế chia cho 365. Tỷ lệ quy đổi tính trên tổng vốn và bao gồm lãi tái gửi nếu đủ điều kiện. Quà chính tính theo từng sổ thuộc nhóm “Sản phẩm khác”. Chương trình 2 chỉ cộng quà cho kỳ hạn từ 6 đến dưới 12 tháng khi bật xác nhận số dư tăng so với ngày 30/11/2026. Đây là công cụ mô phỏng tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.
           </footer>
         </div>
 
@@ -1489,7 +1504,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <div class="field" style="margin:0">
                     <label for="compare-rate" class="field-label" style="margin-bottom:6px">Lãi suất</label>
                     <select id="compare-rate" class="native-select">
-                      <option value="0.085" selected>8,5%</option>
+                      <option value="0.084" selected>8,4%</option>
+                      <option value="0.085">8,5%</option>
                       <option value="0.086">8,6%</option>
                       <option value="0.087">8,7%</option>
                       <option value="0.088">8,8%</option>
@@ -1566,7 +1582,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <div class="field" style="margin:0">
                     <label for="custom-rate" class="field-label" style="margin-bottom:6px">Lãi suất tự nhập</label>
                     <div class="money-wrap rate-free-wrap">
-                      <input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" value="9,0" placeholder="VD: 9,25" aria-describedby="custom-total">
+                      <input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" value="8,4" placeholder="VD: 9,25" aria-describedby="custom-total">
                       <span class="unit">%</span>
                     </div>
                   </div>
@@ -1629,7 +1645,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               </h2>
               <span class="pill-tag">Sản phẩm khác</span>
             </div>
-            <p class="gift-intro">Áp dụng từ <strong>22/12/2026</strong>. Đơn vị quà tặng là đồng. TG là số tiền gửi trên từng sổ. Quà chính chỉ tính khi TG nằm giữa hai mốc, không bao gồm hai đầu mốc.</p>
+            <p class="gift-intro">Áp dụng từ <strong>22/12/2026</strong>. Đơn vị quà tặng là đồng. TG là số tiền gửi trên từng sổ. Quà chính (TM) tính từ mốc dưới đến dưới mốc tiếp theo. Lãi suất tham chiếu là 8,4%/năm cho cả 5 kỳ hạn.</p>
             <div class="gift-period">
               <h3 id="short-title">Từ 6 đến dưới 12 tháng</h3>
               <div class="gift-table-wrap" role="region" aria-labelledby="short-title" tabindex="0">
@@ -1820,7 +1836,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         if (counters.get(el) !== settle) return;
         for (const t of trails) t.remove();
         counters.delete(el);
-        el.textContent = raw;
+        // A newer calculation may have replaced the rolling digits already.
+        if (readable.parentNode === el) el.textContent = raw;
       };
       counters.set(el, settle);
 
@@ -2246,14 +2263,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const bonusTerm = months => months >= 6 && months < 12;
     const mainTiers = months => months >= 12 ? GIFT_TIERS_12_PLUS : months >= 6 ? GIFT_TIERS_6_TO_11 : [];
 
-    let selectedAnnualRate = Number(rateInput.value);
+    const referenceRate = 0.084;
+    let simulateRate = false;
+    rateInput.value = String(referenceRate);
+    let selectedAnnualRate = referenceRate;
     let existingAdditional = existingAdditionalInput.checked;
 
     const rewardAt = (amount, tiers) => tiers.reduce((reward, [minimum, value]) => amount >= minimum ? value : reward, 0);
     const mainTierIndex = (amount, tiers) => tiers.findIndex(([min], i) =>
-      amount > min && amount < (tiers[i + 1]?.[0] ?? Infinity));
-    const firstEligible = min => min + 1;
-    const onBoundary = (amount, months) => mainTiers(months).some(([min]) => min === amount);
+      amount >= min && amount < (tiers[i + 1]?.[0] ?? Infinity));
     function giftBreakdown(amount, months, isExistingAdditional) {
       return {
         base: mainTiers(months)[mainTierIndex(amount, mainTiers(months))]?.[1] ?? 0,
@@ -2331,13 +2349,16 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     function calculateDeposit(principal, months, startDate, annualRate = selectedAnnualRate, isExistingAdditional = existingAdditional, extraAmount = 0) {
       const end = maturityDate(startDate, months);
       const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
-      const rateForTerm = annualRate * days / 365;
+      // All selectable annual rates have one decimal digit in percent.
+      const rateDays = Math.round(annualRate * 1000) * days;
       const giftDetails = giftBreakdown(principal, months, isExistingAdditional);
       const gift = giftDetails.base + giftDetails.additional;
       const interests = [];
       let current = principal, totalInterest = 0;
       for (let index = 0; index < 20; index += 1) {
-        const interest = Math.round(current * rateForTerm);
+        const numerator = current * rateDays;
+        const interest = Number.isSafeInteger(numerator) ? Math.round(numerator / 365000)
+          : Number((BigInt(current) * BigInt(rateDays) + 182500n) / 365000n);
         interests.push(interest);
         totalInterest += interest;
         if (interest < minimumInterest) break;
@@ -2373,7 +2394,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     function buildBestSplitForTerm(amount, months, startDate) {
       const candidates = [];
       addStrategyCandidate(candidates, [{ amount, months }], amount, startDate);
-      const chunks = new Set([2_000_000_000, 500_000_000, ...mainTiers(months).map(([min]) => firstEligible(min))]);
+      const chunks = new Set([2_000_000_000, 500_000_000, ...mainTiers(months).map(([min]) => min)]);
       for (const chunk of chunks) {
         const count = Math.floor(amount / chunk);
         if (count < 1) continue;
@@ -2390,8 +2411,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (wholeUnits > 0 && wholeUnits <= strategyMaxUnits) {
         const pieces = [];
         for (let units = 1; units <= wholeUnits; units++) {
-          const raw = units * strategyUnit;
-          const value = onBoundary(raw, months) ? firstEligible(raw) : raw;
+          const value = units * strategyUnit;
           pieces.push({ units, amount: value, months, benefit: calculateDeposit(value, months, startDate).benefit });
         }
         const best = [{ benefit: 0, amount: 0, count: 0 }];
@@ -2448,9 +2468,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         byId(id).innerHTML = tiers.map(([min], idx) => {
           const next = tiers[idx + 1]?.[0];
           const active = activeTerm && mainTierIndex(amount, tiers) === idx;
-          const range = next ? `${compactMoney(min)} &lt; TG &lt; ${compactMoney(next)}` : `TG &gt; ${compactMoney(min)}`;
+          const range = next ? `${compactMoney(min)} ≤ TG &lt; ${compactMoney(next)}` : `TG ≥ ${compactMoney(min)}`;
           const base = tiers[idx][1];
-          const additional = rewardAt(firstEligible(min), GIFT_TIERS_ADDITIONAL);
+          const additional = rewardAt(min, GIFT_TIERS_ADDITIONAL);
           const cell = (value, mark, note = '') => `<td class="${mark ? 'col-active' : ''}">${value ? number(value) : '—'}${note}</td>`;
           const bonusFloor = GIFT_TIERS_ADDITIONAL[0][0];
           const partial = min < bonusFloor && next > bonusFloor;
@@ -2465,8 +2485,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const { base, additional } = giftBreakdown(amount, months, isExistingAdditional);
       byId('gift-current').textContent = !amount ? 'Nhập số tiền gửi để xem mức quà.' :
         `${months} tháng · ${money(amount)} mỗi sổ · Quà ước tính ${money(base + additional)}` +
-        (additional ? ` (gồm ${money(additional)} từ Chương trình 2).` : '.') +
-        (onBoundary(amount, months) ? ' Số tiền đúng mốc nên chưa tính quà chính.' : '');
+        (additional ? ` (gồm ${money(additional)} từ Chương trình 2).` : '.');
       byId('bonus-state').textContent = !bonusTerm(months) ? (isExistingAdditional ? 'Đã bật · ' : 'Đang tắt · ') + 'Kỳ hạn này chỉ tính quà chính.' :
         !isExistingAdditional ? 'Đang tắt · Chỉ tính quà chính.' : !amount ? '' :
         additional ? `Đã bật · Quà cộng thêm ${money(additional)}` : 'Đã bật · Sổ chưa đạt 500 triệu đồng.';
@@ -2476,7 +2495,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const box = byId('advisor-box');
       const items = [];
       const currentGift = cashGift(calc.amount, calc.months, existingAdditional);
-      const targets = mainTiers(calc.months).map(([min]) => firstEligible(min));
+      const targets = mainTiers(calc.months).map(([min]) => min);
       if (existingAdditional && bonusTerm(calc.months)) targets.push(...GIFT_TIERS_ADDITIONAL.map(([min]) => min));
       const nextTier = targets.sort((a, b) => a - b).find(v => v > calc.amount && cashGift(v, calc.months, existingAdditional) > currentGift);
       if (nextTier) {
@@ -2484,7 +2503,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         if (gap <= Math.max(calc.amount * 0.5, 500000000)) {
           items.push({
             tone: 'gold', tag: 'Gợi ý tối ưu bậc quà',
-            html: `${onBoundary(calc.amount, calc.months) ? 'Số tiền đúng mốc nên chưa tính quà chính. ' : ''}Gửi thêm <strong>${money(gap)}</strong> để nhận quà dự kiến <strong>${money(nextGift)}</strong> (tăng ${money(nextGift - currentGift)}).`,
+            html: `Gửi thêm <strong>${money(gap)}</strong> để nhận quà dự kiến <strong>${money(nextGift)}</strong> (tăng ${money(nextGift - currentGift)}).`,
             cta: `Thử gửi ${exactAmount(targetAmount)}`,
             action: () => { amountInput.value = number(targetAmount); calculate(true); }
           });
@@ -2594,6 +2613,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     }
 
     function calculate(animateRoll = false) {
+      if (!simulateRate) rateInput.value = String(referenceRate);
       const amount = parseAmount(amountInput.value);
       const extraAmount = parseAmount(extraAmountInput.value);
       const availableAmount = amount + extraAmount;
@@ -2619,7 +2639,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         byId('strategy-panel').hidden = true; byId('strategy-empty').hidden = false;
         byId('advisor-box').hidden = true;
         byId('simulated-rate').textContent = formatRate(Number(rateInput.value));
-        ['hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total', 'mobile-mini-total'].forEach(id => byId(id).textContent = '—');
+        ['base-tm', 'base-rate-label', 'base-yield', 'hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total', 'mobile-mini-total'].forEach(id => byId(id).textContent = '—');
         renderGiftMatrix(0, months, existingAdditionalInput.checked);
         updateAllComparisons(start);
         return;
@@ -2651,6 +2671,11 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('mobile-mini-total').textContent = money(totalWithGift);
       byId('total').textContent = number(total);
       byId('hero-gift').textContent = money(gift);
+      // Isolate the first book and TM from reinvestment, extra deposits and Program 2.
+      const firstYield = (interests[0] + baseGift) / amount * 365 / days * 100;
+      byId('base-rate-label').textContent = formatRate(selectedAnnualRate) + '/năm';
+      byId('base-tm').textContent = money(baseGift);
+      byId('base-yield').textContent = firstYield.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + '%/năm';
       byId('effective-with-gift').textContent = effectiveWithGiftText;
       byId('hero-effective-only').textContent = effectiveText;
       byId('term-display').textContent = termInput.selectedOptions[0].textContent;
@@ -2826,11 +2851,11 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         'BẢNG TÍNH LÃI TIỀN GỬI — CHI NHÁNH THĂNG LONG',
         `• Số tiền gửi: ${money(c.amount)}${c.extraAmount ? ` (+ chi thêm ${money(c.extraAmount)})` : ''}`,
         `• Kỳ hạn: ${c.months} tháng (${formatDate(c.start)} → ${formatDate(c.end)} · ${number(c.days)} ngày)`,
-        `• Lãi suất mô phỏng: ${formatRate(c.annualRate)}/năm`,
+        `• Lãi suất gốc: ${formatRate(c.annualRate)}/năm`,
         `• Tổng lãi các sổ (${c.interests.length} sổ): ${money(c.total)}`,
         `• Quà tặng ước tính: ${money(c.gift)}${c.additionalGift ? ` (gồm quà Chương trình 2 do tăng số dư so với 30/11/2026 là ${money(c.additionalGift)})` : ''}`,
         `• Tổng lãi + quà: ${money(c.totalWithGift)}`,
-        `• Lãi + quà quy đổi/năm: ${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`,
+        `• Lãi các sổ + quà quy đổi/năm: ${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`,
         `• Tổng nhận cuối kỳ dự kiến: ${money(c.finalTotal)}`,
         '(Số liệu tham khảo tại thời điểm tính, vui lòng xác nhận theo thể lệ chính thức tại quầy.)',
       ];
@@ -3026,6 +3051,14 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     document.querySelectorAll('#extra-presets .chip').forEach(b => b.addEventListener('click', () => { extraAmountInput.value = number(Number(b.dataset.extra)); fitAmount(extraAmountInput); calculate(true); }));
     document.querySelectorAll('#term-buttons .term-btn').forEach(b => b.addEventListener('click', () => { termInput.value = b.dataset.term; calculate(true); }));
     document.querySelectorAll('#rate-pills .rate-pill').forEach(b => b.addEventListener('click', () => { rateInput.value = b.dataset.rate; calculate(true); }));
+    byId('rate-toggle').addEventListener('click', () => {
+      simulateRate = !simulateRate;
+      byId('rate-toggle').setAttribute('aria-expanded', String(simulateRate));
+      byId('rate-toggle').textContent = simulateRate ? 'Về mức 8,4%' : 'Mô phỏng lãi khác';
+      byId('rate-mode').textContent = simulateRate ? 'Lãi suất mô phỏng' : 'Lãi suất theo bảng';
+      byId('rate-pills').hidden = byId('rate-stepper').hidden = !simulateRate;
+      calculate(true);
+    });
     byId('rate-dec').addEventListener('click', () => { const i = rateOptions.findIndex(r => Math.abs(r - Number(rateInput.value)) < 1e-6); if (i > 0) { rateInput.value = String(rateOptions[i - 1]); calculate(true); } });
     byId('rate-inc').addEventListener('click', () => { const i = rateOptions.findIndex(r => Math.abs(r - Number(rateInput.value)) < 1e-6); if (i >= 0 && i < rateOptions.length - 1) { rateInput.value = String(rateOptions[i + 1]); calculate(true); } });
     byId('sync-compare-btn').addEventListener('click', () => {
