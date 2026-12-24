@@ -759,7 +759,7 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
   #estimate .hero-top { display:block; padding:16px; }
   #estimate .yield-badge { margin-top:14px; text-align:left; }
   .gain-row { padding:12px 14px; }
-  #copy-opt { flex:1 1 auto; }
+  #copy-opt { flex:1 1 auto; max-width:100%; white-space:normal; text-wrap:balance; }
   #estimate .hero-figure { font-size:clamp(23px,8cqw,35px); }
 }
 @media (max-width:1180px) {
@@ -1395,7 +1395,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     <strong id="hero-gain" aria-live="polite">—</strong>
                     <span id="hero-baseline"></span>
                   </div>
-                  <button id="copy-opt" class="copy-text-btn btn-sm" type="button"><span id="copy-opt-label" aria-live="polite">Sao chép phương án Zalo</span></button>
+                  <button id="copy-opt" class="copy-text-btn btn-sm" type="button"><span id="copy-opt-label" aria-live="polite">Sao chép phương án gửi Khách Hàng</span></button>
                 </div>
                 <div class="kpi-strip" role="group" aria-label="Thông số kỳ gửi">
                   <div class="kpi-item">
@@ -2892,23 +2892,20 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (!plan || !c) return;
       const label = byId('copy-opt-label');
       const lines = [
-        'PHƯƠNG ÁN GỬI TIẾT KIỆM — CHI NHÁNH THĂNG LONG',
-        `• Tổng vốn: ${money(plan.amount)}${c.extraAmount ? ` (gồm ${money(c.extraAmount)} chi thêm)` : ''}`,
+        'PHƯƠNG ÁN GỬI TIẾT KIỆM:',
+        `• Tổng vốn: ${money(plan.amount)} quy đổi ${strategyAnnualizedPercent(plan)}/năm`,
         `• Kỳ hạn: ${c.months} tháng · ${formatDate(c.start)} → ${formatDate(c.end)}`,
-        `• Lãi suất gốc: ${formatRate(c.annualRate)}/năm`,
-        `• Phân bổ: ${plan.count === 1 ? '1 sổ · ' : ''}${strategyPlanLabel(plan,false)}`,
         `• Tổng lãi ước tính: ${money(plan.interest)}`,
-        `• Tổng quà: ${money(plan.gift)}${plan.additionalGift ? ` (gồm ${money(plan.additionalGift)} từ Chương trình 2)` : ''}`,
-        `• Tổng lãi + quà: ${money(plan.benefit)} · quy đổi ${strategyAnnualizedPercent(plan)}/năm`,
+        `• Tổng quà: ${money(plan.gift)}`,
+        `• Tổng lãi + quà: ${money(plan.benefit)}`,
         `• Tổng nhận cuối kỳ: ${money(plan.amount + plan.benefit)}`,
-        ...(plan.benefit > c.totalWithGift ? [`• Cao hơn gửi nguyên khoản: ${money(plan.benefit - c.totalWithGift)}`] : []),
-        'Số liệu mô phỏng có tính tái gửi nếu đủ điều kiện. Vui lòng xác nhận lãi suất và quà từng sổ tại quầy.'
+        'Số liệu có thể thay đổi theo thời điểm. Vui lòng xác nhận lãi suất và quà với nhân viên chăm sóc Khách hàng.'
       ];
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
         label.textContent = 'Đã sao chép phương án';
       } catch { label.textContent = 'Chưa sao chép được'; }
-      setTimeout(() => { label.textContent = 'Sao chép phương án Zalo'; }, 2200);
+      setTimeout(() => { label.textContent = 'Sao chép phương án gửi Khách Hàng'; }, 2200);
     });
 
     byId('copy-zalo-btn').addEventListener('click', async () => {
