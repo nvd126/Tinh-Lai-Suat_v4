@@ -751,7 +751,7 @@ button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .gain-row { display:flex; justify-content:space-between; gap:10px 18px; align-items:center; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--line); }
 .gain-row > div { flex:1 1 220px; }
 #hero-gain { display:block; color:var(--accent); font-size:16px; line-height:1.4; }
-#hero-baseline { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; }
+#hero-baseline, #hero-flow-note { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; }
 #estimate { scroll-margin-top:8px; }
 #estimate .hero-top > div:first-child { flex:1; }
 #estimate .yield-badge { max-width:100%; }
@@ -1080,6 +1080,25 @@ tfoot td { font-weight: 700; border-bottom: 0; }
   .fx-ripple, .fx-counter-trail { display: none !important; }
   .fx-counter-reel { transform: none !important; }
 }
+#execution { padding: 0 var(--pad); }
+#execution summary { display:flex; align-items:center; gap:12px; cursor:pointer; padding:16px 0; font-size:15px; font-weight:700; color:var(--accent); }
+#execution summary::-webkit-details-marker { display:none; }
+#execution summary::after { content:""; border:solid currentColor; border-width:0 2px 2px 0; width:9px; height:9px; transform:rotate(45deg); margin:0 5px 4px auto; }
+#execution[open] summary::after { transform:rotate(225deg); margin-bottom:-4px; }
+.flow-inner { padding:0 0 14px; font-size:13px; }
+.flow-inner p { margin:4px 0 10px; color:var(--muted); line-height:1.5; }
+#flow-steps { list-style:none; padding:0; margin:10px 0; }
+#flow-steps li { margin-bottom:10px; padding:14px; border-radius:var(--radius-md); background:var(--recessed-background); box-shadow:var(--inset-shadow); }
+.step-title, .flow-check>div { display:flex; gap:6px; flex-wrap:wrap; align-items:baseline; justify-content:space-between; font-weight:700; }
+.step-title strong {font-size:16px; color:var(--accent);}
+.step-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr)); gap:8px; font-size:12px; color:var(--muted); }
+.step-fields b {display:block; font-size:13px; color:var(--ink); margin-top:3px; overflow-wrap:anywhere;}
+.step-fields span:last-child b {color:var(--accent);}
+.flow-check>div {padding:7px 0; font-weight:400;}
+.flow-check>div:last-child {color:var(--accent); font-weight:700; border-top:1px solid var(--line);}
+#strategy-one-card .strategy-metric {flex-wrap:wrap;}
+#strategy-one-card .strategy-metric strong {margin-left:auto;}
+@media(max-width:650px){#execution{padding:0 14px;}#execution summary{font-size:14px;} .step-fields{grid-template-columns:repeat(2,minmax(0,1fr));} .flow-check strong {margin-left:auto;}}
   </style>
 </head>
 <body>
@@ -1335,7 +1354,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
               <div class="field">
                 <div class="field-header">
-                  <label for="extra-amount" class="field-label">Số tiền chi thêm (vào Sổ 2)</label>
+                  <label for="extra-amount" class="field-label">Số tiền chi thêm</label>
                   <span class="field-meta">Mặc định 0 đ</span>
                 </div>
                 <div class="money-wrap">
@@ -1348,7 +1367,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <button type="button" class="chip" data-extra="100000000">100 tr</button>
                   <button type="button" class="chip" data-extra="500000000">500 tr</button>
                 </div>
-                <p id="extra-amount-hint" class="hint">Khi gửi nguyên khoản, tiền chi thêm được cộng vào Sổ 2 nếu đủ điều kiện. Khi tối ưu, tiền này được gộp vào vốn để chia sổ ngay từ đầu.</p>
+                <p id="extra-amount-hint" class="hint">Khi gửi nguyên khoản, tiền chi thêm được gộp cùng lãi và quà đầu tiên. Khi tối ưu, số tiền này được đưa vào vốn ngay từ đầu.</p>
 
                 <label class="toggle-card" id="existing-toggle-card" for="existing-additional">
                   <span class="toggle-text">
@@ -1394,6 +1413,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <div>
                     <strong id="hero-gain" aria-live="polite">—</strong>
                     <span id="hero-baseline"></span>
+                    <span id="hero-flow-note"></span>
                   </div>
                   <button id="copy-opt" class="copy-text-btn btn-sm" type="button"><span id="copy-opt-label" aria-live="polite">Sao chép phương án gửi Khách Hàng</span></button>
                 </div>
@@ -1407,15 +1427,29 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     <strong id="date-range">—</strong>
                   </div>
                   <div class="kpi-item">
-                    <span>Số ngày · Sổ mở ban đầu</span>
+                    <span>Số ngày · Tổng số sổ</span>
                     <strong><span id="days">—</span> · <span id="book-count">—</span></strong>
                   </div>
                   <div class="kpi-item gold-tint">
-                    <span>Tổng nhận cuối kỳ</span>
+                    <span>Gốc các sổ + tiền dư</span>
                     <strong id="hero-final-total">—</strong>
                   </div>
                 </div>
               </section>
+
+              <details class="glass-card" id="execution" hidden>
+                <summary><span>Xem cách thực hiện</span><span class="pill-tag" id="flow-count">—</span></summary>
+                <div class="flow-inner">
+                  <p>Vốn ban đầu <strong id="flow-capital">—</strong>. Mở sổ theo thứ tự bên dưới. Sau mỗi lần mở, cộng lãi và quà vừa nhận vào tiền còn lại. Đủ 3 triệu đồng mới mở sổ tiếp theo.</p>
+                  <ol id="flow-steps"></ol>
+                  <div class="flow-check">
+                    <div><span>Gốc các sổ khi đáo hạn</span><strong id="flow-face">—</strong></div>
+                    <div><span>Tiền dư nhận ngay, dưới 3 triệu</span><strong id="flow-cash">—</strong></div>
+                    <div><span>Tổng giá trị nhận được</span><strong id="flow-net">—</strong></div>
+                  </div>
+                  <p>Tiền mở các sổ đã bao gồm phần lãi và quà tái gửi. Chỉ cần chuẩn bị vốn ban đầu. Giữ riêng tiền dư, không cộng lãi và quà thêm lần nữa khi đáo hạn.</p>
+                </div>
+              </details>
 
               <div id="split-area">
                 <section id="strategy-panel" class="card glass-card module-card" aria-labelledby="strategy-title">
@@ -1433,8 +1467,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                       <h3 id="strategy-one-title" style="margin:0 0 4px">Cùng số tiền và kỳ hạn</h3>
                       <p id="strategy-one-sub" class="module-lead" style="margin:0 0 10px"></p>
                       <div class="strategy-metric"><span>Gửi nguyên khoản</span><strong id="strategy-original">—</strong></div>
-                      <div class="strategy-metric"><span>Phương án tối ưu</span><strong id="strategy-one-benefit">—</strong></div>
-                      <div class="strategy-metric total"><span>Chênh lệch lãi + quà</span><strong id="strategy-gain">—</strong></div>
+                      <div class="strategy-metric"><span>Chia sổ độc lập (bản cũ)</span><strong id="strategy-independent">—</strong></div>
+                      <div class="strategy-metric"><span>Gộp vốn, lãi và quà</span><strong id="strategy-one-benefit">—</strong></div>
+                      <div class="strategy-metric total"><span>Tăng so với bản cũ</span><strong id="strategy-gain">—</strong></div>
                       <div class="strategy-metric"><span>Thưởng TM các sổ</span><strong id="strategy-tm">—</strong></div>
                       <div class="strategy-metric"><span>Quà Chương trình 2</span><strong id="strategy-bonus">—</strong></div>
                     </article>
@@ -1492,7 +1527,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           </div>
 
           <footer class="disclaimer">
-            <strong>Nguyên tắc &amp; Lưu ý miễn trừ trách nhiệm:</strong> Sổ tiếp theo chỉ được tính khi lãi của sổ liền trước đạt từ 3.000.000 đồng; nếu thấp hơn mức này thì dừng. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất gốc theo bảng ngày 22/12/2026 là 8,4%/năm. Lãi tính theo số ngày thực tế chia cho 365. Tỷ lệ quy đổi tính trên tổng vốn và bao gồm lãi tái gửi nếu đủ điều kiện. Quà chính tính theo từng sổ thuộc nhóm “Sản phẩm khác”. Chương trình 2 chỉ cộng quà cho kỳ hạn từ 6 đến dưới 12 tháng khi bật xác nhận số dư tăng so với ngày 30/11/2026. Đây là công cụ mô phỏng tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.
+            <strong>Nguyên tắc &amp; Lưu ý miễn trừ trách nhiệm:</strong> Mô phỏng nhận ngay lãi và quà từng sổ. Được gộp vốn dư, tiền lãi và tiền thưởng để mở sổ mới từ 3.000.000 đồng. Sổ tái gửi được tính thưởng theo cùng biểu. Tiền lãi từng sổ được làm tròn đến đồng. Lãi suất gốc theo bảng ngày 22/12/2026 là 8,4%/năm. Lãi tính theo số ngày thực tế chia cho 365. Tỷ lệ quy đổi tính trên tổng vốn và bao gồm lãi tái gửi nếu đủ điều kiện. Quà chính tính theo từng sổ thuộc nhóm “Sản phẩm khác”. Chương trình 2 chỉ cộng quà cho kỳ hạn từ 6 đến dưới 12 tháng khi bật xác nhận số dư tăng so với ngày 30/11/2026. Đây là công cụ mô phỏng tham khảo dựa trên thông số đang nhập, không phải cam kết lãi suất hay xác nhận ưu đãi của tổ chức nhận tiền gửi. Vui lòng kiểm tra lãi suất, thể lệ, điều kiện áp dụng và khả năng nhận quà trực tiếp với đơn vị cung cấp trước khi quyết định.
           </footer>
         </div>
 
@@ -1582,7 +1617,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <div><span>Cách phân bổ tối ưu</span><strong id="opt-plan-label">—</strong></div>
                   <div><span>Tổng lãi + quà</span><strong id="opt-benefit">—</strong></div>
                   <div class="opt-accent"><span>LS quy đổi / năm cao nhất</span><strong id="opt-yield">—</strong></div>
-                  <div class="opt-accent"><span>Tổng nhận cuối kỳ</span><strong id="opt-final">—</strong></div>
+                  <div class="opt-accent"><span>Gốc các sổ + tiền dư</span><strong id="opt-final">—</strong></div>
                 </div>
               </div>
 
@@ -1638,7 +1673,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     <option value="gift">Quà tặng</option>
                   </select>
                 </div>
-                <p class="pair-help" style="margin:0 0 12px">Chọn 2 phương án bất kỳ (gửi nguyên khoản, Phương án 1, 2, 3 hoặc các kỳ hạn đã tính). Nhấn <strong>Giữ cố định</strong> để giữ một kết quả khi thay đổi thông số.</p>
+                <p class="pair-help" style="margin:0 0 12px">Chọn hai kết quả để so sánh. Có thể chọn “Chia sổ độc lập (bản cũ)” để đối chiếu với cách gộp vốn, lãi và quà. Nhấn <strong>Giữ cố định</strong> để giữ một kết quả khi thay đổi thông số.</p>
                 <div class="pick-grid">
                   <div class="pick-panel">
                     <div class="pick-top" style="margin-bottom:10px">
@@ -2380,6 +2415,173 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const utcDay = d => Date.UTC(d.year, d.month - 1, d.day);
     const maturityDate = (start, months) => addMonths(start, months);
 
+    // A book is funded before any of its interest or gifts become available.
+    function bookInterest(v, rateDays) {
+      const n = v * rateDays;
+      return Number.isSafeInteger(n) ? Math.round(n / 365000)
+        : Number((BigInt(v) * BigInt(rateDays) + 182500n) / 365000n);
+    }
+
+    function bookTerms(start, months, rate = selectedAnnualRate, bonus = existingAdditional) {
+      const end = maturityDate(start, months);
+      const days = Math.round((utcDay(end) - utcDay(start)) / 86400000);
+      const rateDays = Math.round(rate * 1000) * days;
+      function quote(v) {
+        const {base, additional} = giftBreakdown(v, months, bonus);
+        const interest = bookInterest(v, rateDays);
+        return {amount:v, interest, baseGift:base, additionalGift:additional, gift:base+additional,
+          benefit:interest+base+additional, days, end, months};
+      }
+      return {days, end, rateDays, quote};
+    }
+
+    // Whole opening deposit. The uncommitted supplement is available for book 2.
+    function rollWhole(amount, months, start, extra) {
+      const {days,end,quote} = bookTerms(start,months);
+      const interests = [];
+      let v=amount, gift=0, baseGift=0, additionalGift=0, total=0;
+      do {
+        const book=quote(v);
+        interests.push(book.interest);
+        total+=book.interest;
+        baseGift+=book.baseGift;
+        additionalGift+=book.additionalGift;
+        gift+=book.gift;
+        v=book.benefit+(interests.length===1?extra:0);
+      } while (v>=minimumInterest);
+      return {days,end,interests,interest:total,gift,baseGift,additionalGift,firstGift:quote(amount).baseGift};
+    }
+
+    function optimizeFlow(capital, months, start, independent, extra=0) {
+      const {rateDays, quote}=bookTerms(start,months);
+      const floor=minimumInterest, unit=strategyUnit;
+      const bands=[...new Set([...mainTiers(months).map(t=>t[0]),
+        ...(existingAdditional && bonusTerm(months)?GIFT_TIERS_ADDITIONAL.map(t=>t[0]):[])])]
+        .sort((a,b)=>b-a).map(quote);
+      let winner=null;
+      // Replay every candidate, rejecting an overdraft even inside a repeated group.
+      function replay(inputs) {
+        const parts=[];
+        let cash=capital, count=0, interest=0, baseGift=0, additionalGift=0, face=0;
+        function open(v,n=1) {
+          const b=quote(v), cost=v-b.benefit;
+          if (!Number.isSafeInteger(v) || v<=0 || (count && v<floor) ||
+              !Number.isSafeInteger(n) || n<1 || v+(n-1)*cost>cash || cost<=0) return false;
+          const before=cash;
+          cash-=cost*n;
+          face+=v*n; interest+=b.interest*n;
+          baseGift+=b.baseGift*n; additionalGift+=b.additionalGift*n;
+          const prev=parts[parts.length-1];
+          if (prev && prev.amount===v) {prev.count+=n;prev.after=cash;}
+          else parts.push({...b, count:n, before, after:cash});
+          count+=n;
+          return true;
+        }
+        for (const p of inputs) if(!open(p.amount,p.count))return;
+        while (!count || cash>=floor) if(!open(cash))return;
+        const gift=baseGift+additionalGift, benefit=interest+gift;
+        if (cash<0 || cash+face!==capital+benefit) return;
+        const plan={parts,amount:capital,months,interest,baseGift,additionalGift,gift,benefit,count,face,cash};
+        if(isBetterStrategy(plan,winner))winner=plan;
+      }
+      replay([]);
+      if (extra>0 && extra<capital) replay([{amount:capital-extra}]);
+      // Retain every original opening book, then pool all receipts.
+      replay(independent.parts);
+      // Very large amounts: batch the most productive repeated tier; leave a
+      // bounded final block for the full threshold search.
+      const head=[];
+      let initial=capital;
+      const efficient=bands.reduce((a,b)=> b.gift/b.amount>a.gift/a.amount?b:a);
+      if(initial>2000*unit){
+        const n=Math.floor((initial-1100*unit)/(efficient.amount-efficient.benefit));
+        if(n>0){
+          head.push({amount:efficient.amount,count:n});
+          initial-=n*(efficient.amount-efficient.benefit);
+        }
+      }
+      // For the same cumulative face value, the largest spendable balance
+      // dominates smaller ones. Only tier starts change the guaranteed gift.
+      const states=[{cash:initial, gift:0,count:0}];
+      let best=states[0];
+      for(let u=0;u<states.length;u++){
+        const prev=states[u];
+        if(!prev)continue;
+        if(prev.gift>best.gift || (prev.gift===best.gift && prev.count<best.count))best=prev;
+        for(const b of bands){
+          if(prev.cash<b.amount)continue;
+          const j=u+b.amount/unit, cash=prev.cash-b.amount+b.benefit;
+          const cur=states[j];
+          if(!cur || cash>cur.cash || (cash===cur.cash && prev.count+1<cur.count))
+            states[j]={cash,gift:prev.gift+b.gift,count:prev.count+1,prev,book:b};
+        }
+      }
+      const seq=[];
+      for(let p=best;p.book;p=p.prev)seq.push(p.book);
+      seq.sort((a,b)=>b.amount-a.amount);
+      const books=head.concat(seq.map(b=>({amount:b.amount,count:1})));
+      replay(books);
+      // Choose a final deposit to leave just enough for another book, or
+      // enough for the next book's interest to reach the 3M floor.
+      const thresholds=[floor,Math.round(floor*365000/rateDays)];
+      function close(prefix,available,lower,bonus){
+        for(const target of thresholds){
+          const guess=Math.round((available+bonus-target)*365000/(365000-rateDays));
+          for(const offset of [0,-1,1,-2,2]){
+            const v=guess+offset;
+            if(v<lower || v>available)continue;
+            const b=quote(v);
+            if(b.gift===bonus && available-v+b.benefit>=floor)replay([...prefix,{amount:v}]);
+          }
+        }
+      }
+      close(books,best.cash,floor,0);
+      if(seq.length){
+        const last=seq[seq.length-1];
+        close(books.slice(0,-1),best.cash+last.amount-last.benefit,last.amount,last.gift);
+      }
+      return winner;
+    }
+
+    function flowLabel(plan,showTerm=true) {
+      const groups=plan.parts.map(p=>(p.count>1?number(p.count)+' × ':'')+exactAmount(p.amount));
+      return groups.join(' → ')+(showTerm?' · '+plan.months+' tháng':'');
+    }
+    function renderExecution(plan) {
+      const holder=byId('execution');
+      holder.hidden=false;
+      const lines=[];
+      let index=0, principal=plan.amount;
+      for(const part of plan.parts) {
+        const repeat=part.count>30;
+        for(let k=0;k<part.count;k+=repeat?part.count:1){
+          const n=repeat?part.count:1;
+          const before=part.before-(part.amount-part.benefit)*k;
+          const after=before-(part.amount-part.benefit)*n;
+          const own=Math.min(principal,n*part.amount);
+          principal-=own;
+          const source=[own?money(own)+' vốn':'', n*part.amount>own?money(n*part.amount-own)+' từ lãi và quà':''].filter(Boolean).join(' + ');
+          const no=n===1?number(index+1):number(index+1)+'–'+number(index+n);
+          const face=(n>1?number(n)+' × ':'')+money(part.amount);
+          lines.push('<li><div class="step-title"><span>Sổ '+no+'</span><strong>'+face+'</strong></div>'+
+            '<p>'+source+'</p><div class="step-fields">'+
+            '<span>Có trước khi mở<b>'+money(before)+'</b></span>'+
+            '<span>Lãi nhận ngay<b>'+money(part.interest*n)+'</b></span>'+
+            '<span>Quà nhận ngay<b>'+money(part.gift*n)+'</b></span>'+
+            '<span>Còn sau khi mở<b>'+money(after)+'</b></span></div>'+
+            (repeat?'<p>Mở lần lượt từng sổ. Lãi và quà trên đây là tổng của cả nhóm.</p>':'')+'</li>');
+          index+=n;
+        }
+      }
+      byId('flow-steps').innerHTML=lines.join('');
+      byId('flow-count').textContent=number(plan.count)+' sổ';
+      byId('flow-capital').textContent=money(plan.amount);
+      byId('flow-face').textContent=money(plan.face);
+      byId('flow-cash').textContent=money(plan.cash);
+      byId('flow-net').textContent=money(plan.face+plan.cash);
+    }
+
+    // Benchmark only: original independent chains, with a gift on the initial book.
     function calculateDeposit(principal, months, startDate, annualRate = selectedAnnualRate, isExistingAdditional = existingAdditional, extraAmount = 0) {
       const end = maturityDate(startDate, months);
       const days = Math.round((utcDay(end) - utcDay(startDate)) / 86400000);
@@ -2390,9 +2592,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const interests = [];
       let current = principal, totalInterest = 0;
       for (let index = 0; index < 20; index += 1) {
-        const numerator = current * rateDays;
-        const interest = Number.isSafeInteger(numerator) ? Math.round(numerator / 365000)
-          : Number((BigInt(current) * BigInt(rateDays) + 182500n) / 365000n);
+        const interest = bookInterest(current, rateDays);
         interests.push(interest);
         totalInterest += interest;
         if (interest < minimumInterest) break;
@@ -2479,6 +2679,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     }
 
     function strategyPlanLabel(plan, showTerm = true) {
+      if(plan.face !== undefined)return flowLabel(plan,showTerm);
       const groups = [], map = new Map();
       plan.parts.forEach(part => {
         const key = `${part.amount}|${part.months}`;
@@ -2490,11 +2691,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         .map(g => `${g.count > 1 ? `${number(g.count)} sổ × ` : ''}${exactAmount(g.amount)}`).join(' + ');
       return allocation + (showTerm ? ` · ${groups[0].months} tháng` : '');
     }
-    const strategyMaturityLabel = plan => plan.parts.map(p => formatDate(p.end)).filter((d, i, arr) => arr.indexOf(d) === i).join(', ');
-    const strategyAnnualizedValue = plan => {
-      const wd = plan.parts.reduce((s, p) => s + p.days * p.amount * p.count, 0) / plan.amount;
-      return plan.benefit / plan.amount * 365 / wd * 100;
-    };
+    const strategyMaturityLabel = plan => formatDate(plan.parts[0].end);
+    // All books in a plan share the same dates. The denominator is external capital only.
+    const strategyAnnualizedValue = plan => plan.benefit / plan.amount * 365 / plan.parts[0].days * 100;
     const strategyAnnualizedPercent = plan => `${strategyAnnualizedValue(plan).toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
 
     function renderGiftMatrix(amount, months, isExistingAdditional) {
@@ -2562,11 +2761,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     }
 
     function renderStrategies(amount, startDate, requestedMonths) {
-      const allPlans = strategyTerms.map(months => ({ months, plan: buildBestSplitForTerm(amount, months, startDate) }));
-      const requestedPlan = allPlans.find(e => e.months === requestedMonths).plan;
+      const allPlans = strategyTerms.map(months => {
+        const independent=buildBestSplitForTerm(amount,months,startDate);
+        return {months,independent,plan:optimizeFlow(amount,months,startDate,independent,currentCalculation.extraAmount)};
+      });
+      const {plan:requestedPlan,independent}=allPlans.find(e => e.months === requestedMonths);
+      renderExecution(requestedPlan);
       const longerPlans = allPlans.filter(e => e.months > requestedMonths).map(e => e.plan);
       const bestLonger = longerPlans.reduce((best, cand) => isBetterStrategy(cand, best) ? cand : best, null);
-      strategyState = { amount, startDate, requestedMonths, requestedPlan, longerPlans, bestLonger, allPlans };
+      strategyState = { amount, startDate, requestedMonths, requestedPlan, independent, longerPlans, bestLonger, allPlans };
 
       byId('strategy-panel').hidden = false;
       byId('strategy-empty').hidden = true;
@@ -2593,10 +2796,12 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         return row;
       }));
 
-      byId('strategy-one-sub').textContent = 'Tổng lãi và quà ước tính trong kỳ';
-      byId('strategy-original').textContent = money(currentCalculation.totalWithGift);
-      byId('strategy-one-benefit').textContent = money(requestedPlan.benefit);
-      byId('strategy-gain').textContent = money(requestedPlan.benefit - currentCalculation.totalWithGift);
+      byId('strategy-one-sub').textContent = 'Tổng lãi + quà trong kỳ và tỷ lệ quy đổi mỗi năm';
+      const displayPlan = p => money(p.benefit)+' · '+strategyAnnualizedPercent(p);
+      byId('strategy-original').textContent = money(currentCalculation.totalWithGift)+' · '+currentCalculation.effectiveWithGift.toLocaleString('vi-VN',{minimumFractionDigits:4,maximumFractionDigits:4})+'%';
+      byId('strategy-independent').textContent = displayPlan(independent);
+      byId('strategy-one-benefit').textContent = displayPlan(requestedPlan);
+      byId('strategy-gain').textContent = money(requestedPlan.benefit-independent.benefit);
       byId('strategy-tm').textContent = money(requestedPlan.baseGift);
       byId('strategy-bonus').textContent = money(requestedPlan.additionalGift);
       byId('strategy-two-card').hidden = !longerPlans.length;
@@ -2623,7 +2828,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         `Kỳ hạn ${bestLonger.parts[0].months} tháng có tổng lãi và quà ${delta === 0 ? 'bằng' : (delta > 0 ? 'cao hơn' : 'thấp hơn') + ' ' + money(Math.abs(delta)) + ' so với'} kỳ hạn đang chọn.`;
       byId('strategy-one-card').classList.toggle('recommended', !longerPlans.length);
       byId('strategy-two-card').classList.toggle('recommended', Boolean(longerPlans.length));
-      byId('strategy-note').textContent = 'Bảng chọn tổng lãi và quà cao nhất trong các phương án đã tính cho kỳ hạn đã chọn. Nếu bằng nhau, bảng ưu tiên mở ít sổ hơn. Mỗi sổ được giả định nhận quà riêng. Vui lòng xác nhận điều kiện tại quầy.';
+      byId('strategy-note').textContent = 'So sánh tổng lãi và quà trên cùng vốn, kỳ hạn và lãi suất. Bản cũ tái gửi từng chuỗi riêng và chỉ thưởng sổ đầu mỗi chuỗi. Phương án gộp chọn kết quả cao nhất trong các cách đã thử, ưu tiên ít sổ hơn nếu bằng nhau. Tỷ lệ quy đổi tính trên vốn ban đầu.';
       return requestedPlan;
     }
 
@@ -2660,6 +2865,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         clearCapture();
         captureButtons.forEach(b => b.disabled = true);
         strategyState = null; currentCalculation = null;
+        byId('execution').hidden=true; byId('flow-steps').innerHTML='';
         error.textContent = amountInput.value.trim() ? 'Vui lòng kiểm tra số tiền gửi và số tiền chi thêm.' : 'Vui lòng nhập số tiền gửi.';
         amountInput.setAttribute('aria-invalid', 'true');
         byId('summary-section').hidden = true;
@@ -2684,7 +2890,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}|${selectedAnnualRate}|${existingAdditional}`) clearCapture();
 
       byId('summary-section').hidden = false;
-      const deposit = calculateDeposit(amount, months, start, selectedAnnualRate, existingAdditional, extraAmount);
+      const deposit = rollWhole(amount, months, start, extraAmount);
       const { gift, baseGift, additionalGift, interests } = deposit;
       const total = interests.reduce((s, v) => s + v, 0);
       const effective = total / availableAmount * 365 / days * 100;
@@ -2698,15 +2904,18 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
       const plan = renderStrategies(availableAmount, start, months);
       const gain = plan.benefit - totalWithGift;
-      const label = strategyPlanLabel(plan, false);
       byId('opt-title').textContent = `Phương án tối ưu · ${exactAmount(plan.amount)} · ${months} tháng`;
-      byId('hero-plan').textContent = plan.count === 1
-        ? `Gửi 1 sổ · ${label}`
-        : plan.parts.every(p => p.amount === plan.parts[0].amount) ? label : `${number(plan.count)} sổ · ${label}`;
+      const first=plan.parts[0];
+      const lead=(first.count>1 ? number(first.count)+' sổ × ' : '1 sổ × ')+exactAmount(first.amount);
+      const following=plan.count-first.count;
+      byId('hero-plan').textContent=following ? lead+' → mở tiếp '+number(following)+' sổ' : lead;
+      byId('hero-flow-note').textContent=plan.cash
+        ? 'Đáo hạn '+money(plan.face)+' · Tiền dư nhận ngay '+money(plan.cash)
+        : 'Gốc các sổ khi đáo hạn '+money(plan.face);
       byId('gain-row').hidden = false;
       byId('hero-gain').textContent = gain > 0
         ? `Tăng ${money(gain)} so với gửi nguyên khoản`
-        : 'Gửi nguyên khoản cho kết quả cao nhất';
+        : 'Gửi nguyên khoản và tái gửi cũng đạt mức này';
       byId('hero-baseline').textContent = (gain > 0 ? `Lãi + quà khi gửi nguyên khoản · ${money(totalWithGift)}` : 'Chia nhỏ không làm tăng tổng lãi và quà.')
         + (extraAmount ? ` Đã gộp ${money(extraAmount)} chi thêm vào vốn tối ưu.` : '');
       byId('hero-with-gift').textContent = number(plan.benefit);
@@ -2715,9 +2924,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('total').textContent = number(plan.interest);
       byId('hero-gift').textContent = money(plan.gift);
       // Isolate the first book and TM from reinvestment, extra deposits and Program 2.
-      const firstYield = (interests[0] + baseGift) / amount * 365 / days * 100;
+      const firstYield = (interests[0] + deposit.firstGift) / amount * 365 / days * 100;
       byId('base-rate-label').textContent = formatRate(selectedAnnualRate) + '/năm';
-      byId('base-tm').textContent = money(baseGift);
+      byId('base-tm').textContent = money(deposit.firstGift);
       byId('base-yield').textContent = firstYield.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + '%/năm';
       byId('baseline-interest').textContent = money(total);
       byId('baseline-percent').textContent = effectiveWithGiftText;
@@ -2755,6 +2964,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const picks = ['A', 'B'].map((key, index) => {
       const select = byId('pick-' + key), pin = byId('pin-' + key);
       select.add(new Option('Gửi nguyên khoản', 'main'));
+      select.add(new Option('Chia sổ độc lập (bản cũ)', 'independent'));
       select.add(new Option('Phương án 1 · Lãi đơn', 'quick'));
       select.add(new Option('Phương án 2 · Tối ưu chia sổ (đang chọn)', 'optimal'));
       select.add(new Option('Phương án 3 · Lãi đơn tự nhập %', 'custom'));
@@ -2780,6 +2990,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (source === 'custom') return customResult;
       const c = currentCalculation; if (!c) return null;
       if (source === 'main') return { amount: c.availableAmount, months: c.months, rate: c.annualRate, days: c.days, interest: c.total, gift: c.gift, benefit: c.totalWithGift, final: c.finalTotal };
+      if (source==='independent') {
+        const p=strategyState.independent;
+        return {amount:p.amount,months:c.months,rate:c.annualRate,days:c.days,interest:p.interest,gift:p.gift,benefit:p.benefit,final:p.amount+p.benefit,yieldLabel:strategyAnnualizedPercent(p),planLabel:strategyPlanLabel(p,false)};
+      }
       const item = strategyState?.allPlans.find(e => e.months === Number(source));
       if (!item) return null;
       const plan = item.plan;
@@ -2848,7 +3062,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         if (refreshPair) renderPair();
         return;
       }
-      const planLabel = strategyPlanLabel(plan);
+      const planLabel = 'Mở lần lượt · ' + strategyPlanLabel(plan);
       const yieldLabel = strategyAnnualizedPercent(plan);
       const finalVal = plan.amount + plan.benefit;
       byId('opt-plan-meta').textContent = `${compactMoney(plan.amount)} · ${c.months} tháng · ${formatRate(c.annualRate)}/năm`;
@@ -2898,7 +3112,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         `• Tổng lãi ước tính: ${money(plan.interest)}`,
         `• Tổng quà: ${money(plan.gift)}`,
         `• Tổng lãi + quà: ${money(plan.benefit)}`,
-        `• Tổng nhận cuối kỳ: ${money(plan.amount + plan.benefit)}`,
+        `• Tổng nhận cuối kỳ: ${money(plan.amount + plan.benefit)}${plan.cash ? ` (gồm ${money(plan.cash)} đã nhận trước)` : ''}`,
         'Số liệu có thể thay đổi theo thời điểm. Vui lòng xác nhận lãi suất và quà với nhân viên chăm sóc Khách hàng.'
       ];
       try {
@@ -2920,7 +3134,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         `• Quà tặng ước tính: ${money(c.gift)}${c.additionalGift ? ` (gồm quà Chương trình 2 do tăng số dư so với 30/11/2026 là ${money(c.additionalGift)})` : ''}`,
         `• Tổng lãi + quà: ${money(c.totalWithGift)}`,
         `• Lãi các sổ + quà quy đổi/năm: ${c.effectiveWithGift.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`,
-        `• Tổng nhận cuối kỳ dự kiến: ${money(c.finalTotal)}`,
+        `• Tổng giá trị dự kiến gồm tiền dư: ${money(c.finalTotal)}`,
         '(Số liệu tham khảo tại thời điểm tính, vui lòng xác nhận theo thể lệ chính thức tại quầy.)',
       ];
       const btn = byId('copy-zalo-btn'), lbl = byId('copy-zalo-label');
@@ -3003,22 +3217,23 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         const h = 112 + rows.length * 72;
         block(h, () => { panel(48, 0, 984, h, 32); heading('Thông tin khoản gửi', 'calendar', number(c.days) + ' ngày'); rows.forEach(([k, v], i) => { if (i) rule(90, 92 + i * 72, 900); pair(k, v, 128 + i * 72); }); });
         const bh = c.additionalGift ? 64 : 0;
-        block(370 + bh, () => { panel(48, 0, 984, 370 + bh, 32); heading('Kết quả ước tính', 'chart'); totals(c.total, c.gift, 104); if (c.additionalGift) { text('Trong đó, quà Chương trình 2', 90, 282, 28, 400, soft, 540); text(money(c.additionalGift), 990, 282, 30, 700, dark, 350, 'right'); } rule(90, 264 + bh, 900); pair('Tổng nhận cuối kỳ', money(c.finalTotal), 312 + bh, true); });
+        block(370 + bh, () => { panel(48, 0, 984, 370 + bh, 32); heading('Kết quả ước tính', 'chart'); totals(c.total, c.gift, 104); if (c.additionalGift) { text('Trong đó, quà Chương trình 2', 90, 282, 28, 400, soft, 540); text(money(c.additionalGift), 990, 282, 30, 700, dark, 350, 'right'); } rule(90, 264 + bh, 900); pair('Tổng gồm tiền dư', money(c.finalTotal), 312 + bh, true); });
       }
       function strategy() {
         const { amount, requestedMonths, requestedPlan: chosen, longerPlans, bestLonger } = plan;
         masthead('Phương án tối ưu');
         hero('Lãi + quà · ' + requestedMonths + ' tháng', number(chosen.benefit) + ' VNĐ', strategyAnnualizedPercent(chosen), 'Quy đổi / năm');
         function allocation(entry, selected, recommended) {
-          const lines = wrap(strategyPlanLabel(entry), 898, 30, 600), start = 124 + lines.length * 41, rows = [];
+          const lines = wrap('Mở lần lượt '+number(entry.count)+' sổ · '+strategyPlanLabel(entry,false), 898, 30, 600), start = 124 + lines.length * 41, rows = [];
           if (selected) {
             rows.push(['Ngày gửi', formatDate(c.start)], ['Tổng vốn · Lãi suất năm', `${money(amount)} · ${formatRate(c.annualRate)}`], ['Ngày đáo hạn dự kiến', strategyMaturityLabel(entry)]);
+            rows.push(['Gốc các sổ khi đáo hạn',money(chosen.face)],['Tiền dư nhận ngay',money(chosen.cash)]);
             if (chosen.benefit > c.totalWithGift) rows.push(['Tăng so với gửi nguyên khoản', money(chosen.benefit - c.totalWithGift)]);
           }
           rows.push(['Tổng lãi + quà ước tính', money(entry.benefit)]);
           if (!selected) rows.push(['Lãi + quà quy đổi / năm', strategyAnnualizedPercent(entry)]);
           const top = start + (selected ? 156 : 0), h = top + 66 * rows.length + 105;
-          block(h, () => { panel(48, 0, 984, h, 32); heading('Kỳ hạn ' + entry.parts[0].months + ' tháng', selected ? 'stack' : 'calendar', selected ? 'Đang chọn' : recommended ? 'Nên cân nhắc' : ''); lines.forEach((l, i) => text(l, 90, 115 + 41 * i, 30, 600, ink, 898)); if (selected) totals(entry.interest, entry.gift, start + 7); rows.forEach(([k, v], i) => pair(k, v, top + 33 + i * 66)); rule(90, h - 93, 900); pair('Tổng nhận cuối kỳ', money(entry.amount + entry.benefit), h - 46, true); });
+          block(h, () => { panel(48, 0, 984, h, 32); heading('Kỳ hạn ' + entry.parts[0].months + ' tháng', selected ? 'stack' : 'calendar', selected ? 'Đang chọn' : recommended ? 'Nên cân nhắc' : ''); lines.forEach((l, i) => text(l, 90, 115 + 41 * i, 30, 600, ink, 898)); if (selected) totals(entry.interest, entry.gift, start + 7); rows.forEach(([k, v], i) => pair(k, v, top + 33 + i * 66)); rule(90, h - 93, 900); pair('Gốc các sổ + tiền dư', money(entry.amount + entry.benefit), h - 46, true); });
         }
         allocation(chosen, true, false);
         if (longerPlans.length && kind === 'full') {
@@ -3031,7 +3246,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (kind !== 'strategy') statement();
       footer(kind === 'standard'
         ? 'Kết quả mô phỏng chỉ mang tính tham khảo. Vui lòng xác nhận lãi suất, quà tặng và thể lệ tại Chi nhánh Thăng Long.'
-        : 'Quà tặng được tính riêng cho từng sổ. Kết quả chỉ mang tính tham khảo. Vui lòng xác nhận lãi suất và thể lệ tại Chi nhánh Thăng Long.');
+        : 'Lãi và quà nhận ngay được tái gửi. Tổng giá trị gồm gốc các sổ và tiền dư giữ riêng. Vui lòng xác nhận lãi suất và thể lệ tại Chi nhánh Thăng Long.');
       canvas.height = height; g.fillStyle = bg; g.fillRect(0, 0, canvas.width, height);
       sections.forEach(paint => paint());
       return canvas;
