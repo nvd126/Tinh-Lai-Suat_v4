@@ -1087,18 +1087,212 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 #execution[open] summary::after { transform:rotate(225deg); margin-bottom:-4px; }
 .flow-inner { padding:0 0 14px; font-size:13px; }
 .flow-inner p { margin:4px 0 10px; color:var(--muted); line-height:1.5; }
-#flow-steps { list-style:none; padding:0; margin:10px 0; }
-#flow-steps li { margin-bottom:10px; padding:14px; border-radius:var(--radius-md); background:var(--recessed-background); box-shadow:var(--inset-shadow); }
-.step-title, .flow-check>div { display:flex; gap:6px; flex-wrap:wrap; align-items:baseline; justify-content:space-between; font-weight:700; }
-.step-title strong {font-size:16px; color:var(--accent);}
-.step-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr)); gap:8px; font-size:12px; color:var(--muted); }
-.step-fields b {display:block; font-size:13px; color:var(--ink); margin-top:3px; overflow-wrap:anywhere;}
-.step-fields span:last-child b {color:var(--accent);}
+.round-panel,#execution{min-width:0;container-type:inline-size}
+.round-panel{padding:14px var(--pad);display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.round-mode{flex:1 1 207px}
+.round-mode label,.round-line strong{font-size:14px;font-weight:700;color:var(--accent)}
+#rounding-mode{margin-top:5px;height:40px;font-size:14px}
+#round-compare{flex:3 1 318px;min-width:0}
+.round-line,.flow-head,.flow-check>div,.eq-row,.step-title{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;justify-content:space-between}
+.round-line b{color:var(--interest);font-weight:700}
+#round-base,#round-note,#round-hint,.flow-head{color:var(--muted);font-size:12.5px;line-height:1.5;margin:3px 0 0}
+#round-hint{flex:1 0 100%;width:100%;border-top:1px solid var(--line);padding-top:8px}
+.flow-head strong,.step-title strong,.flow-subtitle{font-weight:700;color:var(--accent);font-size:15px}
+.flow-head span:empty{display:none}
+.ledger-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto;margin-top:12px}
+.book-ledger,.eq-row,.flow-check{font-variant-numeric:tabular-nums}
+.book-ledger{font-size:clamp(12px,1.6cqw,14px);line-height:1.5}
+.book-ledger :is(th,td){text-align:right;padding:11px clamp(4px,.9cqw,12px);white-space:nowrap;letter-spacing:-.015em}
+.book-ledger th{font-size:12px}
+.book-ledger th:first-child{text-align:left}
+.book-ledger tbody th{background:none;color:var(--ink)}
+.book-ledger tbody th span{display:none}
+.book-ledger .open-book{font-weight:750;color:var(--accent);background:var(--success-bg)}
+.book-ledger .after-book{color:var(--interest);font-weight:700}
+.book-ledger tfoot :is(td,th){border:0;color:var(--accent)}
+.book-ledger .repeat-books{white-space:normal;text-align:left}
+.flow-subtitle{margin:16px 0 9px}
+#flow-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 14px}
+#flow-steps li{padding:13px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--raised-background)}
+.step-title{justify-content:flex-start;align-items:center;gap:6px 9px;margin-bottom:8px}
+.step-title>span{font-size:12px;line-height:1.5;padding:3px 9px;border-radius:7px;background:var(--action-face);color:var(--action-ink);font-weight:700}
+.step-title strong{font-size:14px}
+.eq-row{line-height:1.4;padding:4px 3px;color:var(--muted);gap:1px 4px}
+.eq-row b{display:inline-block;width:19px;color:var(--accent);font-weight:750}
+.eq-row strong{font-weight:600;color:var(--ink);margin-left:auto}
+.eq-row.sum{border-top:1px solid var(--line);margin-top:3px;padding-block:7px 5px;font-weight:700;color:var(--accent)}
+.eq-row.pay{color:var(--interest);background:var(--success-bg);padding:6px 5px;border-radius:6px;margin-block:3px;font-weight:700}
+.eq-row:is(.sum,.pay) strong{font-weight:750;color:var(--accent)}
+#flow-steps li p{margin:7px 3px 0;font-size:12.5px}
+.flow-check{border-top:1px solid var(--line)}
+.flow-check strong{margin-left:auto;overflow-wrap:anywhere;text-align:right}
+@container (max-width:760px){
+  .book-ledger :is(th,td){font-size:12px;padding:9px 4px}
+}
+@container (max-width:640px){
+  #flow-steps{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:613px){
+  .ledger-wrap{border:none;border-radius:0}
+  .book-ledger,.book-ledger tbody,.book-ledger tfoot{display:block}
+  .book-ledger thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .book-ledger tr{display:block;border-radius:12px;overflow:hidden;margin-bottom:8px;border:1px solid var(--line)}
+  .book-ledger :is(td,th){display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;border:0;padding:5px 10px;font-size:13px}
+  .book-ledger tbody th,.book-ledger tfoot th{display:block;background:var(--well);font-size:14px}
+  .book-ledger tbody th span{display:inline}
+  .book-ledger td[data-label]::before{content:attr(data-label);font-weight:500;color:var(--muted)}
+  .book-ledger td.skip-total{display:none}
+  .book-ledger .repeat-books{display:block}
+  .book-ledger tfoot{border-radius:12px}
+  .book-ledger .after-book{border-top:1px solid var(--line)}
+}
+/* Reserve the full workspace for the table on laptop screens. */
+@media(min-width:1181px) and (max-width:1540px){
+  .workspace>.results-stack{display:contents}
+  .workspace>#setup{grid-column:1;grid-row:1/3}
+  .workspace #estimate,.workspace .round-panel{grid-column:2}
+  .workspace #execution,.workspace #split-area,.workspace #advisor-box,.workspace #summary-section{grid-column:1/-1}
+  .workspace .round-panel{align-self:stretch;align-content:center}
+}
+@media(max-width:1180px){
+  .workspace{grid-template-columns:minmax(0,1fr)}
+}
+
 .flow-check>div {padding:7px 0; font-weight:400;}
 .flow-check>div:last-child {color:var(--accent); font-weight:700; border-top:1px solid var(--line);}
 #strategy-one-card .strategy-metric {flex-wrap:wrap;}
 #strategy-one-card .strategy-metric strong {margin-left:auto;}
-@media(max-width:650px){#execution{padding:0 14px;}#execution summary{font-size:14px;} .step-fields{grid-template-columns:repeat(2,minmax(0,1fr));} .flow-check strong {margin-left:auto;}}
+@media(max-width:650px){#execution{padding:0 14px;}#execution summary{font-size:14px;} .flow-check strong {margin-left:auto;}}
+/* Compare the three deposits in one row whenever the usable pane is wide enough. */
+#pane-compare{container:comparison / inline-size;min-width:0;grid-template-columns:minmax(0,1fr)}
+#compare-panel{width:100%;max-width:1380px;min-width:0;justify-self:center;padding:14px;line-height:1.35}
+#compare-panel .card-head{margin-bottom:10px}
+#compare-panel .export-results{background:var(--action-face);color:var(--action-ink);min-height:32px;padding:6px 11px;gap:6px;font-size:12.5px}
+#compare-panel .export-results:disabled{opacity:.55;cursor:default}
+.compare-stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.compare-block{display:flex;flex-direction:column;padding:12px;min-width:0;gap:9px}
+.compare-block-head{margin:0;gap:5px;min-height:28px}
+.compare-block-title{gap:6px;font-size:14px}
+.method-badge{padding:4px 8px;line-height:1.25}
+#compare-panel .sync-btn,#compare-panel .pick-top button{font-size:12px;min-height:28px;line-height:1.2;padding:5px 8px;white-space:nowrap}
+#compare-panel .sync-btn{box-shadow:none;background:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding-inline:0}
+#compare-panel .sync-btn:hover{color:var(--interest)}
+#compare-method-2{border-color:var(--interest);background:linear-gradient(var(--success-bg),transparent),var(--raised-background)}
+.opt-count{color:var(--interest);font-weight:700;font-size:13px}
+#compare-panel .compare-fields,.opt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px;align-items:end;margin-bottom:auto}
+.compare-fields>.field:first-child,.opt-fields>div:first-child{grid-column:1/-1}
+#compare-panel .field-label,.opt-fields span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 3px!important}
+#compare-panel .field,#compare-panel input,#compare-panel select,.pick-panel{min-width:0}
+#compare-panel .native-select,#compare-panel input,.opt-fields strong{font-size:14px;height:34px;line-height:1.3;padding:5px 9px;border-radius:9px;font-variant-numeric:tabular-nums}
+#compare-panel .native-select{padding-inline:6px}
+#compare-panel input[data-money]{padding-right:42px;font-size:16px}
+#compare-panel #custom-rate{padding-right:28px}
+#compare-panel .unit{right:9px}
+.opt-fields strong{display:flex;align-items:center;overflow-wrap:anywhere;background:var(--recessed-background);color:var(--accent);font-size:14px;letter-spacing:-.02em;padding:4px 7px}
+#opt-plan-meta{font-size:16px}
+#opt-yield{font-size:17px;color:var(--interest)}
+#compare-panel .quick-summary{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;box-shadow:none;border-radius:0;background:none;border-top:1px solid var(--line);margin:0;padding:8px 0 0}
+.quick-summary>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 4px;align-items:baseline}
+.quick-summary strong{font-size:15px;margin-left:auto;overflow-wrap:anywhere}
+.quick-summary>div:last-child strong{font-size:17px;letter-spacing:-.02em}
+.quick-summary span{font-size:12.5px}
+.compare-detail,.pair-section{grid-column:1/-1;min-width:0}
+.compare-detail{font-size:12.5px;color:var(--muted);padding-inline:2px}
+.compare-detail summary{cursor:pointer;font-weight:600;color:var(--accent);width:fit-content}
+#opt-plan-label{margin:6px 0;overflow-wrap:anywhere}
+.pair-section{margin:0;padding-top:9px}
+.pair-heading{justify-content:flex-start;margin:0 0 8px;gap:8px}
+#compare-panel .pair-heading label{font-size:14px;color:var(--ink);font-weight:700;margin:0!important}
+#compare-panel #pair-metric{width:157px;height:32px;font-size:13px}
+#save-pair{margin-left:auto}
+.pick-grid{gap:10px}
+.pick-panel{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 9px;box-shadow:none;border:1px solid var(--line)}
+.pick-top{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+#compare-panel .pick-top select{height:32px;font-size:13px;box-shadow:none;background:var(--raised-background);border-color:var(--line);text-overflow:ellipsis}
+.pick-info{margin:0;font-size:12.5px}
+.pick-value{font-size:19px;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%}
+.difference{margin-top:9px;padding:10px 14px;gap:5px}
+.difference>div{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;font-size:13.5px}
+.difference strong{font-size:23px;overflow-wrap:anywhere}
+#pair-context,#export-error{margin:6px 0 0;font-size:12.5px}
+#pair-context:empty,#export-error:empty{display:none}
+@container comparison (max-width:920px){
+  #compare-panel{padding:10px}
+  .compare-block{padding:9px;gap:7px}
+  .compare-stack{gap:8px}
+  .compare-block-title{font-size:13px;gap:4px}
+  .method-badge{font-size:11px;padding:4px 6px}
+  #compare-panel .sync-btn{font-size:11px}
+  .quick-summary>div:last-child strong,.pick-value{font-size:15px}
+  .quick-summary strong{font-size:14px}
+  .quick-summary span,#compare-panel .field-label,.opt-fields span,.pick-info{font-size:12px}
+  #opt-base{font-size:12px;padding:3px}
+  .pick-panel{padding:8px}
+  .pick-top{gap:5px}
+}
+@container comparison (min-width:500px) and (max-width:589px){
+  .compare-stack{grid-template-columns:minmax(0,1fr)}
+  .compare-block{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5px 10px}
+  .compare-block-head{grid-column:1/-1;min-height:24px}
+  #compare-panel .quick-summary{border:0;padding:0}
+  .pick-panel{display:block}
+  .pick-info{margin:6px 0}
+  .pick-top{grid-template-columns:auto minmax(0,1fr)}
+  .pick-top button{grid-column:2}
+  .pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container comparison (max-width:499px){
+  .compare-stack,.pick-grid,.pick-panel{grid-template-columns:minmax(0,1fr)}
+  .compare-block{padding:12px;gap:10px}
+  #compare-panel .card-title{font-size:15px}
+  #compare-panel .export-results{font-size:12px;padding:6px 8px;min-height:36px}
+  #compare-panel .sync-btn,#compare-panel .pick-top button{font-size:12px;min-height:34px}
+  #compare-panel input,#compare-panel .native-select,.opt-fields strong{height:39px;font-size:16px}
+  #compare-panel #opt-base{font-size:13px;padding-left:6px}
+  #compare-panel #pair-metric{order:3;width:100%!important;height:37px}
+  #compare-panel .pick-top select{height:38px}
+  .pick-top{grid-template-columns:auto 1fr;gap:6px}
+  .pick-top button{justify-self:end}
+  .pick-top select{grid-row:2;grid-column:1/-1}
+  .pick-info span{display:inline}
+  .pick-info span+span:before{content:' · '}
+  .pick-value{font-size:18px}
+  .difference{padding:10px 12px}
+  .difference>div{display:grid;gap:2px}
+  .difference strong{font-size:20px}
+}
+
+@container comparison (min-width:590px) and (max-width:719px){
+  .compare-block-head{display:grid;gap:1px;justify-items:start;min-height:47px}
+  .compare-block-title{font-size:12px}
+  #compare-panel .sync-btn{min-height:23px;padding-block:2px}
+  #compare-panel .native-select,#compare-panel input{font-size:12px;padding-inline:3px}
+  #compare-panel input[data-money],#opt-plan-meta{font-size:14px;padding-left:5px}
+  #compare-panel .compare-fields,.opt-fields{gap:6px 4px}
+  #opt-base{font-size:11px}
+  #opt-yield{font-size:14px}
+  .opt-fields span{font-size:11px}
+  .quick-summary>div{display:grid;gap:1px}
+  .quick-summary strong{margin:0}
+  .pick-panel{grid-template-columns:minmax(0,1fr)}
+  #compare-panel .pick-top select,#compare-panel .pick-top button{font-size:11px;padding-inline:4px}
+}
+@container comparison (min-width:720px) and (max-width:1050px){
+  .compare-block-head{gap:3px}
+  #compare-panel .sync-btn{font-size:11px}
+  .compare-block-title{font-size:13px}
+  #opt-base{font-size:12px;padding-inline:3px}
+}
+@container comparison (min-width:500px) and (max-width:650px){
+  #compare-panel #pair-metric{width:150px!important;min-width:0!important}
+}
+@container comparison (max-width:379px){
+  #compare-panel .card-head{gap:5px}
+  #compare-panel .card-title{font-size:14px}
+  #compare-panel .card-title svg{display:none}
+  #compare-panel .export-results{font-size:11.5px}
+}
+
   </style>
 </head>
 <body>
@@ -1132,9 +1326,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
               <span class="nav-label">So sánh</span>
             </button>
-            <button class="nav-button" id="nav-gifts" type="button" role="tab" aria-label="Biểu quà tặng & Xuất phiếu ảnh" title="Biểu quà tặng & Xuất phiếu ảnh" aria-selected="false" data-view="gifts">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 9 4 3 7 3s5 6 5 6c8 0 8-6 5-6s-5 6-5 6"/></svg>
-              <span class="nav-label">Quà &amp; Ảnh</span>
+            <button class="nav-button" id="nav-gifts" type="button" role="tab" aria-label="Xuất phiếu ảnh" title="Xuất phiếu ảnh" aria-selected="false" data-view="gifts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              <span class="nav-label">Xuất ảnh</span>
             </button>
           </div>
         </div>
@@ -1223,7 +1417,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         <div class="sub-menu-content">
           <div class="sub-menu-items" id="sub-menu-items"></div>
           <button type="button" class="quick-result-box" id="quick-result-jump">
-            <span>Lãi + quà tối ưu</span>
+            <span>Lãi + quà dự kiến</span>
             <strong id="mini-total" aria-live="polite">—</strong>
           </button>
         </div>
@@ -1244,7 +1438,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               </summary>
               <div class="campaign-banner-body">
                 <span><strong>Nhóm “Sản phẩm khác”</strong> có mức quà chính theo số tiền trên từng sổ và kỳ hạn. Chương trình 2 cộng quà từ 500 triệu đồng mỗi sổ cho khách hàng có số dư tăng so với ngày 30/11/2026, áp dụng từ 6 đến dưới 12 tháng. Vui lòng xác nhận điều kiện và thời gian áp dụng tại quầy.</span>
-                <button type="button" class="btn-link-subtle btn-sm" id="jump-gift-btn">Xem biểu quà ↓</button>
               </div>
             </details>
           </aside>
@@ -1261,7 +1454,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               </div>
 
               <button type="button" class="mobile-quick-result" id="mobile-quick-result">
-                <span>Lãi + quà tối ưu</span>
+                <span>Lãi + quà dự kiến</span>
                 <strong id="mobile-mini-total" aria-live="polite">—</strong>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
@@ -1437,16 +1630,47 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                 </div>
               </section>
 
-              <details class="glass-card" id="execution" hidden>
+              <section class="glass-card round-panel" aria-label="Chế độ làm tròn số tiền mở sổ">
+                <div class="round-mode">
+                  <label for="rounding-mode">Số tiền mỗi sổ</label>
+                  <select class="native-select" id="rounding-mode" autocomplete="off" aria-describedby="round-hint">
+                    <option value="smart" selected>Thông minh · 50.000 đ</option>
+                    <option value="1">Tính đến từng đồng</option>
+                    <option value="50000">Tròn 50.000 đ</option>
+                    <option value="100000">Tròn 100.000 đ</option>
+                    <option value="1000000">Tròn 1.000.000 đ</option>
+                  </select>
+                </div>
+                <div id="round-compare" aria-live="polite" hidden>
+                  <div class="round-line"><strong id="round-result"></strong><b id="round-gap"></b></div>
+                  <div id="round-base"></div>
+                  <div id="round-note"></div>
+                </div>
+                <p id="round-hint">Thông minh ưu tiên tròn 50.000 đ nếu giữ được tổng quà và tỷ lệ hiển thị đến 4 chữ số thập phân. Chọn “Tròn 50.000 đ” để luôn làm tròn khi đủ vốn.</p>
+              </section>
+
+              <details class="glass-card" id="execution" open hidden>
                 <summary><span>Xem cách thực hiện</span><span class="pill-tag" id="flow-count">—</span></summary>
                 <div class="flow-inner">
-                  <p>Vốn ban đầu <strong id="flow-capital">—</strong>. Mở sổ theo thứ tự bên dưới. Sau mỗi lần mở, cộng lãi và quà vừa nhận vào tiền còn lại. Đủ 3 triệu đồng mới mở sổ tiếp theo.</p>
+                  <div class="flow-head"><span>Vốn ban đầu <strong id="flow-capital">—</strong></span><span id="flow-extra"></span><span>Đơn vị trong bảng · đồng</span></div>
+                  <p>Đọc từng hàng từ trái sang phải. Tiền còn lại sau khi trừ số tiền mở sổ cộng với lãi và quà nhận ngay là số tiền có cho lần tiếp theo.</p>
+                  <div class="ledger-wrap" role="region" aria-label="Quá trình mở sổ" tabindex="0">
+                    <table class="book-ledger">
+                      <caption class="visually-hidden">Dòng tiền theo thứ tự mở sổ, đơn vị đồng</caption>
+                      <thead><tr><th scope="col">Sổ</th><th scope="col">Đang có</th><th scope="col">− Mở sổ</th><th scope="col">= Còn lại</th><th scope="col">+ Lãi</th><th scope="col">+ Quà</th><th scope="col">= Sau khi mở</th></tr></thead>
+                      <tbody id="book-lines"></tbody>
+                      <tfoot id="book-totals"></tfoot>
+                    </table>
+                  </div>
+                  <h3 class="flow-subtitle">Cách gom tiền từng bước</h3>
                   <ol id="flow-steps"></ol>
                   <div class="flow-check">
+                    <div><span>Tổng lãi + quà</span><strong id="flow-benefit">—</strong></div>
                     <div><span>Gốc các sổ khi đáo hạn</span><strong id="flow-face">—</strong></div>
-                    <div><span>Tiền dư nhận ngay, dưới 3 triệu</span><strong id="flow-cash">—</strong></div>
-                    <div><span>Tổng giá trị nhận được</span><strong id="flow-net">—</strong></div>
+                    <div><span>+ Tiền dư nhận ngay</span><strong id="flow-cash">—</strong></div>
+                    <div><span>= Tổng giá trị nhận được</span><strong id="flow-net">—</strong></div>
                   </div>
+
                   <p>Tiền mở các sổ đã bao gồm phần lãi và quà tái gửi. Chỉ cần chuẩn bị vốn ban đầu. Giữ riêng tiền dư, không cộng lãi và quà thêm lần nữa khi đáo hạn.</p>
                 </div>
               </details>
@@ -1468,8 +1692,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                       <p id="strategy-one-sub" class="module-lead" style="margin:0 0 10px"></p>
                       <div class="strategy-metric"><span>Gửi nguyên khoản</span><strong id="strategy-original">—</strong></div>
                       <div class="strategy-metric"><span>Chia sổ độc lập (bản cũ)</span><strong id="strategy-independent">—</strong></div>
-                      <div class="strategy-metric"><span>Gộp vốn, lãi và quà</span><strong id="strategy-one-benefit">—</strong></div>
-                      <div class="strategy-metric total"><span>Tăng so với bản cũ</span><strong id="strategy-gain">—</strong></div>
+                      <div class="strategy-metric"><span>Phương án đang chọn</span><strong id="strategy-one-benefit">—</strong></div>
+                      <div class="strategy-metric total"><span>Chênh lệch với bản cũ</span><strong id="strategy-gain">—</strong></div>
                       <div class="strategy-metric"><span>Thưởng TM các sổ</span><strong id="strategy-tm">—</strong></div>
                       <div class="strategy-metric"><span>Quà Chương trình 2</span><strong id="strategy-bonus">—</strong></div>
                     </article>
@@ -1537,9 +1761,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
             <div class="card-head">
               <h2 id="compare-title" class="card-title">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>
-                So sánh nhanh kịch bản
+                So sánh nhanh
               </h2>
-              <span class="pill-tag">3 phương án · So chênh lệch</span>
+              <button class="btn btn-sm export-results" type="button" id="save-three" title="Tải ảnh PNG của ba phương án"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Lưu ảnh 3 phương án</button>
             </div>
 
             <div class="compare-stack">
@@ -1547,10 +1771,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               <div class="compare-block" id="compare-method-1">
                 <div class="compare-block-head">
                   <div class="compare-block-title">
-                    <span class="method-badge">Phương án 1</span>
-                    <span>Lãi đơn (chọn lãi suất)</span>
+                    <span class="method-badge">PA 1</span>
+                    <span>Lãi đơn</span>
                   </div>
-                  <button type="button" class="sync-btn btn-sm" id="sync-compare-btn">Lấy theo bảng chính</button>
+                  <button type="button" class="sync-btn btn-sm" id="sync-compare-btn" title="Lấy số tiền, kỳ hạn và lãi suất từ bảng chính">Lấy từ bảng chính</button>
                 </div>
                 <div class="compare-fields">
                   <div class="field" style="margin:0">
@@ -1599,8 +1823,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   </div>
                 </div>
                 <div class="quick-summary" aria-live="polite">
-                  <div><span>Lãi đơn · không quà</span><strong id="quick-interest">—</strong></div>
-                  <div><span>Tổng nhận cuối kỳ</span><strong id="compare-total">—</strong></div>
+                  <div><span>Tiền lãi</span><strong id="quick-interest">—</strong></div>
+                  <div><span>Tổng nhận</span><strong id="compare-total">—</strong></div>
                 </div>
               </div>
 
@@ -1608,16 +1832,19 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               <div class="compare-block" id="compare-method-2">
                 <div class="compare-block-head">
                   <div class="compare-block-title">
-                    <span class="method-badge opt">Phương án 2</span>
-                    <span>Tối ưu chia sổ (cùng số tiền &amp; kỳ hạn đang chọn)</span>
+                    <span class="method-badge opt">PA 2</span>
+                    <span>Tối ưu chia sổ</span>
                   </div>
-                  <span class="pill-tag" id="opt-plan-meta">—</span>
+                  <span id="opt-book-count" class="opt-count"></span>
                 </div>
-                <div class="opt-summary-grid" aria-live="polite">
-                  <div><span>Cách phân bổ tối ưu</span><strong id="opt-plan-label">—</strong></div>
-                  <div><span>Tổng lãi + quà</span><strong id="opt-benefit">—</strong></div>
-                  <div class="opt-accent"><span>LS quy đổi / năm cao nhất</span><strong id="opt-yield">—</strong></div>
-                  <div class="opt-accent"><span>Gốc các sổ + tiền dư</span><strong id="opt-final">—</strong></div>
+                <div class="opt-fields">
+                  <div><span>Vốn từ bảng chính</span><strong id="opt-plan-meta">—</strong></div>
+                  <div><span>Kỳ hạn · Lãi gốc</span><strong id="opt-base">—</strong></div>
+                  <div><span>Quy đổi / năm</span><strong id="opt-yield">—</strong></div>
+                </div>
+                <div class="quick-summary" aria-live="polite">
+                  <div><span>Lãi + quà</span><strong id="opt-benefit">—</strong></div>
+                  <div><span>Tổng nhận</span><strong id="opt-final">—</strong></div>
                 </div>
               </div>
 
@@ -1625,10 +1852,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
               <div class="compare-block" id="compare-method-3">
                 <div class="compare-block-head">
                   <div class="compare-block-title">
-                    <span class="method-badge custom">Phương án 3</span>
-                    <span>Lãi đơn (tự nhập lãi suất %)</span>
+                    <span class="method-badge custom">PA 3</span>
+                    <span>Lãi tự nhập</span>
                   </div>
-                  <button type="button" class="sync-btn btn-sm" id="sync-custom-btn">Lấy theo bảng chính</button>
+                  <button type="button" class="sync-btn btn-sm" id="sync-custom-btn" title="Lấy số tiền, kỳ hạn và lãi suất từ bảng chính">Lấy từ bảng chính</button>
                 </div>
                 <div class="compare-fields">
                   <div class="field" style="margin:0">
@@ -1649,7 +1876,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                     </select>
                   </div>
                   <div class="field" style="margin:0">
-                    <label for="custom-rate" class="field-label" style="margin-bottom:6px">Lãi suất tự nhập</label>
+                    <label for="custom-rate" class="field-label" style="margin-bottom:6px">Tự nhập (%)</label>
                     <div class="money-wrap rate-free-wrap">
                       <input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" value="8,4" placeholder="VD: 9,25" aria-describedby="custom-total">
                       <span class="unit">%</span>
@@ -1657,39 +1884,42 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   </div>
                 </div>
                 <div class="quick-summary" aria-live="polite">
-                  <div><span>Lãi đơn · không quà</span><strong id="custom-interest">—</strong></div>
-                  <div><span>Tổng nhận cuối kỳ</span><strong id="custom-total">—</strong></div>
+                  <div><span>Tiền lãi</span><strong id="custom-interest">—</strong></div>
+                  <div><span>Tổng nhận</span><strong id="custom-total">—</strong></div>
                 </div>
               </div>
 
-              <!-- DÒNG CUỐI: CHỌN 2 PHƯƠNG ÁN ĐỂ SO SÁNH CHÊNH LỆCH -->
+              <details class="compare-detail">
+                <summary>Chi tiết chia sổ của PA 2</summary>
+                <div id="opt-plan-label"></div>
+              </details>
               <div class="pair-section">
-                <div class="pair-heading" style="margin:0 0 8px">
-                  <label for="pair-metric" class="field-label">So sánh chênh lệch giữa 2 phương án · Chỉ tiêu</label>
-                  <select id="pair-metric" class="native-select" style="width:auto;min-width:200px">
-                    <option value="final">Tổng nhận cuối kỳ</option>
+                <div class="pair-heading">
+                  <label for="pair-metric" class="field-label">So sánh A/B</label>
+                  <select id="pair-metric" class="native-select">
+                    <option value="final">Tổng nhận</option>
                     <option value="benefit">Lãi + quà</option>
                     <option value="interest">Tiền lãi</option>
                     <option value="gift">Quà tặng</option>
                   </select>
+                  <button class="btn btn-sm export-results" type="button" id="save-pair" title="Tải ảnh hai phương án và mức chênh lệch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Lưu ảnh A/B</button>
                 </div>
-                <p class="pair-help" style="margin:0 0 12px">Chọn hai kết quả để so sánh. Có thể chọn “Chia sổ độc lập (bản cũ)” để đối chiếu với cách gộp vốn, lãi và quà. Nhấn <strong>Giữ cố định</strong> để giữ một kết quả khi thay đổi thông số.</p>
                 <div class="pick-grid">
                   <div class="pick-panel">
-                    <div class="pick-top" style="margin-bottom:10px">
-                      <label for="pick-A">Kết quả <b>A</b></label>
-                      <button type="button" class="btn-sm" id="pin-A" aria-pressed="false" aria-label="Giữ kết quả A">Giữ cố định</button>
+                    <div class="pick-top">
+                      <label for="pick-A" aria-label="Kết quả A"><b>A</b></label>
+                      <select id="pick-A" class="native-select" aria-describedby="info-A value-A"></select>
+                      <button type="button" class="btn-sm" id="pin-A" aria-pressed="false" aria-label="Giữ kết quả A" title="Cố định kết quả khi thay đổi thông số">Giữ cố định</button>
                     </div>
-                    <select id="pick-A" class="native-select" aria-describedby="info-A value-A"></select>
                     <div class="pick-info" id="info-A"></div>
                     <strong class="pick-value" id="value-A">—</strong>
                   </div>
                   <div class="pick-panel">
-                    <div class="pick-top" style="margin-bottom:10px">
-                      <label for="pick-B">Kết quả <b>B</b></label>
-                      <button type="button" class="btn-sm" id="pin-B" aria-pressed="false" aria-label="Giữ kết quả B">Giữ cố định</button>
+                    <div class="pick-top">
+                      <label for="pick-B" aria-label="Kết quả B"><b>B</b></label>
+                      <select id="pick-B" class="native-select" aria-describedby="info-B value-B"></select>
+                      <button type="button" class="btn-sm" id="pin-B" aria-pressed="false" aria-label="Giữ kết quả B" title="Cố định kết quả khi thay đổi thông số">Giữ cố định</button>
                     </div>
-                    <select id="pick-B" class="native-select" aria-describedby="info-B value-B"></select>
                     <div class="pick-info" id="info-B"></div>
                     <strong class="pick-value" id="value-B">—</strong>
                   </div>
@@ -1698,45 +1928,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
                   <div><span id="difference-label">Số tiền chênh lệch</span><strong id="pair-difference">—</strong></div>
                   <p id="pair-leader">Chờ kết quả</p>
                 </div>
-                <p class="pair-context" id="pair-context" style="margin:10px 0 0"></p>
+                <p class="pair-context" id="pair-context"></p>
+                <p id="export-error" role="alert"></p>
               </div>
             </div>
           </section>
         </div>
 
-        <!-- VIEW 4: BIỂU QUÀ TẶNG & XUẤT PHIẾU ẢNH -->
+        <!-- VIEW 4: XUẤT PHIẾU ẢNH -->
         <div class="view-pane" id="pane-gifts" data-pane="gifts" hidden>
-          <section id="gift-matrix-panel" class="card glass-card module-card" aria-labelledby="gift-matrix-title">
-            <div class="card-head">
-              <h2 id="gift-matrix-title" class="card-title">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 9 4 3 7 3s5 6 5 6c8 0 8-6 5-6s-5 6-5 6"/></svg>
-                Biểu quà tặng tham khảo
-              </h2>
-              <span class="pill-tag">Sản phẩm khác</span>
-            </div>
-            <p class="gift-intro">Áp dụng từ <strong>22/12/2026</strong>. Đơn vị quà tặng là đồng. TG là số tiền gửi trên từng sổ. Quà chính (TM) tính từ mốc dưới đến dưới mốc tiếp theo. Lãi suất tham chiếu là 8,4%/năm cho cả 5 kỳ hạn.</p>
-            <div class="gift-period">
-              <h3 id="short-title">Từ 6 đến dưới 12 tháng</h3>
-              <div class="gift-table-wrap" role="region" aria-labelledby="short-title" tabindex="0">
-                <table class="gift-table" aria-labelledby="short-title">
-                  <thead><tr><th scope="col">Tiền gửi mỗi sổ</th><th scope="col">Quà chính</th><th scope="col">Cộng thêm<br>Chương trình 2</th></tr></thead>
-                  <tbody id="gift-matrix-body"></tbody>
-                </table>
-              </div>
-              <p class="gift-note"><strong>Chương trình 2</strong> áp dụng từ 500 triệu đồng mỗi sổ cho khách hàng có số dư tăng so với ngày 30/11/2026. Bật <strong>Khách cũ gửi thêm</strong> trong phần thiết lập khoản gửi nếu đủ điều kiện.</p>
-            </div>
-            <div class="gift-period">
-              <h3 id="long-title">Từ 12 tháng trở lên</h3>
-              <div class="gift-table-wrap" role="region" aria-labelledby="long-title" tabindex="0">
-                <table class="gift-table" aria-labelledby="long-title">
-                  <thead><tr><th scope="col">Tiền gửi mỗi sổ</th><th scope="col">Quà chính</th></tr></thead>
-                  <tbody id="gift-matrix-long"></tbody>
-                </table>
-              </div>
-            </div>
-            <p class="gift-current" id="gift-current" aria-live="polite"></p>
-          </section>
-
           <section id="capture-panel" class="card glass-card module-card" aria-labelledby="capture-title">
             <div class="card-head">
               <h2 id="capture-title" class="card-title">
@@ -1749,7 +1949,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
             <div class="capture-actions">
               <button id="capture-strategy-button" class="capture-btn primary" type="button" aria-describedby="capture-status">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
-                Chụp phương án tối ưu
+                Chụp phương án đang chọn
               </button>
               <button id="capture-button" class="capture-btn secondary" type="button" aria-describedby="capture-status">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
@@ -1998,7 +2198,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       { id: 'setup', view: 'overview', label: 'Khoản gửi', icon: '<path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h11m4 0h1M9 4v4m8 2v4m-2 2v4"/>' },
       { id: 'split-area', view: 'strategy', label: 'Tối ưu chia sổ', icon: '<path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/>' },
       { id: 'compare-panel', view: 'compare', label: 'So sánh nhanh', icon: '<path d="M3 7h17l-4-4m5 14H4l4 4"/>' },
-      { id: 'gift-matrix-panel', view: 'gifts', label: 'Biểu quà tặng', icon: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 9 4 3 7 3s5 6 5 6c8 0 8-6 5-6s-5 6-5 6"/>' },
       { id: 'capture-panel', view: 'gifts', label: 'Xuất phiếu ảnh', icon: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>' },
     ];
 
@@ -2239,7 +2438,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const size = Math.min(24, Math.max(12, pc.clientHeight * .04));
       pc.style.setProperty('--content-fade-top', `${max > 1 && pc.scrollTop > 1 ? Math.min(size, pc.scrollTop) : 0}px`);
       pc.style.setProperty('--content-fade-bottom', `${max > 1 && max - pc.scrollTop > 1 ? Math.min(size, max - pc.scrollTop) : 0}px`);
-      // Track scroll position for overview (setup vs split) and gifts (gift-matrix vs capture)
       const curView = workspace.dataset.view;
       const viewItems = navSections.filter(s => paneFor(s.view) === paneFor(curView));
       if (viewItems.length > 1) {
@@ -2452,7 +2650,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       return {days,end,interests,interest:total,gift,baseGift,additionalGift,firstGift:quote(amount).baseGift};
     }
 
-    function optimizeFlow(capital, months, start, independent, extra=0) {
+    function planOptions(capital, months, start, independent, extra=0) {
       const {rateDays, quote}=bookTerms(start,months);
       const floor=minimumInterest, unit=strategyUnit;
       const bands=[...new Set([...mainTiers(months).map(t=>t[0]),
@@ -2460,7 +2658,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         .sort((a,b)=>b-a).map(quote);
       let winner=null;
       // Replay every candidate, rejecting an overdraft even inside a repeated group.
-      function replay(inputs) {
+      function replay(inputs,step=1,reserve=false) {
         const parts=[];
         let cash=capital, count=0, interest=0, baseGift=0, additionalGift=0, face=0;
         function open(v,n=1) {
@@ -2478,11 +2676,24 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           return true;
         }
         for (const p of inputs) if(!open(p.amount,p.count))return;
-        while (!count || cash>=floor) if(!open(cash))return;
+        while (!count || cash>=floor) {
+          let v=Math.floor(cash/step)*step;
+          if(reserve && v>=floor && cash-v+quote(v).benefit<floor) {
+            const limit=Math.floor((cash+quote(v).gift-floor)*365000/(365000-rateDays)/step)*step;
+            // Check the actual rounded interest and the tier after adjustment.
+            for(const trial of [limit+step,limit,limit-step]){
+              if(trial>=floor && trial<=cash && cash-trial+quote(trial).benefit>=floor){
+                v=trial;break;
+              }
+            }
+          }
+          if(!open(v))return;
+        }
         const gift=baseGift+additionalGift, benefit=interest+gift;
         if (cash<0 || cash+face!==capital+benefit) return;
         const plan={parts,amount:capital,months,interest,baseGift,additionalGift,gift,benefit,count,face,cash};
-        if(isBetterStrategy(plan,winner))winner=plan;
+        if(step===1 && isBetterStrategy(plan,winner))winner=plan;
+        return plan;
       }
       replay([]);
       if (extra>0 && extra<capital) replay([{amount:capital-extra}]);
@@ -2540,42 +2751,177 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         const last=seq[seq.length-1];
         close(books.slice(0,-1),best.cash+last.amount-last.benefit,last.amount,last.gift);
       }
-      return winner;
+      // A rounded amount is a real deposit. Recalculate each interest and
+      // reward, retaining the unspent balance in cash. Never round receipts.
+      const exactCandidate=winner;
+      const options={};
+      for (const step of [50000,100000,1000000]) {
+        let bestRound=null;
+        const down=v=>Math.floor(v/step)*step;
+        const tryList=arr=>{
+          const prefix=arr.map(p=>({amount:down(p.amount),count:p.count||1})).filter(p=>p.amount>0);
+          for(const reserve of [false,true]){
+            const candidate=replay(prefix,step,reserve);
+            if(!candidate)continue;
+            // Nearly identical interest may differ by a dong from rounding.
+            // Prefer using all capital before pooling interest and gifts.
+            let left=capital;
+            for(const p of candidate.parts){
+              left-=p.amount*Math.min(p.count,Math.floor(left/p.amount));
+              if(left<p.amount)break;
+            }
+            candidate.unusedCapital=left;
+            const better= !bestRound || candidate.benefit>bestRound.benefit ||
+              (candidate.benefit===bestRound.benefit &&
+               (candidate.unusedCapital<bestRound.unusedCapital ||
+                (candidate.unusedCapital===bestRound.unusedCapital && candidate.count<bestRound.count)));
+            if(better)bestRound=candidate;
+          }
+        };
+        tryList([]);
+        if(extra>0)tryList([{amount:capital-extra}]);
+        tryList(independent.parts);
+        tryList(books);
+        // Use a threshold prefix and top up its last principal-funded book.
+        // This keeps principal and reinvested money separate where possible.
+        let left=capital;
+        const whole=[];
+        for(const book of books){
+          const n=Math.min(book.count, Math.floor(left/book.amount));
+          if(n>0)whole.push({amount:book.amount,count:n});
+          left-=n*book.amount;
+          if(n<book.count)break;
+        }
+        if(whole.length){
+          const last=whole.pop();
+          if(last.count>1)whole.push({amount:last.amount,count:last.count-1});
+          tryList([...whole,{amount:last.amount+left}]);
+        }
+        const prefix=[];
+        for(const p of exactCandidate.parts){
+          if(p.amount%step!==0 || p.amount<strategyUnit)break;
+          prefix.push(p);
+        }
+        tryList(prefix);
+        tryList(exactCandidate.parts);
+        if(bestRound && isBetterStrategy(bestRound,winner))winner=bestRound;
+        options[step]=bestRound;
+      }
+      return {exact:winner,options};
+    }
+
+    function pickRounding(solutions, mode) {
+      const {exact,options}=solutions;
+      const smart=mode==='smart';
+      const step=smart?50000:Number(mode);
+      const rounded=options[step];
+      let plan=exact, reason='';
+      if(step>1){
+        if(!rounded) reason='Vốn nhỏ hơn mức làm tròn.';
+        else if(smart && rounded.gift<exact.gift)reason='Giữ nguyên mức quà.';
+        else if(smart && strategyAnnualizedPercent(rounded)!==strategyAnnualizedPercent(exact))
+          reason='Giữ tỷ lệ quy đổi đến 4 chữ số thập phân.';
+        else plan=rounded;
+      }
+      return {plan,exact,rounded,step,reason,mode};
+    }
+    function renderRounding(choice) {
+      const {plan,exact,rounded,step,reason}=choice;
+      const rate=strategyAnnualizedPercent;
+      const loss=exact.benefit-plan.benefit;
+      byId('round-result').textContent=(reason || step===1) ? 'Tính đến từng đồng' : 'Tròn '+money(step)+' mỗi sổ';
+      byId('round-gap').textContent=loss ? 'Giảm '+money(loss)+' trong kỳ' : 'Chênh lệch 0 đ';
+      byId('round-base').textContent='Từng đồng · '+money(exact.benefit)+' · '+rate(exact)+'/năm';
+      let note=reason;
+      if(reason && rounded)note+=' Nếu làm tròn '+money(step)+', lãi + quà giảm '+money(exact.benefit-rounded.benefit)+'. Tỷ lệ quy đổi khi đó là '+rate(rounded)+'/năm.';
+      if(!reason && step>1){
+        note=rate(plan)===rate(exact)?'Giữ nguyên tỷ lệ hiển thị đến 4 chữ số thập phân.':'Quy đổi sau làm tròn '+rate(plan)+'/năm.';
+        if(plan.gift<exact.gift)note+=' Quà giảm '+money(exact.gift-plan.gift)+'.';
+      }
+      if(step===1)note='Ưu tiên tổng lãi và quà cao nhất trong các cách đã thử.';
+      byId('round-note').textContent=note;
+      byId('round-compare').hidden=false;
     }
 
     function flowLabel(plan,showTerm=true) {
       const groups=plan.parts.map(p=>(p.count>1?number(p.count)+' × ':'')+exactAmount(p.amount));
       return groups.join(' → ')+(showTerm?' · '+plan.months+' tháng':'');
     }
-    function renderExecution(plan) {
-      const holder=byId('execution');
-      holder.hidden=false;
-      const lines=[];
-      let index=0, principal=plan.amount;
-      for(const part of plan.parts) {
-        const repeat=part.count>30;
-        for(let k=0;k<part.count;k+=repeat?part.count:1){
-          const n=repeat?part.count:1;
-          const before=part.before-(part.amount-part.benefit)*k;
-          const after=before-(part.amount-part.benefit)*n;
-          const own=Math.min(principal,n*part.amount);
-          principal-=own;
-          const source=[own?money(own)+' vốn':'', n*part.amount>own?money(n*part.amount-own)+' từ lãi và quà':''].filter(Boolean).join(' + ');
+    // Present the same ledger that was used to score the plan. Initial
+    // principal-only books can be opened together, then pool their receipts.
+    function renderExecution(plan,c) {
+      byId('execution').hidden=false;
+      const rows=[], steps=[], table=[];
+      let index=0;
+      for (const b of plan.parts) {
+        // Avoid creating millions of nodes on large repeated tiers. Every
+        // regular deposit has one row. Group only very large repeated runs.
+        const n=b.count>100 ? b.count : 1;
+        for(let k=0;k<b.count;k+=n){
+          const before=b.before-(b.amount-b.benefit)*k;
+          const after=before-(b.amount-b.benefit)*n;
           const no=n===1?number(index+1):number(index+1)+'–'+number(index+n);
-          const face=(n>1?number(n)+' × ':'')+money(part.amount);
-          lines.push('<li><div class="step-title"><span>Sổ '+no+'</span><strong>'+face+'</strong></div>'+
-            '<p>'+source+'</p><div class="step-fields">'+
-            '<span>Có trước khi mở<b>'+money(before)+'</b></span>'+
-            '<span>Lãi nhận ngay<b>'+money(part.interest*n)+'</b></span>'+
-            '<span>Quà nhận ngay<b>'+money(part.gift*n)+'</b></span>'+
-            '<span>Còn sau khi mở<b>'+money(after)+'</b></span></div>'+
-            (repeat?'<p>Mở lần lượt từng sổ. Lãi và quà trên đây là tổng của cả nhóm.</p>':'')+'</li>');
+          const name='sổ '+no;
+          const row={name,before,after,n,v:b.amount,face:n*b.amount,interest:b.interest*n,gift:b.gift*n};
+          rows.push(row);
+          const cell=(label,value,cls='')=>'<td class="'+cls+'" data-label="'+label+'"><span>'+number(value)+'</span></td>';
+          let cells=cell('Đang có',before);
+          if(n===1){
+            cells+=cell('− Mở sổ',row.face,'open-book')+cell('= Còn lại',before-row.face)+cell('+ Lãi',row.interest)+cell('+ Quà',row.gift);
+          } else {
+            cells+='<td colspan="4" class="repeat-books">'+number(n)+' lần, mỗi lần mở <b>'+money(row.v)+'</b> rồi nhận '+money(b.interest)+' lãi + '+money(b.gift)+' quà</td>';
+          }
+          table.push('<tr><th scope="row"><span>Sổ </span>'+no+'</th>'+cells+cell('= Sau khi mở',after,'after-book')+'</tr>');
           index+=n;
         }
       }
-      byId('flow-steps').innerHTML=lines.join('');
+      byId('book-lines').innerHTML=table.join('');
+      byId('book-totals').innerHTML='<tr><th scope="row" colspan="2">Tổng</th><td data-label="Gốc các sổ">'+number(plan.face)+'</td><td class="skip-total"></td><td data-label="Lãi">'+number(plan.interest)+'</td><td data-label="Quà">'+number(plan.gift)+'</td><td data-label="Dư cuối">'+number(plan.cash)+'</td></tr>';
+      function step(title,lines,detail=''){
+        steps.push('<li><div class="step-title"><span>Bước '+(steps.length+1)+'</span><strong>'+title+'</strong></div>'+
+          '<div class="step-math">'+lines.map(([op,label,v,kind],idx)=>'<div class="eq-row '+(kind||'')+'"><span><b>'+(op||(idx?'+':''))+'</b>'+label+'</span><strong>'+money(v)+'</strong></div>').join('')+'</div>'+
+          (detail?'<p>'+detail+'</p>':'')+'</li>');
+      }
+      let i=0, left=plan.amount;
+      const first=[], credits=[];
+      while(i<rows.length && rows[i].face<=left){
+        const r=rows[i++];
+        left-=r.face;
+        first.push([first.length?'+':'','Mở '+r.name+(r.n>1?' · '+number(r.n)+' × '+money(r.v):''),r.face,'pay']);
+        credits.push(['','Lãi '+r.name,r.interest]);
+        if(r.gift)credits.push(['+','Quà '+r.name,r.gift]);
+      }
+      if(first.length) {
+        first.push(['=','Vốn đã dùng',plan.amount-left,'sum']);
+        step('Chia vốn ban đầu',first,left?'Còn '+money(left)+' vốn để gộp vào bước sau.':'Đã dùng hết vốn ban đầu.');
+      }
+      if(left)credits.unshift(['','Vốn còn lại',left]);
+      let incoming=credits;
+      for(;i<rows.length;i++){
+        const r=rows[i], lines=incoming.slice();
+        if(lines.length>1)lines.push(['=','Tổng tiền đang có',r.before,'sum']);
+        if(r.n>1){
+          // Batch totals are applied only after all individual funding checks.
+          lines.push(['+','Tổng lãi '+r.name,r.interest],['+','Tổng quà '+r.name,r.gift],['−','Tổng gốc '+r.name,r.face,'pay'],['=','Chuyển bước sau',r.after,'sum']);
+          step('Mở lần lượt '+r.name,lines,'Mỗi lần mở '+money(r.v)+' rồi nhận lãi và quà trước khi mở tiếp. Các dòng trên là tổng của cả nhóm.');
+          incoming=[['','Tiền sau '+r.name,r.after]];
+          continue;
+        }
+        const remainder=r.before-r.face;
+        lines.push(['−','Mở '+r.name,r.face,'pay'],['=','Còn lại trước khi nhận lãi',remainder,'remain']);
+        step('Gom tiền mở '+r.name,lines);
+        incoming=[];
+        if(remainder)incoming.push(['','Tiền dư bước '+steps.length,remainder]);
+        incoming.push(['','Lãi '+r.name,r.interest]);
+        if(r.gift)incoming.push(['+','Quà '+r.name,r.gift]);
+      }
+      incoming.push(['=','Tiền dư nhận ngay',plan.cash,'sum']);
+      step('Hoàn tất',incoming,'Dưới 3.000.000 đ, dừng mở sổ. Khách giữ lại '+money(plan.cash)+'.');
+      byId('flow-steps').innerHTML=steps.join('');
       byId('flow-count').textContent=number(plan.count)+' sổ';
       byId('flow-capital').textContent=money(plan.amount);
+      byId('flow-extra').textContent=c.extraAmount?money(c.amount)+' vốn + '+money(c.extraAmount)+' chi thêm':'';
+      byId('flow-benefit').textContent=money(plan.interest)+' + '+money(plan.gift)+' = '+money(plan.benefit);
       byId('flow-face').textContent=money(plan.face);
       byId('flow-cash').textContent=money(plan.cash);
       byId('flow-net').textContent=money(plan.face+plan.cash);
@@ -2696,36 +3042,11 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     const strategyAnnualizedValue = plan => plan.benefit / plan.amount * 365 / plan.parts[0].days * 100;
     const strategyAnnualizedPercent = plan => `${strategyAnnualizedValue(plan).toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`;
 
-    function renderGiftMatrix(amount, months, isExistingAdditional) {
-      function table(id, sampleTerm) {
-        const tiers = mainTiers(sampleTerm);
-        const includeBonus = bonusTerm(sampleTerm);
-        const activeTerm = tiers === mainTiers(months);
-        byId(id).innerHTML = tiers.map(([min], idx) => {
-          const next = tiers[idx + 1]?.[0];
-          const active = activeTerm && mainTierIndex(amount, tiers) === idx;
-          const range = next ? `${compactMoney(min)} ≤ TG &lt; ${compactMoney(next)}` : `TG ≥ ${compactMoney(min)}`;
-          const base = tiers[idx][1];
-          const additional = rewardAt(min, GIFT_TIERS_ADDITIONAL);
-          const cell = (value, mark, note = '') => `<td class="${mark ? 'col-active' : ''}">${value ? number(value) : '—'}${note}</td>`;
-          const bonusFloor = GIFT_TIERS_ADDITIONAL[0][0];
-          const partial = min < bonusFloor && next > bonusFloor;
-          const bonusCell = partial
-            ? cell(GIFT_TIERS_ADDITIONAL[0][1], active && isExistingAdditional && amount >= bonusFloor, '<small style="display:block">từ 500 triệu</small>')
-            : cell(additional, active && isExistingAdditional && additional > 0);
-          return `<tr${active ? ' class="tier-active" aria-current="true"' : ''}><td>${range}</td>${cell(base, active)}${includeBonus ? bonusCell : ''}</tr>`;
-        }).join('');
-      }
-      table('gift-matrix-body', 6);
-      table('gift-matrix-long', 12);
-      const { base, additional } = giftBreakdown(amount, months, isExistingAdditional);
+    function showBonusState(amount, months, isExistingAdditional) {
       const optimalBonus = strategyState?.requestedPlan.additionalGift ?? 0;
-      byId('gift-current').textContent = !amount ? 'Nhập số tiền gửi để xem mức quà.' :
-        `Gửi nguyên khoản trong ${months} tháng · ${money(amount)} · Quà ước tính ${money(base + additional)}` +
-        (additional ? ` (gồm ${money(additional)} từ Chương trình 2).` : '.');
       byId('bonus-state').textContent = !bonusTerm(months) ? (isExistingAdditional ? 'Đã bật · ' : 'Đang tắt · ') + 'Kỳ hạn này chỉ tính quà chính.' :
         !isExistingAdditional ? 'Đang tắt · Chỉ tính quà chính.' : !amount ? '' :
-        optimalBonus ? `Đã bật · Phương án tối ưu được cộng ${money(optimalBonus)}` : 'Đã bật · Phương án tối ưu chưa có quà cộng thêm.';
+        optimalBonus ? `Đã bật · Phương án đang chọn được cộng ${money(optimalBonus)}` : 'Đã bật · Phương án đang chọn chưa có quà cộng thêm.';
     }
 
     function renderAdvisorInsights(calc) {
@@ -2760,13 +3081,17 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       }));
     }
 
+    const roundingInput=byId('rounding-mode');
     function renderStrategies(amount, startDate, requestedMonths) {
       const allPlans = strategyTerms.map(months => {
         const independent=buildBestSplitForTerm(amount,months,startDate);
-        return {months,independent,plan:optimizeFlow(amount,months,startDate,independent,currentCalculation.extraAmount)};
+        const options=planOptions(amount,months,startDate,independent,currentCalculation.extraAmount);
+        return {months,independent,...pickRounding(options,roundingInput.value)};
       });
-      const {plan:requestedPlan,independent}=allPlans.find(e => e.months === requestedMonths);
-      renderExecution(requestedPlan);
+      const selected=allPlans.find(e => e.months === requestedMonths);
+      const {plan:requestedPlan,independent}=selected;
+      renderRounding(selected);
+      renderExecution(requestedPlan,currentCalculation);
       const longerPlans = allPlans.filter(e => e.months > requestedMonths).map(e => e.plan);
       const bestLonger = longerPlans.reduce((best, cand) => isBetterStrategy(cand, best) ? cand : best, null);
       strategyState = { amount, startDate, requestedMonths, requestedPlan, independent, longerPlans, bestLonger, allPlans };
@@ -2828,7 +3153,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         `Kỳ hạn ${bestLonger.parts[0].months} tháng có tổng lãi và quà ${delta === 0 ? 'bằng' : (delta > 0 ? 'cao hơn' : 'thấp hơn') + ' ' + money(Math.abs(delta)) + ' so với'} kỳ hạn đang chọn.`;
       byId('strategy-one-card').classList.toggle('recommended', !longerPlans.length);
       byId('strategy-two-card').classList.toggle('recommended', Boolean(longerPlans.length));
-      byId('strategy-note').textContent = 'So sánh tổng lãi và quà trên cùng vốn, kỳ hạn và lãi suất. Bản cũ tái gửi từng chuỗi riêng và chỉ thưởng sổ đầu mỗi chuỗi. Phương án gộp chọn kết quả cao nhất trong các cách đã thử, ưu tiên ít sổ hơn nếu bằng nhau. Tỷ lệ quy đổi tính trên vốn ban đầu.';
+      byId('strategy-note').textContent = 'So sánh tổng lãi và quà trên cùng vốn, kỳ hạn và lãi suất. Bản cũ tái gửi từng chuỗi riêng và chỉ thưởng sổ đầu mỗi chuỗi. Chế độ Thông minh ưu tiên tròn 50.000 đ khi giữ được quà và tỷ lệ quy đổi hiển thị đến 4 chữ số. Mốc đối chiếu là tổng lãi và quà cao nhất trong các cách đã thử. Tỷ lệ quy đổi tính trên vốn ban đầu.';
       return requestedPlan;
     }
 
@@ -2865,7 +3190,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         clearCapture();
         captureButtons.forEach(b => b.disabled = true);
         strategyState = null; currentCalculation = null;
-        byId('execution').hidden=true; byId('flow-steps').innerHTML='';
+        byId('round-compare').hidden=true; byId('execution').hidden=true; byId('flow-steps').innerHTML='';
         error.textContent = amountInput.value.trim() ? 'Vui lòng kiểm tra số tiền gửi và số tiền chi thêm.' : 'Vui lòng nhập số tiền gửi.';
         amountInput.setAttribute('aria-invalid', 'true');
         byId('summary-section').hidden = true;
@@ -2876,7 +3201,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         byId('hero-plan').textContent = 'Nhập số tiền để xem cách chia sổ';
         byId('gain-row').hidden = true;
         ['hero-gain', 'hero-baseline', 'date-range', 'days', 'term-display', 'term-rate', 'base-tm', 'base-rate-label', 'base-yield', 'hero-with-gift', 'total', 'hero-gift', 'effective-with-gift', 'hero-effective-only', 'hero-final-total', 'book-count', 'mini-total', 'mobile-mini-total'].forEach(id => byId(id).textContent = '—');
-        renderGiftMatrix(0, months, existingAdditionalInput.checked);
+        showBonusState(0, months, existingAdditionalInput.checked);
         updateAllComparisons(start);
         return;
       }
@@ -2887,7 +3212,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       selectedAnnualRate = Number(rateInput.value);
       existingAdditional = existingAdditionalInput.checked;
 
-      if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}|${selectedAnnualRate}|${existingAdditional}`) clearCapture();
+      if (captureSignature && captureSignature !== `${amount}|${extraAmount}|${months}|${formatDate(start)}|${selectedAnnualRate}|${existingAdditional}|${roundingInput.value}`) clearCapture();
 
       byId('summary-section').hidden = false;
       const deposit = rollWhole(amount, months, start, extraAmount);
@@ -2904,7 +3229,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 
       const plan = renderStrategies(availableAmount, start, months);
       const gain = plan.benefit - totalWithGift;
-      byId('opt-title').textContent = `Phương án tối ưu · ${exactAmount(plan.amount)} · ${months} tháng`;
+      byId('opt-title').textContent = `Phương án đề xuất · ${exactAmount(plan.amount)} · ${months} tháng`;
       const first=plan.parts[0];
       const lead=(first.count>1 ? number(first.count)+' sổ × ' : '1 sổ × ')+exactAmount(first.amount);
       const following=plan.count-first.count;
@@ -2915,8 +3240,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('gain-row').hidden = false;
       byId('hero-gain').textContent = gain > 0
         ? `Tăng ${money(gain)} so với gửi nguyên khoản`
-        : 'Gửi nguyên khoản và tái gửi cũng đạt mức này';
-      byId('hero-baseline').textContent = (gain > 0 ? `Lãi + quà khi gửi nguyên khoản · ${money(totalWithGift)}` : 'Chia nhỏ không làm tăng tổng lãi và quà.')
+        : gain<0 ? 'Giảm '+money(-gain)+' so với gửi nguyên khoản' : 'Gửi nguyên khoản và tái gửi cũng đạt mức này';
+      byId('hero-baseline').textContent = (gain !== 0 ? `Lãi + quà khi gửi nguyên khoản · ${money(totalWithGift)}` : 'Chia nhỏ không làm tăng tổng lãi và quà.')
         + (extraAmount ? ` Đã gộp ${money(extraAmount)} chi thêm vào vốn tối ưu.` : '');
       byId('hero-with-gift').textContent = number(plan.benefit);
       byId('mini-total').textContent = money(plan.benefit);
@@ -2950,7 +3275,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('cash-gift-additional').textContent = money(additionalGift);
       byId('with-gift').textContent = money(totalWithGift);
 
-      renderGiftMatrix(amount, months, existingAdditional);
+      showBonusState(amount, months, existingAdditional);
       renderAdvisorInsights(currentCalculation);
       updateAllComparisons(start);
     }
@@ -2965,9 +3290,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const select = byId('pick-' + key), pin = byId('pin-' + key);
       select.add(new Option('Gửi nguyên khoản', 'main'));
       select.add(new Option('Chia sổ độc lập (bản cũ)', 'independent'));
-      select.add(new Option('Phương án 1 · Lãi đơn', 'quick'));
-      select.add(new Option('Phương án 2 · Tối ưu chia sổ (đang chọn)', 'optimal'));
-      select.add(new Option('Phương án 3 · Lãi đơn tự nhập %', 'custom'));
+      select.add(new Option('PA 1 · Lãi đơn', 'quick'));
+      select.add(new Option('PA 2 · Tối ưu chia sổ', 'optimal'));
+      select.add(new Option('PA 3 · Lãi tự nhập', 'custom'));
       for (const m of strategyTerms) select.add(new Option('Chia sổ · ' + m + ' tháng', String(m)));
       select.value = index ? 'main' : 'optimal';
       const slot = { key, select, pin, held: null };
@@ -2989,15 +3314,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       if (source === 'optimal') return optimalResult;
       if (source === 'custom') return customResult;
       const c = currentCalculation; if (!c) return null;
-      if (source === 'main') return { amount: c.availableAmount, months: c.months, rate: c.annualRate, days: c.days, interest: c.total, gift: c.gift, benefit: c.totalWithGift, final: c.finalTotal };
+      if (source === 'main') return { start:c.start, amount: c.availableAmount, months: c.months, rate: c.annualRate, days: c.days, yieldLabel:annualLabel({benefit:c.totalWithGift,amount:c.availableAmount,days:c.days}), interest: c.total, gift: c.gift, benefit: c.totalWithGift, final: c.finalTotal };
       if (source==='independent') {
         const p=strategyState.independent;
-        return {amount:p.amount,months:c.months,rate:c.annualRate,days:c.days,interest:p.interest,gift:p.gift,benefit:p.benefit,final:p.amount+p.benefit,yieldLabel:strategyAnnualizedPercent(p),planLabel:strategyPlanLabel(p,false)};
+        return {start:c.start,amount:p.amount,months:c.months,rate:c.annualRate,days:c.days,interest:p.interest,gift:p.gift,benefit:p.benefit,final:p.amount+p.benefit,yieldLabel:strategyAnnualizedPercent(p),planLabel:strategyPlanLabel(p,false)};
       }
       const item = strategyState?.allPlans.find(e => e.months === Number(source));
       if (!item) return null;
       const plan = item.plan;
-      return { amount: plan.amount, months: item.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: plan.amount + plan.benefit, yieldLabel: strategyAnnualizedPercent(plan) };
+      return { start:c.start, amount: plan.amount, months: item.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: plan.amount + plan.benefit, yieldLabel: strategyAnnualizedPercent(plan) };
     }
     function renderPair() {
       const metric = pairMetric.value;
@@ -3013,8 +3338,8 @@ tfoot td { font-weight: 700; border-bottom: 0; }
           const capital = document.createElement('span'); capital.textContent = 'Vốn ' + money(result.amount);
           const term = document.createElement('span');
           term.textContent = result.yieldLabel
-            ? `${result.months} tháng · quy đổi ${result.yieldLabel}/năm${result.planLabel ? ' · ' + result.planLabel : ''}`
-            : `${result.months} tháng · ${formatRate(result.rate)}/năm`;
+            ? `${result.months} tháng · quy đổi ${result.yieldLabel}/năm`
+            : `${result.months} tháng · ${baseRateLabel(result)}/năm`;
           info.replaceChildren(capital, term);
         } else {
           info.textContent = select.value === 'quick' ? 'Nhập số tiền hợp lệ ở Phương án 1.'
@@ -3030,10 +3355,13 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       byId('pair-leader').textContent = gap === null ? 'Chờ đủ hai kết quả' : gap === 0 ? 'Hai kết quả bằng nhau' : gap > 0 ? 'A cao hơn B' : 'B cao hơn A';
       const notes = [];
       if (a && b) {
-        if (a.amount !== b.amount) notes.push(metric === 'final' ? 'Tổng cuối kỳ bao gồm cả phần vốn khác nhau. Chọn “Lãi + quà” để so riêng phần thu nhập.' : 'Hai khoản có số vốn khác nhau.');
-        if (a.months !== b.months || a.days !== b.days) notes.push('Thời gian gửi khác nhau. Số tiền chưa quy đổi theo năm.');
+        if (a.amount !== b.amount) notes.push(metric === 'final' ? 'Tổng nhận bao gồm cả chênh lệch vốn.' : 'Hai khoản có số vốn khác nhau.');
+        if (a.months !== b.months || a.days !== b.days) notes.push('Khác kỳ hạn hoặc số ngày gửi. Chênh lệch chưa quy đổi theo năm.');
       }
       byId('pair-context').textContent = notes.join(' ');
+      byId('save-pair').disabled = !(a && b);
+      byId('save-three').disabled = !(quickResult && optimalResult && customResult);
+      byId('export-error').textContent = '';
     }
     function updateQuickComparison(startDate = hanoiToday(), refreshPair = true) {
       const amount = parseAmount(compareAmountInput.value), months = Number(compareTermInput.value), rate = Number(compareRateInput.value);
@@ -3047,13 +3375,15 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const interest = Math.round(amount * rate * days / 365);
       byId('compare-total').textContent = money(amount + interest);
       byId('quick-interest').textContent = money(interest);
-      quickResult = { amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
+      quickResult = { start:startDate, amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
       if (refreshPair) renderPair();
     }
     function updateOptimalComparison(refreshPair = true) {
       const c = currentCalculation, plan = strategyState?.requestedPlan;
       if (!c || !plan) {
-        byId('opt-plan-meta').textContent = 'Chưa có dữ liệu';
+        byId('opt-plan-meta').textContent = 'Nhập vốn ở bảng chính';
+        byId('opt-base').textContent = '—';
+        byId('opt-book-count').textContent = '';
         byId('opt-plan-label').textContent = 'Nhập số tiền ở Bảng chính';
         byId('opt-benefit').textContent = '—';
         byId('opt-yield').textContent = '—';
@@ -3065,12 +3395,14 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const planLabel = 'Mở lần lượt · ' + strategyPlanLabel(plan);
       const yieldLabel = strategyAnnualizedPercent(plan);
       const finalVal = plan.amount + plan.benefit;
-      byId('opt-plan-meta').textContent = `${compactMoney(plan.amount)} · ${c.months} tháng · ${formatRate(c.annualRate)}/năm`;
+      byId('opt-plan-meta').textContent = money(plan.amount);
+      byId('opt-base').textContent = c.months+' th · '+formatRate(c.annualRate);
+      byId('opt-book-count').textContent = number(plan.count)+' sổ';
       byId('opt-plan-label').textContent = planLabel;
       byId('opt-benefit').textContent = money(plan.benefit);
       byId('opt-yield').textContent = yieldLabel;
       byId('opt-final').textContent = money(finalVal);
-      optimalResult = { amount: plan.amount, months: c.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: finalVal, yieldLabel, planLabel };
+      optimalResult = { start:c.start, amount: plan.amount, months: c.months, rate: c.annualRate, days: plan.parts[0].days, interest: plan.interest, gift: plan.gift, benefit: plan.benefit, final: finalVal, yieldLabel, planLabel };
       if (refreshPair) renderPair();
     }
     function updateCustomComparison(startDate = hanoiToday(), refreshPair = true) {
@@ -3091,7 +3423,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       const interest = Math.round(amount * rate * days / 365);
       byId('custom-total').textContent = money(amount + interest);
       byId('custom-interest').textContent = money(interest);
-      customResult = { amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
+      customResult = { start:startDate, amount, months, rate, days, interest, benefit: interest, gift: 0, final: amount + interest };
       if (refreshPair) renderPair();
     }
     function updateAllComparisons(startDate = hanoiToday()) {
@@ -3148,6 +3480,94 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         setTimeout(() => { lbl.textContent = 'Sao chép khoản ban đầu'; }, 3600);
       }
     });
+
+    // The screen and both PNGs share the same results, including frozen selections.
+    function baseRateLabel(r) {
+      return (r.rate*100).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:6})+'%';
+    }
+    function annualLabel(r) {
+      return (r.benefit/r.amount*365/r.days*100).toLocaleString('vi-VN',{minimumFractionDigits:4,maximumFractionDigits:4})+'%';
+    }
+    function comparisonImage(pair) {
+      const chosen = pair ? picks.map(p=>p.held || readChoice(p.select.value)) : [quickResult,optimalResult,customResult];
+      if (chosen.some(r=>!r)) throw Error('Missing results');
+      const names={main:'Gửi nguyên khoản',independent:'Chia sổ độc lập',quick:'Lãi đơn',optimal:'Tối ưu chia sổ',custom:'Lãi đơn'};
+      const heads=pair ? picks.map(p=>p.key+'  ·  '+(names[p.select.value] || 'Chia sổ')) :
+        ['PA 1  ·  Lãi đơn','PA 2  ·  Tối ưu chia sổ','PA 3  ·  Lãi đơn'];
+      const metric=pairMetric.value;
+      const rows=[
+        ['Vốn gửi',r=>money(r.amount)],
+        ['Kỳ hạn',r=>r.months+' tháng · '+number(r.days)+' ngày'],
+        ['Lãi suất gốc / năm',baseRateLabel],
+        ['Tiền lãi',r=>money(r.interest),'interest'],
+        ['Quà tặng',r=>money(r.gift),'gift'],
+        ['Lãi + quà',r=>money(r.benefit),'benefit'],
+        ['Quy đổi / năm',annualLabel],
+        ['Tổng nhận',r=>money(r.final),'final']
+      ];
+      const dates=chosen.map(r=>formatDate(r.start));
+      const commonDate=dates.every(d=>d===dates[0]);
+      if(!commonDate)rows.unshift(['Ngày gửi',r=>formatDate(r.start)]);
+      const diffCapital=chosen.some(r=>r.amount!==chosen[0].amount);
+      const diffDays=chosen.some(r=>r.days!==chosen[0].days||r.months!==chosen[0].months);
+      const cautions=[];
+      if(diffCapital)cautions.push('Vốn gửi khác nhau.');
+      if(diffDays)cautions.push('Thời gian gửi khác nhau. Hãy đối chiếu thêm tỷ lệ quy đổi theo năm.');
+      const col=pair?410:370, startX=314, width=startX+col*chosen.length+38, endY=191+rows.length*62;
+      const footer=endY+(pair?105:12), height=footer+100+(cautions.length?36:0);
+      const canvas=document.createElement('canvas');
+      canvas.width=width*2; canvas.height=height*2;
+      const ctx=canvas.getContext('2d');ctx.scale(2,2);
+      const teal='#1e4044',ink='#203b3c',muted='#4a6262',green='#1d7256';
+      function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+      function label(str,x,y,size,color,weight=600,align='left',limit=width-80) {
+        const val=String(str);
+        do {ctx.font=weight+' '+size+'px "Geist", Arial, sans-serif';size--}while(ctx.measureText(val).width>limit&&size>13);
+        ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(val,x,y,limit);
+      }
+      rect(0,0,width,height,'#ffffff');rect(0,0,width,115,teal);
+      label('So sánh phương án gửi tiết kiệm',44,41,36,'white',700);
+      label('Chi nhánh Thăng Long'+(commonDate?'   ·   Ngày gửi '+dates[0]:''),45,84,22,'#d9eae3',500);
+      rect(30,130,width-60,61,'#e5efea');
+      label('Chỉ tiêu',46,161,23,muted);
+      const x=i=>startX+(i+1)*col-15;
+      heads.forEach((v,i)=>label(v,x(i),161,25,teal,700,'right',col-28));
+      rows.forEach(([title,fn,id],j)=>{
+        const y=191+j*62, focus=id===(pair?metric:'benefit');
+        if(focus)rect(30,y,width-60,62,'#d9eee3');
+        else if(j%2===1)rect(30,y,width-60,62,'#f4f8f6');
+        const bold=focus||id==='final'||!id&&title==='Quy đổi / năm';
+        label(title,46,y+31,24,focus?green:muted,bold?700:500);
+        chosen.forEach((r,i)=>label(fn(r),x(i),y+31,bold?29:25,focus?green:ink,bold?700:500,'right',col-24));
+      });
+      if(pair){
+        const gap=chosen[0][metric]-chosen[1][metric];
+        const caption=rows.find(row=>row[2]===metric)[0].toLowerCase();
+        rect(30,endY+10,width-60,81,teal);
+        label('Chênh lệch '+caption,48,endY+51,24,'#ffffff');
+        label(gap===0?'Hai kết quả bằng nhau':(gap>0?'A cao hơn B':'B cao hơn A')+'   '+money(Math.abs(gap)),width-53,endY+51,30,'#ffe6aa',700,'right',width-430);
+      }
+      let y=footer+22;
+      if(cautions.length){label(cautions.join(' '),45,y,21,'#875616',600);y+=36}
+      label('Tổng nhận gồm vốn, lãi và quà, kể cả phần đã nhận trước nếu có.',45,y,21,muted,500);
+      label('Số liệu ước tính. Vui lòng xác nhận lãi suất và quà với nhân viên chăm sóc khách hàng.',45,y+34,21,muted,500);
+      return canvas;
+    }
+    async function saveComparison(pair){
+      const error=byId('export-error');error.textContent='';
+      try {
+        if(document.fonts)await document.fonts.ready;
+        const canvas=comparisonImage(pair);
+        const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error()),'image/png'));
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(blob);
+        link.download='So-sanh-'+(pair?'A-B':'3-phuong-an')+'-'+formatDate(hanoiToday()).replaceAll('/','-')+'.png';
+        document.body.append(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+      } catch {error.textContent='Chưa lưu được ảnh. Anh kiểm tra số liệu và quyền tải xuống của trình duyệt nhé.'}
+    }
+    byId('save-pair').addEventListener('click',()=>saveComparison(true));
+    byId('save-three').addEventListener('click',()=>saveComparison(false));
 
     // PNG slip renderer
     function renderSlip(kind) {
@@ -3221,7 +3641,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       }
       function strategy() {
         const { amount, requestedMonths, requestedPlan: chosen, longerPlans, bestLonger } = plan;
-        masthead('Phương án tối ưu');
+        masthead('Phương án gửi tiết kiệm');
         hero('Lãi + quà · ' + requestedMonths + ' tháng', number(chosen.benefit) + ' VNĐ', strategyAnnualizedPercent(chosen), 'Quy đổi / năm');
         function allocation(entry, selected, recommended) {
           const lines = wrap('Mở lần lượt '+number(entry.count)+' sổ · '+strategyPlanLabel(entry,false), 898, 30, 600), start = 124 + lines.length * 41, rows = [];
@@ -3271,7 +3691,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
         const name = `${prefix}-${date.year}${String(date.month).padStart(2, '0')}${String(date.day).padStart(2, '0')}-${termInput.value}thang.png`;
         captureUrl = URL.createObjectURL(blob); captureBlob = blob;
         captureFile = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
-        captureSignature = `${parseAmount(amountInput.value)}|${parseAmount(extraAmountInput.value)}|${termInput.value}|${formatDate(date)}|${selectedAnnualRate}|${existingAdditional}`;
+        captureSignature = `${parseAmount(amountInput.value)}|${parseAmount(extraAmountInput.value)}|${termInput.value}|${formatDate(date)}|${selectedAnnualRate}|${existingAdditional}|${roundingInput.value}`;
         byId('capture-preview').src = captureUrl;
         downloadImageButton.href = captureUrl; downloadImageButton.download = name;
         captureReady.hidden = false; shareBar.hidden = false;
@@ -3327,7 +3747,6 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     moneyInputs.forEach(inp => moneyRO.observe(inp));
 
     // Control event listeners
-    byId('jump-gift-btn').addEventListener('click', () => window.GlassNavigation.selectView('gifts', 'gift-matrix-panel', true));
     byId('mobile-quick-result').addEventListener('click', () => byId('quick-result-jump').click());
     document.querySelectorAll('#amount-presets .chip').forEach(b => b.addEventListener('click', () => { amountInput.value = number(Number(b.dataset.amount)); fitAmount(amountInput); calculate(true); }));
     document.querySelectorAll('#extra-presets .chip').forEach(b => b.addEventListener('click', () => { extraAmountInput.value = number(Number(b.dataset.extra)); fitAmount(extraAmountInput); calculate(true); }));
@@ -3364,6 +3783,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     amountInput.addEventListener('input', () => { const d = amountInput.value.replace(/\D/g, '').slice(0, 15); amountInput.value = d ? number(Number(d)) : ''; calculate(false); });
     extraAmountInput.addEventListener('input', () => { const d = extraAmountInput.value.replace(/\D/g, '').slice(0, 15); extraAmountInput.value = d ? number(Number(d)) : ''; calculate(false); });
     termInput.addEventListener('change', () => calculate(true));
+    roundingInput.addEventListener('change', () => {clearCapture();calculate(true);});
     rateInput.addEventListener('change', () => calculate(true));
     existingAdditionalInput.addEventListener('change', () => calculate(true));
     compareAmountInput.addEventListener('input', () => { const d = compareAmountInput.value.replace(/\D/g, '').slice(0, 15); compareAmountInput.value = d ? number(Number(d)) : ''; updateQuickComparison(); });
